@@ -1,0 +1,434 @@
+{
+  "layers": {
+    "narrative": {
+      "name": "叙事层",
+      "color": "#2C5F5C"
+    },
+    "deity": {
+      "name": "仪仗层",
+      "color": "#B8860B"
+    },
+    "allusion": {
+      "name": "典故层",
+      "color": "#7B5EA7"
+    },
+    "history": {
+      "name": "文史层",
+      "color": "#8A8A8A"
+    }
+  },
+  "edges": [
+    {
+      "id": "E01",
+      "from": "CH-yuzhe",
+      "to": "CH-caozhi",
+      "layer": "narrative",
+      "label": "指认洛神",
+      "fuQuote": "臣闻河洛之神，名曰宓妃。",
+      "chapter": "幕1",
+      "credibility": "高",
+      "note": ""
+    },
+    {
+      "id": "E02",
+      "from": "CH-caozhi",
+      "to": "CH-luoshen",
+      "layer": "narrative",
+      "label": "洛水初见",
+      "fuQuote": "睹一丽人，于岩之畔。",
+      "chapter": "幕1",
+      "credibility": "高",
+      "note": ""
+    },
+    {
+      "id": "E03",
+      "from": "CH-caozhi",
+      "to": "CH-luoshen",
+      "layer": "narrative",
+      "label": "解佩相邀",
+      "fuQuote": "愿诚素之先达兮，解玉佩以要之。",
+      "chapter": "幕2",
+      "credibility": "高",
+      "note": "信物：玉佩"
+    },
+    {
+      "id": "E04",
+      "from": "CH-luoshen",
+      "to": "CH-caozhi",
+      "layer": "narrative",
+      "label": "琼珶为约",
+      "fuQuote": "抗琼珶以和予兮，指潜渊而为期。",
+      "chapter": "幕2",
+      "credibility": "高",
+      "note": "信物：琼珶"
+    },
+    {
+      "id": "E05",
+      "from": "CH-caozhi",
+      "to": "CH-luoshen",
+      "layer": "narrative",
+      "label": "狐疑自持",
+      "fuQuote": "感交甫之弃言兮，怅犹豫而狐疑……申礼防以自持。",
+      "chapter": "幕2",
+      "credibility": "高",
+      "note": "用郑交甫典故自警"
+    },
+    {
+      "id": "E06",
+      "from": "CH-luoshen",
+      "to": "CH-caozhi",
+      "layer": "narrative",
+      "label": "恨人神道殊",
+      "fuQuote": "恨人神之道殊兮，怨盛年之莫当。",
+      "chapter": "幕4",
+      "credibility": "高",
+      "note": ""
+    },
+    {
+      "id": "E07",
+      "from": "CH-luoshen",
+      "to": "CH-caozhi",
+      "layer": "narrative",
+      "label": "赠明珰寄心",
+      "fuQuote": "献江南之明珰。虽潜处于太阴，长寄心于君王。",
+      "chapter": "幕4",
+      "credibility": "高",
+      "note": "离别信物：明珰"
+    },
+    {
+      "id": "E08",
+      "from": "CH-caozhi",
+      "to": "CH-luoshen",
+      "layer": "narrative",
+      "label": "轻舟追寻",
+      "fuQuote": "冀灵体之复形，御轻舟而上溯。",
+      "chapter": "幕4",
+      "credibility": "高",
+      "note": ""
+    },
+    {
+      "id": "E09",
+      "from": "CH-caozhi",
+      "to": "CH-luoshen",
+      "layer": "narrative",
+      "label": "怅望盘桓",
+      "fuQuote": "揽騑辔以抗策，怅盘桓而不能去。",
+      "chapter": "幕4",
+      "credibility": "高",
+      "note": ""
+    },
+    {
+      "id": "E10",
+      "from": "CH-xiangfei",
+      "to": "CH-luoshen",
+      "layer": "deity",
+      "label": "伴从",
+      "fuQuote": "从南湘之二妃。",
+      "chapter": "幕3",
+      "credibility": "中",
+      "note": ""
+    },
+    {
+      "id": "E11",
+      "from": "CH-hanbin",
+      "to": "CH-luoshen",
+      "layer": "deity",
+      "label": "伴从",
+      "fuQuote": "携汉滨之游女。",
+      "chapter": "幕3",
+      "credibility": "中",
+      "note": ""
+    },
+    {
+      "id": "E12",
+      "from": "zhongling",
+      "to": "CH-luoshen",
+      "layer": "deity",
+      "label": "命俦啸侣",
+      "fuQuote": "尔乃众灵杂遝，命俦啸侣。或戏清流，或翔神渚，或采明珠，或拾翠羽。",
+      "chapter": "幕3",
+      "credibility": "中",
+      "note": "戏清流／翔神渚／采明珠／拾翠羽"
+    },
+    {
+      "id": "E13",
+      "from": "CH-pingyi",
+      "to": "CH-luoshen",
+      "layer": "deity",
+      "label": "收风",
+      "fuQuote": "于是屏翳收风。",
+      "chapter": "幕3→幕5",
+      "credibility": "中",
+      "note": "气象神为车驾扫清气象；卡表 C09 归幕3"
+    },
+    {
+      "id": "E14",
+      "from": "CH-chuanhou",
+      "to": "CH-luoshen",
+      "layer": "deity",
+      "label": "静波",
+      "fuQuote": "川后静波。",
+      "chapter": "幕3→幕5",
+      "credibility": "中",
+      "note": "气象神为车驾扫清气象；卡表 C09 归幕3"
+    },
+    {
+      "id": "E15",
+      "from": "CH-fengyi",
+      "to": "CH-luoshen",
+      "layer": "deity",
+      "label": "鸣鼓",
+      "fuQuote": "冯夷鸣鼓。",
+      "chapter": "幕3→幕5",
+      "credibility": "中",
+      "note": "仪仗乐舞；卡表 C10 归幕3"
+    },
+    {
+      "id": "E16",
+      "from": "CH-nuwa",
+      "to": "CH-luoshen",
+      "layer": "deity",
+      "label": "清歌",
+      "fuQuote": "女娲清歌。",
+      "chapter": "幕3→幕5",
+      "credibility": "中",
+      "note": "仪仗乐舞；卡表 C10 归幕3"
+    },
+    {
+      "id": "E17",
+      "from": "CH-wenyu",
+      "to": "CH-yunche",
+      "layer": "deity",
+      "label": "警乘",
+      "fuQuote": "腾文鱼以警乘。",
+      "chapter": "幕5",
+      "credibility": "高",
+      "note": ""
+    },
+    {
+      "id": "E18",
+      "from": "CH-liulong",
+      "to": "CH-luoshen",
+      "layer": "deity",
+      "label": "驾云车",
+      "fuQuote": "六龙俨其齐首，载云车之容裔。",
+      "chapter": "幕5",
+      "credibility": "高",
+      "note": ""
+    },
+    {
+      "id": "E19",
+      "from": "CH-jingni",
+      "to": "CH-yunche",
+      "layer": "deity",
+      "label": "夹毂护卫",
+      "fuQuote": "鲸鲵踊而夹毂。",
+      "chapter": "幕5",
+      "credibility": "中",
+      "note": ""
+    },
+    {
+      "id": "E20",
+      "from": "CH-shuiqin",
+      "to": "CH-yunche",
+      "layer": "deity",
+      "label": "翔而为卫",
+      "fuQuote": "水禽翔而为卫。",
+      "chapter": "幕5",
+      "credibility": "中",
+      "note": ""
+    },
+    {
+      "id": "E21",
+      "from": "CH-shenyu",
+      "to": "CH-caozhi",
+      "layer": "allusion",
+      "label": "题材承袭",
+      "fuQuote": "感宋玉对楚王神女之事，遂作斯赋。",
+      "chapter": "序",
+      "credibility": "高",
+      "note": "人神相恋范式源头（C01）"
+    },
+    {
+      "id": "E22",
+      "from": "CH-jiaofu",
+      "to": "CH-caozhi",
+      "layer": "allusion",
+      "label": "用典自警",
+      "fuQuote": "感交甫之弃言兮。",
+      "chapter": "幕2",
+      "credibility": "中",
+      "note": "汉皋解佩，佩失人灭（C07）"
+    },
+    {
+      "id": "E23",
+      "from": "CH-paoniu",
+      "to": "CH-luoshen",
+      "layer": "allusion",
+      "label": "星象之叹",
+      "fuQuote": "叹匏瓜之无匹兮，咏牵牛之独处。",
+      "chapter": "幕3",
+      "credibility": "中",
+      "note": "无匹／独处（C08）"
+    },
+    {
+      "id": "E24",
+      "from": "CH-caozhi",
+      "to": "painter-gukaizhi",
+      "layer": "history",
+      "label": "依赋作图",
+      "fuQuote": "约180年后，顾恺之把赋文逐段画成长卷。",
+      "chapter": "画外",
+      "credibility": "高",
+      "note": "《文选》卷十九；《历代名画记》（S01）"
+    },
+    {
+      "id": "E25",
+      "from": "CH-caozhi",
+      "to": "zhen-shi",
+      "layer": "history",
+      "label": "感甄说（⚠两说并存）",
+      "fuQuote": "①李善注引《记》：本名《感甄》，为怀念甄氏而作；②袁本、茶陵本无此注，清胡克家《文选考异》指为后人附会；另有“寄心君王”政治寓言解。",
+      "chapter": "画外·争议",
+      "credibility": "中（两说并存）",
+      "note": "图鉴不给结论，两说并列（S02）"
+    },
+    {
+      "id": "E26",
+      "from": "shenge-mifei",
+      "to": "CH-luoshen",
+      "layer": "history",
+      "label": "神格溯源",
+      "fuQuote": "古人有言：斯水之神，名曰宓妃。",
+      "chapter": "画外",
+      "credibility": "高",
+      "note": "伏羲之女，溺洛水为神（李善注）"
+    },
+    {
+      "id": "E27",
+      "from": "v-liaobo",
+      "to": "v-boston",
+      "layer": "history",
+      "label": "以临补摹",
+      "fuQuote": "辽博本独缺“解玉佩而要之”一段；1643年袁枢、王鼎以辽博本为底本临写补全，明临本现藏波士顿。",
+      "chapter": "版本层",
+      "credibility": "中",
+      "note": "（S11）"
+    },
+    {
+      "from": "CH-jinghong",
+      "to": "CH-luoshen",
+      "layer": "allusion",
+      "label": "翩若惊鸿",
+      "id": "E28"
+    },
+    {
+      "from": "CH-youlong",
+      "to": "CH-luoshen",
+      "layer": "allusion",
+      "label": "婉若游龙",
+      "id": "E29"
+    },
+    {
+      "from": "CH-caozhi",
+      "to": "CH-yupei",
+      "layer": "narrative",
+      "label": "随身佩玉",
+      "id": "E30"
+    },
+    {
+      "from": "CH-yupei",
+      "to": "CH-luoshen",
+      "layer": "narrative",
+      "label": "解佩相赠",
+      "id": "E31"
+    },
+    {
+      "from": "CH-luoshen",
+      "to": "CH-qiongdi",
+      "layer": "narrative",
+      "label": "持琼珶",
+      "id": "E32"
+    },
+    {
+      "from": "CH-qiongdi",
+      "to": "CH-caozhi",
+      "layer": "narrative",
+      "label": "以为约",
+      "id": "E33"
+    },
+    {
+      "from": "CH-luoshen",
+      "to": "CH-mingdang",
+      "layer": "narrative",
+      "label": "持明珰",
+      "id": "E34"
+    },
+    {
+      "from": "CH-mingdang",
+      "to": "CH-caozhi",
+      "layer": "narrative",
+      "label": "赠寄心",
+      "id": "E35"
+    },
+    {
+      "from": "CH-caozhi",
+      "to": "CH-pufu",
+      "layer": "narrative",
+      "label": "侍从随行",
+      "id": "E36"
+    },
+    {
+      "from": "CH-pufu",
+      "to": "CH-yuzhe",
+      "layer": "narrative",
+      "label": "协同御驾",
+      "id": "E37"
+    },
+    {
+      "from": "CH-chuangguan",
+      "to": "CH-yunche",
+      "layer": "deity",
+      "label": "仪仗侍从",
+      "id": "E38"
+    }
+  ],
+  "extraNodes": [
+    {
+      "id": "zhongling",
+      "name": "众灵",
+      "kind": "node",
+      "note": "随洛神出游的群神：戏清流、翔神渚、采明珠、拾翠羽（C08）。"
+    },
+    {
+      "id": "zhen-shi",
+      "name": "甄氏",
+      "kind": "node",
+      "note": "感甄说主人公之一。此说仅见于李善注引《记》，清人考为附会，两说并存（S02）。"
+    },
+    {
+      "id": "shenge-mifei",
+      "name": "宓妃·神话原型",
+      "kind": "node",
+      "note": "伏羲氏之女，溺于洛水而为神（李善注），洛神神格的源头。"
+    },
+    {
+      "id": "painter-gukaizhi",
+      "name": "顾恺之（画家）",
+      "kind": "painter",
+      "note": "东晋画家，约345—406；“才绝、画绝、痴绝”。依《洛神赋》作图，真迹无存，传世皆为摹本。"
+    },
+    {
+      "id": "v-liaobo",
+      "name": "辽博本",
+      "kind": "version",
+      "note": "辽宁省博物馆藏，约12世纪中期宋摹；唯一分段书写赋文本，独缺“解玉佩而要之”段。"
+    },
+    {
+      "id": "v-boston",
+      "name": "波士顿明临本",
+      "kind": "version",
+      "note": "明崇祯十六年（1643）袁枢书赋、王鼎临画，据辽博本补全缺段；2018年翁万戈捐赠。"
+    }
+  ]
+}

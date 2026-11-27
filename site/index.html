@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>洛神赋图 · 数字图鉴 | 丹青活起来</title>
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css?v=3.5">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="brand">
+    <span class="logo-mark" aria-hidden="true">
+      <svg viewBox="0 0 48 48" role="img" aria-label="洛神赋图徽记">
+        <defs>
+          <radialGradient id="lgJade" cx="34%" cy="26%" r="82%">
+            <stop offset="0%" stop-color="#4A8B80"/>
+            <stop offset="56%" stop-color="#255550"/>
+            <stop offset="100%" stop-color="#122F2C"/>
+          </radialGradient>
+          <linearGradient id="lgGold" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#F6E3AD"/>
+            <stop offset="50%" stop-color="#C9A85C"/>
+            <stop offset="100%" stop-color="#8E6B2F"/>
+          </linearGradient>
+        </defs>
+        <circle cx="24" cy="24" r="23" fill="url(#lgJade)" stroke="url(#lgGold)" stroke-width="1.6"/>
+        <circle cx="24" cy="24" r="19" fill="none" stroke="#E8CF8B" stroke-width=".7" opacity=".55"/>
+        <text x="24" y="27" text-anchor="middle" font-family="KaiTi,STKaiti,serif" font-size="19" font-weight="700" fill="#F6EACB">洛</text>
+        <path d="M11 33.5 q3.2 -2.6 6.5 0 t6.5 0 t6.5 0 t6.5 0" fill="none" stroke="#E8CF8B" stroke-width="1.1" stroke-linecap="round" opacity=".6"/>
+        <path d="M13 37 q3 -2.2 6 0 t6 0 t6 0" fill="none" stroke="#E8CF8B" stroke-width=".9" stroke-linecap="round" opacity=".35"/>
+      </svg>
+    </span>
+    <div class="brand-text">
+      <h1>《洛神赋图》数字图鉴</h1>
+      <p>丹青活起来 · A001 · 传东晋顾恺之（宋摹本）</p>
+    </div>
+  </div>
+  <nav id="nav">
+    <button class="nav-btn active" data-target="home">首页</button>
+    <button class="nav-btn" data-target="chapters">分区章节</button>
+    <button class="nav-btn" data-target="characters">人物形象</button>
+    <button class="nav-btn" data-target="relations">人物关系</button>
+    <button class="nav-btn" data-target="fuwen">赋文赏析</button>
+    <button class="nav-btn" data-target="allusions">典故库</button>
+    <button class="nav-btn" data-target="painter">画家技法</button>
+    <button class="nav-btn" data-target="versions">版本流传</button>
+    <button class="nav-btn" data-target="about">关于本站</button>
+  </nav>
+</header>
+
+<div id="loadBanner" class="load-banner hidden">
+  ⚠ 数据加载失败。请用本地服务器预览：在 <b>E:\洛神赋</b> 目录运行 <code>python -m http.server 8080</code>，
+  然后访问 <a href="http://127.0.0.1:8080/site/">http://127.0.0.1:8080/site/</a>
+</div>
+
+<main>
+  <section id="home" class="section active">
+    <h2 class="sec-title">作品总览</h2>
+    <p class="sec-sub">A001 · 洛神赋图 —— 图文互证的传世长卷（数据驱动，内容初稿）</p>
+    <div id="homeBody"></div>
+  </section>
+
+  <section id="chapters" class="section">
+    <h2 class="sec-title">分区章节 · 五幕长卷</h2>
+    <p class="sec-sub">移步换景：洛水初遇 → 陈情解佩 → 众神列阵 → 怅望盘桓 → 乘龙归去</p>
+    <div id="chaptersBody"></div>
+  </section>
+
+  <section id="characters" class="section">
+    <h2 class="sec-title">人物形象分析</h2>
+    <p class="sec-sub">24 张人物卡 · 12 张配形象设定图 · 八字段 + 形象分析 · 点击卡片看全文与画中原型</p>
+    <div id="charactersBody"></div>
+  </section>
+
+  <section id="relations" class="section">
+    <h2 class="sec-title">人物关系</h2>
+    <p class="sec-sub">27 条关系边 · 四图层切换 · 悬停聚焦关系网络 · 点击节点看人物卡、点线看赋文依据</p>
+    <div id="relationsBody"></div>
+  </section>
+
+  <section id="fuwen" class="section">
+    <h2 class="sec-title">赋文赏析</h2>
+    <p class="sec-sub">曹植《洛神赋》全篇 · 35 个点亮单元 · 点击句子看典故与关系依据</p>
+    <div id="fuwenBody"></div>
+  </section>
+
+  <section id="allusions" class="section">
+    <h2 class="sec-title">典故库</h2>
+    <p class="sec-sub">15 张典故卡（LSF-C01–C15）· 一幅画一段传奇</p>
+    <div id="allusionsBody"></div>
+  </section>
+
+  <section id="painter" class="section">
+    <h2 class="sec-title">画家与技法</h2>
+    <p class="sec-sub">顾恺之：画绝、才绝、痴绝 · 附术语表</p>
+    <div id="painterBody"></div>
+  </section>
+
+  <section id="versions" class="section">
+    <h2 class="sec-title">版本与流传</h2>
+    <p class="sec-sub">一画多本：11 节点摹本谱系 · 递藏时间轴 · 四个故事</p>
+    <div id="versionsBody"></div>
+  </section>
+
+  <section id="about" class="section">
+    <h2 class="sec-title">关于本站</h2>
+    <p class="sec-sub">学术纪律 · 合规声明 · 数据来源</p>
+    <div id="aboutBody"></div>
+  </section>
+</main>
+
+<footer>
+  丹青活起来 · 中国传世人物画数字图鉴 —— A001《洛神赋图》作品包 v0.1（内容初稿，待专业审校）
+  <br>数据来源：项目资料包《项目1：丹青活起来》· 本页所有画作均为宋摹本，非原作真迹
+</footer>
+
+<div id="modalOverlay" class="modal-overlay hidden">
+  <div class="modal">
+    <button class="modal-close" title="关闭">×</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<script src="js/graph.js?v=3.5"></script></script></script>
+<script src="js/main.js?v=3.4"></script>
+</body>
+</html>
