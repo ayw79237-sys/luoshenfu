@@ -112,7 +112,8 @@
     "source": "典故卡 C09；《楚辞》注疏",
     "credibility": "中",
     "imgs": [
-      "img/char/CH-chuanhou-1.jpg"
+      "img/char/CH-chuanhou-1.jpg",
+      "img/obj/CH-chuanhou-1.jpg"
     ],
     "imgsOrig": [
       "img/orig/CH-chuanhou.jpg"
@@ -136,7 +137,8 @@
     "source": "典故卡 C10；《楚辞·九歌·河伯》",
     "credibility": "中",
     "imgs": [
-      "img/char/CH-fengyi-1.jpg"
+      "img/char/CH-fengyi-1.jpg",
+      "img/obj/CH-fengyi-1.jpg"
     ],
     "imgsOrig": [
       "img/orig/CH-fengyi.jpg"
@@ -160,7 +162,8 @@
     "source": "典故卡 C10；《世本·作篇》",
     "credibility": "中",
     "imgs": [
-      "img/char/CH-nuwa-1.jpg"
+      "img/char/CH-nuwa-1.jpg",
+      "img/obj/CH-nuwa-1.jpg"
     ],
     "imgsOrig": [
       "img/orig/CH-nuwa.jpg"
@@ -233,7 +236,11 @@
       "解谜探案线索人"
     ],
     "source": "赋文 F1-3、F1-4；设计说明书角色卡",
-    "credibility": "高"
+    "credibility": "高",
+    "imgs": [
+      "img/obj/CH-yuzhe-1.jpg",
+      "img/obj/CH-yuzhe-2.jpg"
+    ]
   },
   {
     "id": "CH-pufu",
@@ -265,7 +272,10 @@
       "叙事支点"
     ],
     "source": "设计说明书角色卡【待馆方核定】",
-    "credibility": "低—中"
+    "credibility": "低—中",
+    "imgs": [
+      "img/obj/CH-chuangguan-1.jpg"
+    ]
   },
   {
     "id": "CH-jinghong",
@@ -402,7 +412,10 @@
       "信物支线"
     ],
     "source": "典故卡 C06；故事 S11",
-    "credibility": "高"
+    "credibility": "高",
+    "imgs": [
+      "img/obj/CH-yupei-1.jpg"
+    ]
   },
   {
     "id": "CH-qiongdi",
@@ -458,7 +471,10 @@
       "集卡"
     ],
     "source": "典故卡 C12、C13；六表 V007",
-    "credibility": "高"
+    "credibility": "高",
+    "imgs": [
+      "img/obj/CH-yunche-1.jpg"
+    ]
   },
   {
     "id": "CH-shenyu",

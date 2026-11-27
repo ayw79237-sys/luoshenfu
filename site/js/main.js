@@ -52,8 +52,10 @@ document.addEventListener('keydown', function (e) {
 function charGallery(c) {
   function figs(list, caption) {
     return (list || []).map(function (src, i) {
-      return '<figure><img src="' + src + '" alt="' + c.name + ' · ' + caption + '" loading="lazy">' +
-        '<figcaption>' + caption + (list.length > 1 ? ' · ' + (i + 1) : '') + '</figcaption></figure>';
+      // 器物设定图（img/obj/）单独标注，避免与人物形象混淆
+      var cap = src.indexOf('img/obj/') >= 0 ? '器物设定示意（AI 辅助生成）' : caption;
+      return '<figure><img src="' + src + '" alt="' + c.name + ' · ' + cap + '" loading="lazy">' +
+        '<figcaption>' + cap + (list.length > 1 ? ' · ' + (i + 1) : '') + '</figcaption></figure>';
     }).join('');
   }
   var ai = figs(c.imgs, '形象设定示意（AI 辅助生成）');
@@ -947,7 +949,7 @@ window.addEventListener('hashchange', function () {
 (function boot() {
   var files = ['work', 'chapters', 'characters', 'relations', 'allusions', 'fuwen', 'versions', 'painter'];
   Promise.all(files.map(function (f) {
-    return fetch('../data/' + f + '.json').then(function (r) {
+    return fetch('../data/' + f + '.json?v=2').then(function (r) {
       if (!r.ok) throw new Error(f + ' HTTP ' + r.status);
       return r.json();
     });
