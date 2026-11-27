@@ -1,0 +1,312 @@
+/* 山水一境：所有分区在同一幅画中展开。 */
+:root { --silk:#bea17a; --silk2:#d9bd93; --card:#ead5b0; --line:#8d6c435c; --green:#63482e; --green-d:#3c2a1c; --gold:#835827; --ink:#33251b; --muted:#5f4a35; --cinnabar:#8d3c2e; }
+* { scrollbar-width:thin; scrollbar-color:#79573866 transparent; }
+html, body { height:100%; overflow:hidden; }
+body { background:#b79975; isolation:isolate; }
+.site-landscape { position:fixed; inset:-18px; filter:blur(5px); z-index:-2; pointer-events:none; background:#b79975 url('../img/landscape-ending.webp') center / cover no-repeat; }
+.site-landscape::after { content:""; position:absolute; inset:0; background:radial-gradient(ellipse at 53% 44%,#eddbb891 0%,#e3c79c42 48%,transparent 82%); transition:opacity .35s; }
+.is-home .site-landscape::after { opacity:0; }
+.site-header, .is-home .site-header { position:fixed; inset:0 0 auto; min-height:0; height:90px; padding:24px 4vw; background:none; border:none; backdrop-filter:none; pointer-events:none; }
+.brand { display:flex; align-items:center; gap:14px; width:fit-content; margin:0; pointer-events:auto; max-width:none; }
+.logo-mark { width:48px; height:54px; filter:none; transition:none; }
+.logo-mark img { display:block; width:100%; height:100%; object-fit:contain; }
+.brand:hover .logo-mark { transform:none; filter:none; }
+.brand-text h1 { margin:0; font-size:23px; line-height:1.45; font-weight:400; letter-spacing:6px; color:#34463f; }
+.brand-text p { font-size:9px; line-height:1.7; letter-spacing:2px; margin:5px 0 0; color:#5a4937; }
+#nav { pointer-events:auto; position:fixed; bottom:20px; left:50%; transform:translateX(-50%); display:flex; justify-content:center; align-items:center; gap:16px; width:max-content; max-width:94vw; margin:0; padding:14px 24px 8px; flex-wrap:nowrap; }
+#nav::before { content:""; position:absolute; inset:-24px -50px -24px; z-index:-1; background:radial-gradient(ellipse,#e5cda7b5,transparent 72%); pointer-events:none; }
+.nav-btn { position:relative; flex:none; min-height:44px; padding:9px 8px; border:0; border-radius:0; background:transparent; font-size:14px; letter-spacing:3px; color:#46301f; white-space:nowrap; transition:color .2s; }
+.nav-btn:hover, .nav-btn.active { background:transparent; border:0; color:#7b3027; }
+.nav-btn.active::after { content:""; position:absolute; bottom:0; left:calc(50% - 2px); width:4px; height:4px; background:#8d3c2e; transform:rotate(45deg); }
+main, .is-home main { position:fixed; inset:108px 8vw 112px; max-width:none; min-height:0; padding:0; margin:0; }
+.section, .section:not(#home), #homeBody { background:none; border:0; box-shadow:none; border-radius:0; padding:0; }
+.section { height:100%; }
+.section:not(#home) { overflow:auto; padding:0 18px 20px; }
+.section.active { animation:scene-arrive .35s ease both; }
+@keyframes scene-arrive { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+.sec-title { font-size:27px; font-weight:400; letter-spacing:6px; margin:0 0 6px; color:#3b291c; }
+.sec-sub { font-size:12px; color:#60472e; letter-spacing:1px; margin-bottom:22px; max-width:800px; }
+.card, .stat, .char-card, .allu-card, .story-card, .fu-block, .term-item, .anec, .rep { background:none; border:0; border-radius:0; box-shadow:none; }
+.card { padding:12px 0 20px; margin-bottom:10px; }
+.card h3 { font-weight:400; font-size:19px; letter-spacing:3px; }
+.grid { gap:28px; }
+.grid-3 { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.notice { background:#dfc39536; border:0; border-left:1px solid #8b62385e; border-radius:0; padding:5px 14px; color:#664b30; }
+.quote { background:#e6cca144; border-left:1px solid #94704480; border-radius:0; }
+.chip, .filters button { min-height:40px; padding:4px 12px; background:none; border:0; border-radius:0; color:#513923; box-shadow:none; }
+.chip:hover, .chip.gold:hover, .chip.red:hover { background:#9b714521; color:#6e3126; }
+.filters button.active, .filters .chip.active, .filters .chip.red { background:none; color:#8a3328; box-shadow:inset 0 -1px #8a332890; }
+.filters { gap:14px; margin-bottom:16px; }
+.btn { min-height:44px; background:#725035; border-radius:1px; }
+.btn.ghost { border:0; border-bottom:1px solid #80603e80; }
+footer { display:none; }
+button:focus-visible, [tabindex]:focus-visible { outline:2px solid #7d3d29; outline-offset:4px; }
+/* 入画：入口沿两岸展开，河心留白。 */
+#home { overflow:visible; }
+#home > .sec-title, #home > .sec-sub { display:none; }
+#homeBody { position:relative; height:100%; }
+.scene-inscription { position:absolute; right:-2vw; top:-18px; display:flex; flex-direction:row-reverse; gap:10px; color:#4d3626; }
+.scene-inscription > span { writing-mode:vertical-rl; font-size:22px; letter-spacing:9px; line-height:1.7; }
+.scene-inscription i { writing-mode:vertical-rl; font-size:10px; font-style:normal; letter-spacing:3px; opacity:.8; padding-top:6px; }
+.scene-portals { position:absolute; inset:0; }
+.scene-portal { position:absolute; display:flex; align-items:center; gap:16px; min-width:230px; min-height:80px; padding:8px; background:none; border:0; text-align:left; color:#3d2b1d; cursor:pointer; font:inherit; }
+.portal-seal { display:flex; align-items:center; justify-content:center; writing-mode:vertical-rl; width:34px; height:62px; font-size:15px; letter-spacing:5px; border:1px solid #7251329c; color:#654329; position:relative; }
+.portal-seal::before { content:""; position:absolute; inset:3px; border:1px solid #72513245; }
+.portal-copy { display:flex; flex-direction:column; gap:6px; }
+.portal-copy b { font-size:23px; font-weight:400; letter-spacing:5px; }
+.portal-copy small { font-size:11px; letter-spacing:2px; color:#654c33; }
+.scene-portal:hover .portal-seal { background:#863c2cd9; border-color:#863c2c; color:#f0ddba; }
+.scene-portal:hover .portal-copy b { color:#812f25; }
+.portal-0 { left:8%; top:14%; }.portal-1 { left:3%; top:43%; }.portal-2 { left:11%; top:71%; }
+.portal-3 { right:8%; top:24%; }.portal-4 { right:1%; top:52%; }.portal-5 { right:9%; top:79%; }
+.scene-colophon { position:absolute; bottom:-20px; left:0; right:0; display:flex; align-items:center; justify-content:space-between; font-size:10px; color:#59412d; letter-spacing:2px; }
+.scene-colophon button { color:inherit; font:inherit; background:none; border:0; min-height:44px; border-bottom:1px solid #7955364a; cursor:pointer; letter-spacing:2px; }
+/* 章节：幕序、画面与导赏在同一场景中并置。 */
+#chapters { overflow:hidden; }
+#chapters > .sec-title { font-size:17px; letter-spacing:5px; }
+#chapters > .sec-sub { display:none; }
+#chaptersBody { display:grid; grid-template-columns:108px minmax(0,1fr) 230px; gap:32px; height:calc(100% - 42px); padding-top:20px; }
+.chapter-rail { display:flex; flex-direction:column; gap:20px; padding-top:24px; }
+.chapter-stop { display:flex; gap:12px; align-items:center; min-height:52px; background:none; border:0; padding:0; color:#715438; text-align:left; font:inherit; cursor:pointer; }
+.chapter-stop span { font-size:22px; font-weight:400; border-right:1px solid #80614155; padding-right:12px; }
+.chapter-stop b { font-size:13px; font-weight:400; letter-spacing:2px; }
+.chapter-stop.active { color:#8c3728; }.chapter-stop.active span { border-color:#8c3728; }
+.chapter-composition { min-width:0; min-height:0; display:flex; flex-direction:column; }
+.chapter-heading { position:relative; }
+.chapter-eyebrow { font-size:10px; letter-spacing:3px; color:#6e5034; }
+.chapter-title { font-size:32px; font-weight:400; letter-spacing:8px; margin:2px 0 4px; }
+.chapter-heading p { font-size:12px; color:#65462b; letter-spacing:2px; margin:0; }
+.chapter-modes { display:flex; gap:20px; border-bottom:1px solid #7b5a3330; margin:16px 0 10px; }
+.chapter-modes button { min-height:42px; padding:5px 2px; background:none; border:0; font:inherit; font-size:13px; color:#63482f; letter-spacing:3px; cursor:pointer; }
+.chapter-modes button.active { color:#8c3728; box-shadow:0 1px #8c3728; }
+.chapter-panes { min-height:0; flex:1; overflow:auto; padding-right:6px; }
+.chapter-pane { display:none; }.chapter-pane.active { display:block; }
+.chapter-painting { margin:0 0 14px; }
+.chapter-painting img { display:block; width:100%; height:230px; object-fit:cover; mix-blend-mode:multiply; mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent); }
+.chapter-painting figcaption { text-align:center; font-size:10px; letter-spacing:3px; color:#684c30; padding:8px 0; }
+.chapter-guide { overflow:auto; padding:60px 0 0 20px; border-left:1px solid #72502e33; font-size:13px; line-height:2.3; }
+.scene-kicker { font-size:17px; letter-spacing:6px; }.chapter-guide p { margin:12px 0; }
+.chapter-guide small { font-size:10px; color:#71563b; }.chapter-guide summary { cursor:pointer; font-size:12px; }
+.pano-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+.pano-item { border:0; border-radius:0; background:none; }.pano-item img { height:95px; mix-blend-mode:multiply; mask-image:linear-gradient(0deg,transparent,#000 12%); }.pano-item figcaption { font-size:9px; padding:2px 0; color:#59422e; }
+.fu-block { padding:10px 0; font-size:15px; line-height:2.5; }
+.fu-unit.lit { background:#e7c38980; box-shadow:none; border-radius:0; }.fu-unit.dim { opacity:.55; }
+.chapter-video { padding:0; }.chapter-video h3 { display:none; }.chapter-video > .muted { font-size:10px; }
+.vplayer-wrap { border:none; border-radius:0; box-shadow:none; background:transparent; }
+.vplayer { border:0; }.vthumbs { background:none; }.vseg { border-radius:0; }
+.scene-text-entry { display:block; width:100%; background:none; border:0; border-bottom:1px solid #785a362b; padding:18px 0; text-align:left; font:inherit; cursor:pointer; color:#42301f; }
+.scene-text-entry b { display:block; font-size:19px; font-weight:400; letter-spacing:3px; }.scene-text-entry span { font-size:12px; color:#684d32; }
+.scene-person-list { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; }.scene-person-entry { background:none; border:0; font:inherit; color:#46301f; cursor:pointer; padding:8px 0; }.scene-person-entry img { width:100%; height:160px; object-fit:cover; mix-blend-mode:multiply; mask-image:linear-gradient(0deg,transparent,#000 16%); }.scene-person-entry b { display:block; font-size:14px; font-weight:400; letter-spacing:3px; }.person-mark { display:grid; place-items:center; font-size:60px; color:#79533380; height:160px; }
+/* 人物：无框画像与题名。 */
+#charactersBody > .grid { grid-template-columns:repeat(5,minmax(0,1fr)); gap:26px; }
+.char-card { padding:0 0 14px; cursor:pointer; transition:transform .2s; }
+.char-card:hover { box-shadow:none; transform:translateY(-4px); }
+.char-card .cimg { margin:0 0 8px; border:0; border-radius:0; background:none; mask-image:linear-gradient(0deg,transparent,#000 15%,#000 88%,transparent); }
+.char-card .cimg img { height:190px; mix-blend-mode:multiply; }
+.char-card .cname { font-size:18px; letter-spacing:2px; }.char-card .cname .badge { display:none; }
+.char-card .cgroup { font-size:10px; }.char-card .cvisual { border:0; padding:0; font-size:11px; line-height:1.8; }
+.char-card:not(.has-img) { padding-top:20px; align-self:center; }
+/* 图谱：线与节点直接落在山水上，没有独立画布底板。 */
+#relations { overflow:hidden; }
+#relations .sec-sub { margin-bottom:6px; }
+#relationsBody { position:relative; height:calc(100% - 82px); display:flex; flex-direction:column; }
+#relationsBody > .filters { margin:0; gap:18px; }
+#relationsBody .legend { font-size:10px; margin:4px 0 0; gap:18px; color:#5c432b; }
+#graphBox { flex:1; min-height:0; background:transparent; border:0; border-radius:0; box-shadow:none; padding:0; overflow:auto; }
+.graph-wrap { height:100%; position:relative; }
+.graph-tools { position:absolute; bottom:0; left:0; right:0; padding:0; z-index:1; font-size:10px; color:#60462d; }
+.graph-replay { border:0; border-bottom:1px solid #8b633b5c; background:none; font-size:11px; min-height:40px; border-radius:0; }
+#graphBox svg { width:100%; height:calc(100% - 30px); min-width:0; }
+#graphBox svg .graph-surface { fill:none; }
+#graphBox svg .nbody { fill:#d7b88fd6; stroke:#735137; }
+#graphBox svg .n-core .nbody { fill:#e2c28f; stroke:#86572f; }
+#graphBox svg .edge-g rect { fill:#e0c49b; fill-opacity:.55; stroke:none; }
+#graphBox svg .elabel-light { fill:#533a23; font-size:10px; }
+#relationsBody > p.muted { font-size:10px; margin:3px 0 0; }
+/* 其余内容如册页散落，不再堆叠卡框。 */
+.allu-card, .story-card { padding:16px 0; border-bottom:1px solid #7857393b; }
+.allu-card .atitle { font-size:22px; font-weight:400; letter-spacing:3px; }.allu-card .aid { font-size:10px; }.allu-card .aquote { font-size:13px; }.badge { border-width:0 0 1px; border-radius:0; background:none !important; padding:0 4px; font-size:10px; }
+.term-item { border-bottom:1px solid #7f5e392e; padding:12px 0; }.term-grid { gap:15px 26px; }
+.anec { padding-left:14px; border-left:1px solid #88623a55; }.rep { border-bottom:1px solid #88623a33; }
+#versionsBody .card .card { border-bottom:1px solid #79533433; }
+.modal-overlay { background:#34261955; backdrop-filter:blur(3px); }
+.modal { background:radial-gradient(ellipse at center,#e9d1abeF 45%,#d8b98ff5); border:1px solid #96724770; border-radius:2px; box-shadow:0 20px 90px #2f1b1b40; max-width:780px; max-height:83svh; }
+.modal-close { width:44px; height:44px; top:3px; right:3px; }
+.modal .card { background:none; }.modal .scroll-frame { background:#57412c; }.modal .char-gallery figure { border:0; border-radius:0; background:none; }.modal .char-gallery img { background:transparent; mix-blend-mode:multiply; }
+.modal .char-gallery figcaption { border:0; }
+@media (min-width:1700px) { main,.is-home main { inset-inline:12vw; } #chaptersBody { grid-template-columns:120px minmax(0,1fr) 280px; gap:50px; }.chapter-painting img { height:300px; } }
+@media (max-width:1100px) {
+ main,.is-home main { inset:100px 4vw 108px; }
+ #nav { gap:6px; padding-inline:12px; }.nav-btn { font-size:12px; letter-spacing:2px; }
+ #chaptersBody { grid-template-columns:86px minmax(0,1fr) 190px; gap:20px; }.chapter-stop { gap:7px; }.chapter-stop b { font-size:11px; }
+ #charactersBody > .grid { grid-template-columns:repeat(4,minmax(0,1fr)); }
+ .scene-portal { min-width:205px; }.portal-copy b { font-size:20px; }.portal-copy small { font-size:10px; letter-spacing:1px; }
+}
+@media (max-width:650px) {
+ .site-header,.is-home .site-header { height:78px; padding:15px 22px; }.brand { gap:11px; }.logo-mark { width:38px; height:43px; }.brand-text h1 { font-size:19px; letter-spacing:5px; }.brand-text p { font-size:8px; letter-spacing:1.5px; margin-top:3px; }
+ .site-landscape { background-position:31% center; }.site-landscape::after { background:linear-gradient(90deg,#e1c69d90,#e3c9a4c2 48%,#e4c9a196); }
+ main,.is-home main { inset:88px 14px 90px; }
+ #nav { justify-content:flex-start; bottom:12px; left:12px; right:12px; transform:none; width:auto; max-width:none; gap:8px; padding:10px 4px; overflow-x:auto; scrollbar-width:none; }
+ #nav::-webkit-scrollbar { display:none; }#nav::before { position:fixed; inset:auto 0 0; height:90px; background:linear-gradient(transparent,#ddbf95e8); }
+ .nav-btn { min-height:44px; font-size:12px; letter-spacing:2px; padding:8px; }
+ .section:not(#home) { padding:0 8px 14px; }.sec-title { font-size:23px; letter-spacing:4px; }.sec-sub { font-size:10px; margin-bottom:15px; }
+ .scene-inscription { right:2px; top:-5px; gap:3px; }.scene-inscription > span { font-size:15px; letter-spacing:6px; }.scene-inscription i { display:none; }
+ .scene-portal { min-width:0; width:46%; gap:8px; padding:4px; min-height:76px; }.portal-seal { width:25px; height:50px; font-size:12px; letter-spacing:4px; flex:none; }.portal-copy b { font-size:17px; letter-spacing:2px; }.portal-copy small { font-size:9px; line-height:1.8; letter-spacing:0; max-width:100px; }
+ .portal-0 { left:2%; top:20%; }.portal-1 { left:0; top:45%; }.portal-2 { left:3%; top:70%; }.portal-3 { right:0; top:31%; }.portal-4 { right:0; top:56%; }.portal-5 { right:0; top:81%; }
+ .scene-colophon { bottom:-12px; font-size:8px; letter-spacing:1px; }.scene-colophon > span { display:none; }
+ #chapters { overflow:auto; }#chaptersBody { grid-template-columns:minmax(0,1fr); display:flex; flex-direction:column; gap:14px; height:auto; padding-top:5px; }
+ .chapter-rail { flex-direction:row; gap:9px; overflow-x:auto; padding:3px 0 8px; flex:none; }.chapter-stop { flex:none; gap:5px; min-height:44px; }.chapter-stop span { font-size:17px; padding-right:5px; }.chapter-stop b { writing-mode:vertical-rl; font-size:11px; letter-spacing:2px; }
+ .chapter-composition { min-height:420px; }.chapter-title { font-size:28px; }.chapter-heading p { font-size:10px; letter-spacing:1px; }.chapter-modes { gap:24px; margin-top:10px; }.chapter-modes button { font-size:12px; }
+ .chapter-panes { max-height:420px; }.chapter-painting img { height:180px; }.chapter-guide { padding:5px 0 0; border:0; overflow:visible; font-size:12px; line-height:2.2; }.scene-kicker { font-size:15px; }.chapter-guide small { font-size:9px; }
+ .scene-person-list { grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }.scene-person-entry img,.person-mark { height:120px; }
+ #charactersBody > .grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; }.char-card .cimg img { height:180px; }.char-card .cname { font-size:16px; }.filters { gap:4px; }.filters button,.chip { font-size:11px; padding:3px 8px; min-height:44px; }
+ .grid-3,.grid-2 { grid-template-columns:minmax(0,1fr); }.grid { gap:12px; }
+ #relations { overflow:auto; }#relationsBody { height:620px; }#relationsBody > .filters { gap:3px; }.graph-tools .graph-tip { max-width:240px; font-size:9px; }#graphBox svg { min-width:660px; width:660px; height:470px; }.graph-wrap { width:660px; }.graph-tools { width:330px; position:sticky; bottom:0; }#relationsBody > p.muted { font-size:9px; }
+ .modal { padding:24px 17px; }.modal-overlay { padding:14px; }.kv { font-size:12px; }.kv th { white-space:normal; width:5em; }.card { padding-top:5px; }
+}
+@media (prefers-reduced-motion:reduce) { .section.active { animation:none; }*,*::before,*::after { scroll-behavior:auto !important; transition:none !important; } }
+/* 最后一层墨色与纸雾：在复杂山石上保持文字清晰。 */
+.scene-portal { isolation:isolate; }
+.scene-portal::after { content:""; position:absolute; inset:-12px -32px; z-index:-1; background:radial-gradient(ellipse,#e7d0aa77,transparent 72%); pointer-events:none; }
+.portal-copy small,.scene-colophon,.char-card .cgroup,.char-card .cvisual { color:#422d1c; text-shadow:0 0 7px #e5cda8,0 1px 5px #e5cda8; }
+.portal-copy b,.brand-text { text-shadow:0 1px 9px #e5cda866; }
+.portal-seal { color:#4b301d; border-color:#634126b3; }
+.char-card .cimg { mix-blend-mode:multiply; }
+.char-card .cimg img { mix-blend-mode:normal; }
+.modal { border:0; box-shadow:none; mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent); }
+#graphBox svg .elabel-light { font-size:11px; }
+#graphBox svg .nname { fill:#352315; }
+/* 卷轴开场与全屏画境对齐。 */
+.site-intro video { object-fit:cover; }
+.site-intro .si-tip { cursor:pointer; font:inherit; min-height:44px; animation:none; letter-spacing:3px; }
+.site-intro .si-sound { width:auto; min-width:80px; height:44px; padding:0 14px; border-radius:2px; font:inherit; font-size:12px; }
+/* 同景衔接：先留景，再虚化融合，最后显出入口。 */
+.site-intro { transition:opacity 1.4s cubic-bezier(.4,0,.2,1); }
+.site-intro video { transform:scale(1); filter:blur(0); transition:filter 1.8s cubic-bezier(.4,0,.2,1),transform 1.8s cubic-bezier(.4,0,.2,1),object-position 1.8s cubic-bezier(.4,0,.2,1); }
+.site-intro.settling video { filter:blur(5px); transform:scale(1.035); }
+.site-intro .si-tip,.site-intro .si-sound { transition:opacity .3s ease; }
+.site-intro.settling .si-tip,.site-intro.settling .si-sound { opacity:0; }
+.site-intro.quick-exit { transition-duration:.45s; }
+.site-intro.handoff.hide { transition-duration:.3s; }
+.site-intro.handoff .si-tip,.site-intro.handoff .si-sound { opacity:0; pointer-events:none; }
+.intro-handoff .scene-scroll { opacity:0; }
+.scene-scroll .scroll-progress,.scene-scroll .scroll-hint,.scene-scroll .hs-tag { transition:opacity .8s ease; }
+.intro-handoff .scene-scroll .scroll-progress,.intro-handoff .scene-scroll .scroll-hint,.intro-handoff .scene-scroll .hs-tag { opacity:0; }
+.site-header,main { transition:opacity 1s cubic-bezier(.2,0,0,1); }
+.intro-playing .site-header,.intro-playing main { opacity:0; visibility:hidden; pointer-events:none; }
+.scene-entering .scene-portal { animation:ink-emerge 1.2s cubic-bezier(.2,0,0,1) both; }
+.scene-entering .portal-0 { animation-delay:.05s; }.scene-entering .portal-3 { animation-delay:.18s; }
+.scene-entering .portal-1 { animation-delay:.31s; }.scene-entering .portal-4 { animation-delay:.44s; }
+.scene-entering .portal-2 { animation-delay:.57s; }.scene-entering .portal-5 { animation-delay:.70s; }
+.scene-entering #nav { animation:ink-emerge 1s .35s ease both; }
+@keyframes ink-emerge { from { opacity:0; translate:0 7px; } to { opacity:1; translate:0 0; } }
+@media (max-width:650px) { .site-intro.settling video { transform:scale(1.09); object-position:31% center; } }
+@media (prefers-reduced-motion:reduce) { .scene-entering .scene-portal,.scene-entering #nav { animation:none; } }
+/* 原视频卷轴中的画，与首页可交互长卷分别保留。 */
+.intro-painting { position:absolute; pointer-events:none; mix-blend-mode:multiply; }
+.site-intro.intro-composed { background:transparent; }
+.site-intro.intro-composed video { opacity:0; }
+.site-intro.intro-composed .intro-painting { mix-blend-mode:normal; transition:filter 1.8s cubic-bezier(.4,0,.2,1),transform 1.8s cubic-bezier(.4,0,.2,1); }
+.site-intro.intro-composed.settling .intro-painting { filter:blur(5px); transform:scale(1.035); }
+.site-intro .si-tip,.site-intro .si-sound { z-index:2; }
+.scene-scroll { position:absolute; top:28%; left:0; right:0; z-index:2; }
+.scene-scroll .scroll-head,.scene-scroll .scroll-note { display:none; }
+.scene-scroll .scroll-frame { background:linear-gradient(180deg,#7a5d3c,#443426); padding:11px 0; border-radius:1px; box-shadow:0 12px 32px #3c261c30; }
+.scene-scroll .scroll-frame::before { top:10px; }.scene-scroll .scroll-frame::after { bottom:10px; }
+.scene-scroll .scroll-viewport { height:clamp(170px,27vh,270px); }
+.scene-scroll .roller { width:14px; margin:-20px 0; }
+.scene-scroll .roller .knob { height:24px; width:19px; }.scene-scroll .roller .knob.top { top:-18px; }.scene-scroll .roller .knob.bottom { bottom:-18px; }
+.scene-scroll .seg.lead { width:190px; padding:16px; gap:10px; }.scene-scroll .seg.tail { width:200px; }
+.scene-scroll .lead-tag { font-size:22px; letter-spacing:7px; padding:12px 7px; }.scene-scroll .lead-side { gap:4px; }.scene-scroll .lead-sub,.scene-scroll .lead-sub2,.scene-scroll .lead-go { font-size:9px; letter-spacing:1px; }.scene-scroll .seal-mini { width:26px; height:26px; font-size:9px; }
+.scene-scroll .scroll-progress { margin-top:24px; padding:0 12px; gap:12px; }.scene-scroll .scroll-pos { font-size:10px; }
+.scene-scroll .scroll-hint { font-size:10px; padding:4px 12px; top:10px; right:10px; }
+.scene-portals { pointer-events:none; }.scene-portal { pointer-events:auto; min-height:70px; }
+.portal-0 { left:0; top:5%; }.portal-1 { left:36%; top:5%; }.portal-2 { right:1%; top:5%; }
+.portal-3 { left:0; top:83%; right:auto; }.portal-4 { left:36%; top:83%; right:auto; }.portal-5 { right:1%; top:83%; }
+.scene-inscription { top:-18px; right:-4vw; }.scene-inscription > span { font-size:16px; letter-spacing:6px; }.scene-inscription i { display:none; }
+@media (max-width:1100px) and (min-width:651px) { .portal-1,.portal-4 { left:35%; }.scene-portal { min-width:180px; }.portal-copy b { font-size:17px; letter-spacing:3px; }.portal-copy small { font-size:9px; }.portal-2,.portal-5 { right:0; } }
+@media (max-width:650px) {
+ .scene-scroll { top:30%; left:7px; right:7px; }.scene-scroll .scroll-viewport { height:clamp(145px,22vh,200px); }.scene-scroll .seg.lead { width:120px; padding:10px; }.scene-scroll .lead-side { display:none; }.scene-scroll .lead-tag { font-size:20px; }.scene-scroll .scroll-progress { margin-top:23px; padding:0 3px; gap:8px; }.scene-scroll .scroll-dots { gap:5px; }.scene-scroll .scroll-hint { font-size:9px; letter-spacing:1px; padding:3px 8px; }.scene-scroll .hs-tag { display:none; }
+ .scene-portal { width:47%; min-height:64px; }.portal-copy b { font-size:15px; letter-spacing:2px; }.portal-copy small { font-size:8px; }.portal-seal { height:43px; width:23px; font-size:11px; }
+ .portal-0 { left:0; top:4%; }.portal-1 { left:auto; right:0; top:4%; }.portal-2 { left:0; right:auto; top:17%; }
+ .portal-3 { left:0; top:76%; }.portal-4 { left:auto; right:0; top:76%; }.portal-5 { left:0; right:auto; top:88%; }
+ .scene-inscription { top:15%; right:0; }.scene-inscription > span { font-size:11px; letter-spacing:4px; }
+}
+@media (max-height:720px) and (min-width:651px) { .scene-scroll { top:25%; }.scene-scroll .scroll-viewport { height:160px; }.portal-copy small { display:none; }.scene-portal { min-height:54px; }.portal-3,.portal-4,.portal-5 { top:86%; } }
+.scene-portals .scene-portal { width:30%; min-width:0; }
+.scene-portals .portal-2 { left:auto; right:0; }
+@media (max-width:650px) { .scene-portals .scene-portal { width:47%; }.scene-portals .portal-2 { left:0; right:auto; } }
+/* 器物保留完整轮廓，避免按人物头像裁切玉器。 */
+.char-card[data-type="prop"] .cimg img { object-fit:contain; }
+.char-card.generated-image:is([data-type="person"],[data-type="figure"]) .cimg { mask-image:linear-gradient(0deg,transparent,#000 14%,#000 98%,transparent); }
+/* 典故图文对读：无框册页，图与文字并置。 */
+.allusions-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px 38px; }
+.allusions-grid .allu-card { display:grid; grid-template-columns:144px minmax(0,1fr); align-items:start; gap:22px; padding:18px 0 24px; }
+.allusions-grid .allu-card:hover { transform:none; box-shadow:none; }
+.allusion-cover { margin:0; min-width:0; }
+.allusion-cover img { display:block; width:100%; height:192px; object-fit:contain; mix-blend-mode:multiply; mask-image:linear-gradient(0deg,transparent,#000 6%,#000 99%,transparent); }
+.allusion-cover figcaption { margin-top:6px; font-size:9px; color:#664a30; letter-spacing:2px; text-align:center; }
+.allusion-copy { min-width:0; padding-top:4px; }
+.allusions-grid .atitle { font-size:20px; font-weight:400; letter-spacing:2px; line-height:1.6; margin:6px 0 12px; }
+.allusions-grid .aquote { font-size:12px; line-height:2; border:0; padding:0; color:#513a26; }
+.allusion-confidence { margin-top:12px; }
+.allusions-grid .allu-card:hover .atitle { color:#8d3c2e; }
+.allusion-gallery { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:16px; margin:20px 0 12px; }
+.allusion-gallery figure { margin:0; }
+.allusion-gallery img { display:block; width:100%; height:320px; object-fit:contain; mix-blend-mode:multiply; }
+.allusion-gallery figcaption { font-size:10px; line-height:1.8; color:#65482e; text-align:center; margin-top:8px; }
+.allusion-image-note { border-left:1px solid #87633b55; padding-left:12px; font-size:11px; }
+/* 画家与技法：画像、传摹画卷与局部细读融入同一册页。 */
+.painter-profile { display:grid; grid-template-columns:190px minmax(0,1fr); align-items:center; gap:42px; max-width:900px; margin:12px auto 42px; }
+.painter-portrait { margin:0; }
+.painter-portrait img { display:block; width:100%; height:250px; object-fit:contain; filter:url(#painter-ink); }
+.painter-filter-defs { position:absolute; pointer-events:none; }
+#painterBody a,.painter-source-links a { color:#7c4931; text-decoration-color:#7c493166; text-underline-offset:4px; }
+#painterBody a:hover,.painter-source-links a:hover { color:#8d3c2e; }
+.painter-portrait figcaption { margin-top:10px; text-align:center; font-size:10px; letter-spacing:2px; color:#63482e; }
+.painter-portrait figcaption a { display:block; font-size:9px; letter-spacing:1px; margin-top:4px; }
+.painter-eyebrow { display:block; font-size:11px; color:#7c4931; letter-spacing:3px; }
+.painter-profile h3 { font-size:42px; font-weight:400; letter-spacing:12px; margin:6px 0 8px; line-height:1.4; }
+.painter-dates { margin:0 0 14px; font-size:12px; color:#60472e; }
+.painter-intro { font-size:16px; line-height:2.1; max-width:530px; margin:0 0 12px; }
+.painter-birthplace { font-size:11px; color:#60472e; margin:6px 0; }
+.painter-seals { display:flex; gap:10px; margin:16px 0 12px; }
+.painter-seals span { display:inline-flex; align-items:center; justify-content:center; width:35px; height:35px; border:1px solid #8d3c2e88; color:#8d3c2e; font-size:12px; letter-spacing:2px; }
+.painter-portrait-note { font-size:10px; color:#654a31; margin:0; }
+.painter-gallery-heading { display:flex; align-items:baseline; gap:22px; margin:30px 0 20px; }
+.painter-gallery-heading h3 { margin:0; font-size:21px; font-weight:400; letter-spacing:4px; }
+.painter-gallery-heading p { margin:0; font-size:11px; color:#654a31; letter-spacing:1px; }
+.painter-works,.painter-techniques { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:28px; }
+.painter-work-card { display:block; min-width:0; width:100%; padding:0; border:0; background:none; color:inherit; font:inherit; text-align:left; cursor:pointer; }
+.painter-work-card:focus-visible,.painter-tech-art:focus-visible,.painter-work-scroll:focus-visible { outline:2px solid #8d3c2e; outline-offset:4px; }
+.painter-work-art { display:block; position:relative; height:148px; overflow:hidden; }
+.painter-work-art img { display:block; width:100%; height:100%; object-fit:cover; }
+.painter-work-art > span { position:absolute; right:8px; bottom:8px; padding:4px 8px; background:#e8d2adee; color:#533a25; font-size:10px; letter-spacing:1px; }
+.painter-work-title { display:block; font-size:19px; letter-spacing:2px; margin-top:13px; }
+.painter-work-title small { font-size:10px; color:#8d3c2e; letter-spacing:0; margin-right:8px; }
+.painter-work-theme { display:block; font-size:12px; margin:7px 0 6px; }
+.painter-work-meta { display:block; font-size:10px; color:#654a31; line-height:1.9; }
+.painter-work-card:hover .painter-work-title { color:#8d3c2e; }
+.painter-attribution { font-size:11px; color:#654a31; line-height:1.9; margin:18px 0 32px; }
+.painter-techniques { margin-bottom:35px; }
+.painter-technique { min-width:0; }
+.painter-tech-art { display:block; width:100%; border:0; padding:0; margin:0 0 17px; background:none; cursor:pointer; }
+.painter-tech-art img { display:block; width:100%; height:180px; object-fit:cover; }
+.painter-technique:first-child .painter-tech-art img { object-fit:contain; mix-blend-mode:multiply; }
+.painter-technique h4 { font-weight:400; font-size:17px; letter-spacing:1px; margin:9px 0; }
+.painter-technique p { font-size:12px; line-height:2; margin:0 0 9px; }
+.painter-technique > small { display:block; font-size:9px; color:#654a31; }
+.painter-scroll-tip { font-size:10px; color:#654a31; margin:20px 0 10px; line-height:1.8; }
+.painter-work-scroll { width:100%; overflow-x:auto; overflow-y:hidden; cursor:grab; padding:0 0 10px; touch-action:pan-x; overscroll-behavior-x:contain; }
+.painter-work-scroll.dragging { cursor:grabbing; }
+.painter-work-scroll img { display:block; height:280px; width:auto; max-width:none; user-select:none; }
+.painter-work-detail > p:not([class]) { font-size:13px; line-height:2; }
+.painter-source-links { display:flex; gap:24px; font-size:12px; margin-top:10px; }
+.painter-image-credit { font-size:10px; color:#654a31; overflow-wrap:anywhere; }
+@media (max-width:1000px) { .painter-profile { gap:28px; }.painter-works,.painter-techniques { gap:18px; }.painter-work-art { height:125px; }.painter-work-title { font-size:16px; letter-spacing:1px; }.painter-work-title small { margin-right:4px; }.painter-technique h4 { font-size:15px; } }
+@media (max-width:650px) {
+ .painter-profile { grid-template-columns:100px minmax(0,1fr); gap:18px; align-items:start; margin:12px 0 28px; }.painter-portrait img { height:155px; }.painter-portrait figcaption { font-size:9px; letter-spacing:0; }.painter-profile h3 { font-size:29px; letter-spacing:7px; margin:3px 0 6px; }.painter-dates { font-size:10px; line-height:1.8; margin-bottom:8px; }.painter-intro { font-size:12px; line-height:2; }.painter-birthplace,.painter-portrait-note { font-size:9px; }.painter-seals { gap:8px; margin:10px 0; }.painter-seals span { width:29px; height:29px; font-size:10px; }
+ .painter-gallery-heading { display:block; margin:24px 0 15px; }.painter-gallery-heading h3 { font-size:19px; }.painter-gallery-heading p { font-size:10px; margin-top:6px; }.painter-works,.painter-techniques { grid-template-columns:minmax(0,1fr); gap:26px; }.painter-work-art { height:160px; }.painter-work-title { font-size:19px; }.painter-work-meta { font-size:11px; }.painter-tech-art img { height:210px; }.painter-technique h4 { font-size:17px; }.painter-attribution { font-size:10px; }.painter-work-scroll img { height:230px; }.painter-source-links a { display:inline-flex; align-items:center; min-height:44px; }
+}
+@media (max-width:1000px) { .allusions-grid { gap:12px 26px; }.allusions-grid .allu-card { grid-template-columns:112px minmax(0,1fr); gap:16px; }.allusion-cover img { height:150px; }.allusions-grid .atitle { font-size:18px; letter-spacing:1px; } }
+@media (max-width:650px) { .allusions-grid { grid-template-columns:minmax(0,1fr); gap:4px; }.allusions-grid .allu-card { grid-template-columns:100px minmax(0,1fr); gap:18px; padding:16px 0 20px; }.allusion-cover img { height:134px; }.allusion-cover figcaption { font-size:8px; letter-spacing:1px; }.allusions-grid .atitle { font-size:18px; margin:3px 0 8px; }.allusions-grid .aquote { font-size:11px; }.allusion-gallery img { height:250px; }.allusion-image-note { font-size:10px; } }

@@ -157,7 +157,7 @@ window.Graph = (function () {
       '<button type="button" class="graph-replay">↻ 重播</button>';
     wrap.appendChild(tools);
 
-    var W = 980, H = 700;
+    var W = 1120, H = 500;
     var svg = el('svg', {
       viewBox: '0 0 ' + W + ' ' + H,
       preserveAspectRatio: 'xMidYMid meet',
@@ -185,7 +185,7 @@ window.Graph = (function () {
         '<stop offset="100%" stop-color="#ECE4CB"/>' +
       '</radialGradient>';
     svg.appendChild(defs);
-    svg.appendChild(el('rect', { x: 0, y: 0, width: W, height: H, fill: 'url(#gBgLight)' }));
+    svg.appendChild(el('rect', { x: 0, y: 0, width: W, height: H, 'class': 'graph-surface', fill: 'none' }));
     svg.appendChild(el('circle', {
       cx: W / 2, cy: H / 2, r: 360, fill: 'url(#gCenterGlow)', 'pointer-events': 'none'
     }));
@@ -208,7 +208,7 @@ window.Graph = (function () {
       nodes.push({
         id: x.id, name: x.name || x.id, kind: x.kind || 'node',
         core: false, sizeLevel: 'leaf',
-        orig: null
+        orig: x
       });
     });
     // 计算每个节点的连线数，决定大小层级
@@ -226,6 +226,11 @@ window.Graph = (function () {
 
     // ---- 力导向计算 ----
     simulateForceLayout(nodes, edges, W, H);
+    // 沿河面横向铺开，留足节点间距，适配画境中央的宽幅区域。
+    nodes.forEach(function (n) {
+      n.x = Math.max(45, Math.min(W - 45, W / 2 + (n.x - W / 2) * 1.5));
+      n.y = Math.max(36, Math.min(H - 36, n.y));
+    });
     // 深拷贝稳态坐标，后面入场动画从 (CX,CY) 过渡到这里
     nodes.forEach(function (n) {
       n.fx = n.x; n.fy = n.y;
@@ -258,11 +263,15 @@ window.Graph = (function () {
     edges.forEach(function (e, ei) {
       var a = nodeMap[e.from], b = nodeMap[e.to];
       if (!a || !b) return;
-      var g = el('g', { 'class': 'edge-g', 'data-layer': e.layer || '' });
+      var disputed = /两说|⚠/.test((e.credibility || '') + (e.label || ''));
+      var layer = (rel.layers || {})[e.layer];
+      var g = el('g', { 'class': 'edge-g' + (disputed ? ' edge-disputed' : ''), 'data-id': e.id, 'data-layer': e.layer || '' });
       var base = el('line', {
         'class': 'edge', 'data-ei': ei,
         x1: a.fx, y1: a.fy, x2: b.fx, y2: b.fy,
-        stroke: '#B8B0A0', 'stroke-width': 0.85, 'stroke-opacity': 0.55
+        stroke: disputed ? '#B55245' : (layer ? layer.color : '#B8B0A0'),
+        'stroke-dasharray': (disputed || e.layer === 'history') ? '5 4' : 'none',
+        'stroke-width': disputed ? 1.5 : 0.85, 'stroke-opacity': 0.7
       });
       g.appendChild(base);
 
@@ -359,8 +368,12 @@ window.Graph = (function () {
     wrap.appendChild(svg);
     container.appendChild(wrap);
 
+    var introRaf = null, floatRaf = null;
     // ---- 入场：从中心爆炸散开 ----
     function playIntro() {
+      if (introRaf !== null) cancelAnimationFrame(introRaf);
+      if (floatRaf !== null) cancelAnimationFrame(floatRaf);
+      floatStart = 0;
       // 先把所有节点拉到中心（仅本次入场动画用）
       nodes.forEach(function (n) {
         n._gx = CX; n._gy = CY;   // 目标（tween 终点）
@@ -389,14 +402,19 @@ window.Graph = (function () {
           renderNode(n);
         });
         renderAllEdges();
-        if (p < 1) requestAnimationFrame(step);
+        edges.forEach(function (edge) {
+          var item = edgeEls[edge.id];
+          if (!item) return;
+          item.g.querySelectorAll('text, rect').forEach(function (label) { label.setAttribute('opacity', p); });
+        });
+        if (p < 1) introRaf = requestAnimationFrame(step);
         else {
           // 切换到悬浮循环
           nodes.forEach(function (n) { n._gx = n.fx; n._gy = n.fy; });
           floatLoopStart();
         }
       }
-      requestAnimationFrame(step);
+      introRaf = requestAnimationFrame(step);
     }
 
     // ---- 鼠标扰动 + 持续悬浮（像水面倒影被风吹动） ----
@@ -459,7 +477,7 @@ window.Graph = (function () {
         renderNode(n);
       });
       renderAllEdges();
-      requestAnimationFrame(floatTick);
+      floatRaf = requestAnimationFrame(floatTick);
     }
 
     function renderNode(n) {

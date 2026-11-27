@@ -252,11 +252,11 @@ main { max-width: 1080px; margin: 0 auto; padding: 26px 20px 70px; }
 #graphBox svg .elabel-light { font-size: 10px; fill: #7C6E52; font-family: "Microsoft YaHei","PingFang SC",sans-serif; }
 
 /* 悬停聚焦 */
-#graphBox svg.focus .nodes { opacity: .2; }
+#graphBox svg.focus .n-circle:not(.hl) { opacity: .2; }
 #graphBox svg.focus .nodes .n-circle.hl { opacity: 1; }
-#graphBox svg.focus .edges { opacity: .12; }
+#graphBox svg.focus .edge-g:not(.hl) { opacity: .12; }
 #graphBox svg.focus .edge-g.hl { opacity: 1; }
-#graphBox svg.focus .edge-g.hl .edge { stroke: #7A6D54; stroke-opacity: .9; stroke-width: 1.4; }
+#graphBox svg.focus .edge-g.hl:not(.edge-disputed) .edge { stroke: #7A6D54; stroke-opacity: .9; stroke-width: 1.4; }
 #graphBox svg.focus .edge-g.hl .elabel-light { fill: #4A3F28; font-weight: 600; }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,0 +1,53 @@
+[
+  {
+    "id": "lienv-song",
+    "file": "img/painter/lienv-song.webp",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Gu_Kaizhi._Wise_and_Benevolent_Women._Scroll._Song_copy_of_4_century_work._Palace_museum,_Beizing.jpg",
+    "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e1/Gu_Kaizhi._Wise_and_Benevolent_Women._Scroll._Song_copy_of_4_century_work._Palace_museum%2C_Beizing.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "sourceTitle": "File:Gu Kaizhi. Wise and Benevolent Women. Scroll. Song copy of 4 century work. Palace museum, Beizing.jpg",
+    "sourceDimensions": [
+      10571,
+      600
+    ],
+    "savedDimensions": [
+      9000,
+      511
+    ],
+    "license": "Public domain",
+    "retrieved": "2026-11-28"
+  },
+  {
+    "id": "portrait",
+    "file": "img/painter/portrait.webp",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Gu_Kaizhi.jpg",
+    "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c1/Gu_Kaizhi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "sourceTitle": "File:Gu Kaizhi.jpg",
+    "sourceDimensions": [
+      991,
+      1357
+    ],
+    "savedDimensions": [
+      800,
+      1095
+    ],
+    "license": "Public domain",
+    "retrieved": "2026-11-28"
+  },
+  {
+    "id": "nushi-british",
+    "file": "img/painter/nushi-british.webp",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Gu_Kaizhi_001.jpg",
+    "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c9/Gu_Kaizhi_001.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "sourceTitle": "File:Gu Kaizhi 001.jpg",
+    "sourceDimensions": [
+      11557,
+      840
+    ],
+    "savedDimensions": [
+      9000,
+      654
+    ],
+    "license": "Public domain",
+    "retrieved": "2026-11-28"
+  }
+]

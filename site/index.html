@@ -4,58 +4,48 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>洛神赋图 · 数字图鉴 | 丹青活起来</title>
-<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/style.css?v=3.7">
+<link rel="icon" href="img/favicon.svg?v=2" type="image/svg+xml">
+<link rel="preload" as="image" href="img/landscape-ending.webp">
+<link rel="preload" as="image" href="img/luoshen-gugong.jpg">
+<link rel="stylesheet" href="css/style.css?v=3.8">
+<link rel="stylesheet" href="css/landscape.css?v=3.1">
 </head>
-<body>
+<body class="is-home intro-playing">
 
-<!-- 开场影片：打开网站先播此片，播完淡出进入首页 -->
-<div class="site-intro" id="siteIntro">
-  <video id="siteIntroVideo" muted playsinline preload="auto" autoplay>
+<!-- 卷轴开场在无字山水处停住，随后进入交互画境。 -->
+<div class="site-intro" id="siteIntro" role="dialog" aria-label="卷轴展开动画">
+  <video id="siteIntroVideo" muted playsinline preload="auto" autoplay aria-label="洛神赋图卷轴展开">
     <source src="video/intro.mp4" type="video/mp4">
   </video>
-  <span class="si-tip">点击画面跳过</span>
-  <button type="button" class="si-sound" id="siteIntroSound" title="开启/关闭声音">🔇</button>
+  <canvas id="introPainting" class="intro-painting" width="1280" height="720" role="img" aria-label="从屏幕中央向右展开的洛神赋图卷轴"></canvas>
+  <button type="button" class="si-tip" id="siteIntroSkip">跳过开场</button>
+  <button type="button" class="si-sound" id="siteIntroSound" aria-label="开启开场声音" aria-pressed="false">声音：关</button>
 </div>
+
+
+<!-- 取自用户视频约 7.04 秒的无字山水画面。 -->
+<div class="site-landscape" aria-hidden="true"></div>
 
 <header class="site-header">
   <div class="brand">
     <span class="logo-mark" aria-hidden="true">
-      <svg viewBox="0 0 48 48" role="img" aria-label="洛神赋图徽记">
-        <defs>
-          <radialGradient id="lgJade" cx="34%" cy="26%" r="82%">
-            <stop offset="0%" stop-color="#4A8B80"/>
-            <stop offset="56%" stop-color="#255550"/>
-            <stop offset="100%" stop-color="#122F2C"/>
-          </radialGradient>
-          <linearGradient id="lgGold" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#F6E3AD"/>
-            <stop offset="50%" stop-color="#C9A85C"/>
-            <stop offset="100%" stop-color="#8E6B2F"/>
-          </linearGradient>
-        </defs>
-        <circle cx="24" cy="24" r="23" fill="url(#lgJade)" stroke="url(#lgGold)" stroke-width="1.6"/>
-        <circle cx="24" cy="24" r="19" fill="none" stroke="#E8CF8B" stroke-width=".7" opacity=".55"/>
-        <text x="24" y="27" text-anchor="middle" font-family="KaiTi,STKaiti,serif" font-size="19" font-weight="700" fill="#F6EACB">洛</text>
-        <path d="M11 33.5 q3.2 -2.6 6.5 0 t6.5 0 t6.5 0 t6.5 0" fill="none" stroke="#E8CF8B" stroke-width="1.1" stroke-linecap="round" opacity=".6"/>
-        <path d="M13 37 q3 -2.2 6 0 t6 0 t6 0" fill="none" stroke="#E8CF8B" stroke-width=".9" stroke-linecap="round" opacity=".35"/>
-      </svg>
+      <img src="img/brand-mark.svg" width="48" height="54" alt="">
     </span>
     <div class="brand-text">
-      <h1>《洛神赋图》数字图鉴</h1>
-      <p>丹青活起来 · A001 · 传东晋顾恺之（宋摹本）</p>
+      <h1>洛神赋图</h1>
+      <p>丹青活起来 · 数字图鉴</p>
     </div>
   </div>
-  <nav id="nav">
-    <button class="nav-btn active" data-target="home">首页</button>
+  <nav id="nav" aria-label="图鉴分区">
+    <button class="nav-btn active" data-target="home">入画</button>
     <button class="nav-btn" data-target="chapters">分区章节</button>
     <button class="nav-btn" data-target="characters">人物形象</button>
-    <button class="nav-btn" data-target="relations">人物关系</button>
+    <button class="nav-btn" data-target="relations">关系图谱</button>
     <button class="nav-btn" data-target="fuwen">赋文赏析</button>
     <button class="nav-btn" data-target="allusions">典故库</button>
     <button class="nav-btn" data-target="painter">画家技法</button>
     <button class="nav-btn" data-target="versions">版本流传</button>
-    <button class="nav-btn" data-target="about">关于本站</button>
+    <button class="nav-btn" data-target="about">关于</button>
   </nav>
 </header>
 
@@ -79,7 +69,7 @@
 
   <section id="characters" class="section">
     <h2 class="sec-title">人物形象分析</h2>
-    <p class="sec-sub">24 张人物卡 · 12 张配形象设定图 · 八字段 + 形象分析 · 点击卡片看全文与画中原型</p>
+    <p class="sec-sub">24 条人物、灵兽与器物图鉴 · 全部配图 · 选择画像查看分析与来源说明</p>
     <div id="charactersBody"></div>
   </section>
 
@@ -103,7 +93,7 @@
 
   <section id="painter" class="section">
     <h2 class="sec-title">画家与技法</h2>
-    <p class="sec-sub">顾恺之：画绝、才绝、痴绝 · 附术语表</p>
+    <p class="sec-sub">一人三绝 · 画像小传 · 传世画卷 · 从画中看技法</p>
     <div id="painterBody"></div>
   </section>
 
@@ -132,7 +122,8 @@
   </div>
 </div>
 
-<script src="js/graph.js?v=3.5"></script></script></script>
-<script src="js/main.js?v=3.7"></script>
+<script src="js/graph.js?v=4.0"></script>
+<script src="js/intro-painting.js?v=2.1"></script>
+<script src="js/main.js?v=4.8"></script>
 </body>
 </html>

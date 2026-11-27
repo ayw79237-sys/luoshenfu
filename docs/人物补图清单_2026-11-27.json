@@ -1,0 +1,169 @@
+[
+  {
+    "id": "CH-pufu",
+    "prompt": "Generate one portrait illustration for a Chinese classical art digital atlas of the Luoshen Fu. Subject: 仆夫, the ordinary male attendant who prepares Cao Zhi's carriage for the return journey. A modest adult Chinese man, humble plain undyed linen cross-collar Han/Wei-Jin robe, cloth head wrap, holding loose leather reins naturally in one hand, calm patient expression, three-quarter standing full-body figure, no horse as the main subject. Refined realistic painterly historical costume study on aged brown silk, delicate gongbi-inspired line work, natural face and hands, muted ochre, umber, dusty beige, faint misty ink landscape behind, soft diffuse light. Match a quiet museum digital exhibition, elegant restrained realism, NOT anime, NOT bright fantasy armor. Portrait orientation 3:4. Single centered subject, head and shoulders inside upper central region for card cropping; full figure including feet visible, generous 8% margin. No text, lettering, labels, signature, watermark or ornamental frame. Clearly a modern imaginative illustration, not a simulated archaeological document.",
+    "provider": "OpenAI built-in image_gen",
+    "created": "2026-11-27",
+    "name": "仆夫",
+    "file": "img/char/generated/CH-pufu-generated-v1.webp",
+    "originalGeneratedFile": "exec-9c6f83e4-aa99-411b-9b54-3640e8724dcb.png",
+    "previousIllustrations": [],
+    "note": "根据备驾东归的文学描述创作的人物设定。"
+  },
+  {
+    "id": "CH-yuzhe",
+    "prompt": "Create ONE finished illustration for a Chinese classical painting digital atlas, matching a coherent collection on aged warm brown silk: refined realistic painterly detail with delicate gongbi-inspired outlines, muted ochre, umber, dusty beige and subdued blue-grey, faint misty river landscape, soft diffuse light, calm restrained museum exhibition mood. Portrait orientation 3:4. Subject centered with 8 percent margin, full body visible, head inside upper central region for thumbnail cropping. No text, captions, signature, watermark, panel border, modern objects, fantasy armor or anime. This is an imaginative modern character design, not a claim to depict an original historical artifact. Subject: 御者, Cao Zhi's HUMAN charioteer and attendant who answers his question about the river goddess. An adult Chinese man in his forties, alert thoughtful face, subtle short beard, practical dark blue-grey cross-collar Han/Wei-Jin robe with narrow practical sleeves and dark cloth head wrap, holding a coiled rein in one hand and gently pointing toward the river with the other. Three-quarter standing figure on a riverbank. He is a HUMAN attendant, not a horse. No kingly crown or luxurious noble robes. A distant vague wooden chariot may appear faintly in the background but no prominently visible horse.",
+    "provider": "OpenAI built-in image_gen",
+    "created": "2026-11-27",
+    "name": "御者",
+    "file": "img/char/generated/CH-yuzhe-generated-v1.webp",
+    "originalGeneratedFile": "exec-8813c044-bbab-45d9-90da-7ff863a0de80.png",
+    "previousIllustrations": [
+      "img/obj/CH-yuzhe-1.jpg",
+      "img/obj/CH-yuzhe-2.jpg"
+    ],
+    "note": "根据赋文中随侍、答问的职责创作的人物设定，不是马匹图。"
+  },
+  {
+    "id": "CH-chuangguan",
+    "prompt": "Create ONE finished illustration for a Chinese classical painting digital atlas, matching a coherent collection on aged warm brown silk: refined realistic painterly detail with delicate gongbi-inspired outlines, muted ochre, umber, dusty beige and subdued blue-grey, faint misty river landscape, soft diffuse light, calm restrained museum exhibition mood. Portrait orientation 3:4. Subject centered with 8 percent margin, full body visible, head inside upper central region for thumbnail cropping. No text, captions, signature, watermark, panel border, modern objects, fantasy armor or anime. This is an imaginative modern character design, not a claim to depict an original historical artifact. Subject: 船官／侍从, an ordinary HUMAN male attendant accompanying Cao Zhi on a river journey; identity interpreted cautiously as a generic attendant. A youthful adult Chinese man with neatly tied hair and simple cloth headwear, modest muted pale olive and brown cross-collar robe, holding a plain round feather fan with both hands at waist level, natural respectful standing posture. Hazy river shore and a very faint small wooden boat silhouette far behind. Main subject must be a human attendant, NOT a ship design diagram. No titles, schematics, dimensions or imperial costume.",
+    "provider": "OpenAI built-in image_gen",
+    "created": "2026-11-27",
+    "name": "船官／侍从",
+    "file": "img/char/generated/CH-chuangguan-generated-v1.webp",
+    "originalGeneratedFile": "exec-77528fe2-3299-432c-9662-a94298516062.png",
+    "previousIllustrations": [
+      "img/obj/CH-chuangguan-1.jpg"
+    ],
+    "note": "以随侍执扇者作意象设定，船官／侍从的具体身份仍待核定。"
+  },
+  {
+    "id": "CH-jinghong",
+    "prompt": "Create ONE portrait-format 3:4 historical nature illustration for a Chinese classical painting digital atlas. Warm aged brown silk, fine gongbi-inspired realistic painterly bird anatomy, subdued greys, white, ochre and umber, soft river mist and reeds, restrained ancient painting atmosphere. Subject: 惊鸿, ONE wild grey-and-white goose skimming low above rippling water, graceful wings fully spread, long neck extended, naturally feathered grey head and darker flight feathers. Dynamic but delicate, an elegant visual metaphor for 'grace like a startled wild goose'. NOT a crane, no red crown, no human face or goddess. Whole bird and wing tips visible within margins, bird centered slightly above middle so card crop preserves the head and wings. No text, signatures, watermarks, frames, arrows, decorative writing or modern objects.",
+    "provider": "OpenAI built-in image_gen",
+    "created": "2026-11-27",
+    "name": "惊鸿",
+    "file": "img/char/generated/CH-jinghong-generated-v1.webp",
+    "originalGeneratedFile": "exec-cdb84d06-16d1-451e-bb97-a28bc71c458c.png",
+    "previousIllustrations": [],
+    "note": "依据“翩若惊鸿”的鸿雁喻体生成，不作为画中独立鸟种的考证。"
+  },
+  {
+    "id": "CH-shuiqin",
+    "prompt": "Create ONE finished portrait-format 3:4 illustration for a classical Chinese painting atlas. Aged warm brown silk texture, fine gongbi-inspired outlines and refined realistic painterly detail, muted ochre, umber, grey, ivory, pale celadon, soft diffuse light, elegant restrained ancient river-landscape atmosphere. Subject fully visible and centered inside generous margins, important details near upper-middle region for a landscape thumbnail crop. No words, inscriptions, signature, labels, watermark, frame, collage or modern objects. Clearly an imaginative contemporary illustration, not a historical artifact claim. Subject: 水禽翔而为卫 — a small graceful flock of FIVE realistic water birds, two white egrets and three grey-and-white waterfowl, flying in a gentle arc low above a misty river, a few reeds and distant mountains behind. Full wing anatomy, birds in distinct positions without merging or extra wings. Suggest a protective ceremonial escort through the direction of their flight only; no humans, ships, dragons or crowns. Keep all five birds grouped in the central half of the image so their bodies remain visible in a thumbnail.",
+    "provider": "OpenAI built-in image_gen",
+    "created": "2026-11-27",
+    "name": "水禽",
+    "file": "img/char/generated/CH-shuiqin-generated-v1.webp",
+    "originalGeneratedFile": "exec-dd1d373a-7bd2-4443-8957-429b03f236ad.png",
+    "previousIllustrations": [],
+    "note": "依据“水禽翔而为卫”生成的群鸟意象，不作为画中鸟种鉴定。"
+  },
+  {
+    "id": "CH-qiongdi",
+    "prompt": "Create ONE finished portrait-format 3:4 illustration for a classical Chinese painting atlas. Aged warm brown silk texture, fine gongbi-inspired outlines and refined realistic painterly detail, muted ochre, umber, grey, ivory, pale celadon, soft diffuse light, elegant restrained ancient river-landscape atmosphere. Subject fully visible and centered inside generous margins, important details near upper-middle region for a landscape thumbnail crop. No words, inscriptions, signature, labels, watermark, frame, collage or modern objects. Clearly an imaginative contemporary illustration, not a historical artifact claim. Subject: 琼珶, the beautiful jade token raised by the river goddess in response to Cao Zhi. A single imaginary ancient pale green-white nephrite token, a softly rounded oval jade piece with a small suspension hole and very restrained archaic cloud-line carving, subtle translucency, gently aged polish, suspended on a fine beige silk cord curving naturally. Close still-life, approximately palm-sized, centered large enough to inspect the material, resting on warm plain silk with very faint rippling water and cloud suggestions behind. This is an interpretive beautiful-jade design with no claim about a specific archaeological shape. No human hand, no modern necklace clasp, no elaborate gold setting, no text or seals.",
+    "provider": "OpenAI built-in image_gen",
+    "created": "2026-11-27",
+    "name": "琼珶",
+    "file": "img/char/generated/CH-qiongdi-generated-v1.webp",
+    "originalGeneratedFile": "exec-a4056a7e-286d-4894-9d5f-a15e5694e69d.png",
+    "previousIllustrations": [],
+    "note": "根据“美玉”意象设计，琼珶的具体器形未作考定，不是实物复原。"
+  },
+  {
+    "id": "CH-mingdang",
+    "prompt": "Create ONE finished portrait-format 3:4 illustration for a classical Chinese painting atlas. Aged warm brown silk texture, fine gongbi-inspired outlines and refined realistic painterly detail, muted ochre, umber, grey, ivory, pale celadon, soft diffuse light, elegant restrained ancient river-landscape atmosphere. Subject fully visible and centered inside generous margins, important details near upper-middle region for a landscape thumbnail crop. No words, inscriptions, signature, labels, watermark, frame, collage or modern objects. Clearly an imaginative contemporary illustration, not a historical artifact claim. Subject: 江南之明珰 — a matched PAIR of delicate ancient pearl-and-nephrite ear pendants as an imaginary farewell gift in the Luoshen Fu. Two small lustrous ivory pearl beads with one restrained pale celadon jade drop each, tiny simple aged-gold connectors and fine understated hooks, elegant minimal construction, naturally curved and physically plausible. Pair centered prominently as a close still-life on folded warm brown silk, subtle soft shadows, faint misty water motif behind. Avoid modern diamond studs, modern metal clasps, gemstone clusters, crowns, excessive ornament, red tassels, text or museum specimen numbers.",
+    "provider": "OpenAI built-in image_gen",
+    "created": "2026-11-27",
+    "name": "明珰",
+    "file": "img/char/generated/CH-mingdang-generated-v1.webp",
+    "originalGeneratedFile": "exec-51e3226d-c0d0-4787-a5d9-32b7b8f15e62.png",
+    "previousIllustrations": [],
+    "note": "根据珠玉耳饰意象设计，不是馆藏饰物的复原或实物照片。"
+  },
+  {
+    "id": "CH-shenyu",
+    "prompt": "Create ONE finished 3:4 portrait illustration for a Chinese classical art digital atlas. Refined realistic painterly historical fantasy with delicate gongbi-inspired line work, aged warm brown silk throughout, muted ochre, umber, ivory and subdued blue-grey, soft diffuse light, faint ink landscape and clouds. Elegant restrained museum exhibition mood, no bright fantasy armor, anime or modern props. No text, inscriptions, signature, watermark or border. Full subject inside generous margins, head and important details near upper central region for thumbnail crops. This is a contemporary imaginative illustration, not an archaeological reconstruction. Subject: 巫山神女, the goddess of Mount Wu from the literary tradition associated with Song Yu. A single elegant adult Chinese woman standing on mist-clouds among faint towering gorge peaks, serene distant gaze, black hair in a modest high classical knot with a few plain jade ornaments, flowing ivory and subdued grey-blue Han-style layered robes with long wind-swept sleeves and a pale ochre sash. Human female form with two normal arms, naturally posed hands. Quiet dawn mist, full body visible, no serpent body, no imperial phoenix crown, no gold breastplate, no other main figures. Different from the river goddess: emphasize high misty gorge cliffs and drifting morning clouds.",
+    "provider": "OpenAI built-in image_gen",
+    "created": "2026-11-27",
+    "name": "巫山神女",
+    "file": "img/char/generated/CH-shenyu-generated-v1.webp",
+    "originalGeneratedFile": "exec-307f5ef7-05a2-4e1a-b493-5c36f71d9ba0.png",
+    "previousIllustrations": [],
+    "note": "根据巫山神女的文学意象创作，不是洛神或女娲的画中原型。"
+  },
+  {
+    "id": "CH-jiaofu",
+    "prompt": "Create ONE finished 3:4 portrait illustration for a Chinese classical art digital atlas. Refined realistic painterly historical fantasy with delicate gongbi-inspired line work, aged warm brown silk throughout, muted ochre, umber, ivory and subdued blue-grey, soft diffuse light, faint ink landscape and clouds. Elegant restrained museum exhibition mood, no bright fantasy armor, anime or modern props. No text, inscriptions, signature, watermark or border. Full subject inside generous margins, head and important details near upper central region for thumbnail crops. This is a contemporary imaginative illustration, not an archaeological reconstruction. Subject: 郑交甫, the young mortal traveler in the Han Gao jade-gift allusion. A young adult Chinese man with tied black hair, simple cloth cap, humble muted brown Han-style cross-collar traveling robe, looking pensively at his two empty open palms near waist height after the jade gift has vanished. Three-quarter standing full figure on the riverbank; two very faint female silhouettes recede into distant river mist, background detail only. His thoughtful doubtful expression and empty hands tell the story. No royal crown, weapons, magical glowing object, modern backpack, horse or labels.",
+    "provider": "OpenAI built-in image_gen",
+    "created": "2026-11-27",
+    "name": "郑交甫",
+    "file": "img/char/generated/CH-jiaofu-generated-v1.webp",
+    "originalGeneratedFile": "exec-6f062754-e251-442f-8cf2-5a8525389505.png",
+    "previousIllustrations": [],
+    "note": "根据汉皋解佩、佩失人灭的典故创作，空掌表达信物消失。"
+  },
+  {
+    "id": "CH-paoniu",
+    "prompt": "Create ONE 3:4 portrait-format symbolic astronomical illustration for a Chinese classical art digital atlas, named 匏瓜·牵牛 but with NO visible text. This must depict TWO SEPARATE LONELY STAR GROUPS, not human lovers and not a cow or vegetable. A softly luminous ivory star cluster in the upper-left central region and a separate isolated warm-white star group in the upper-right central region, divided by a faint misty band like the Milky Way. A few fine restrained pale-gold connecting lines within each group, no line connecting the two groups; suggested classical Chinese star-chart aesthetic, deliberately symbolic rather than a precise scientific chart. Deep muted umber sky blending into aged brown silk at the margins, understated ochre and ivory points of light, faint dark ink mountains and river far below. Keep both star groups in the central half of the image to remain visible in card crop. Refined poetic gongbi-and-ink mood, NOT neon blue, no spacecraft, grids, axis labels, text, signatures, watermark or border.",
+    "provider": "OpenAI built-in image_gen",
+    "created": "2026-11-27",
+    "name": "匏瓜·牵牛",
+    "file": "img/char/generated/CH-paoniu-generated-v1.webp",
+    "originalGeneratedFile": "exec-8f58ee6d-89f9-45f1-8b91-91ff50e31e1a.png",
+    "previousIllustrations": [],
+    "note": "匏瓜、牵牛的离别星宿意象，非精确天文星图。"
+  },
+  {
+    "id": "CH-yupei",
+    "prompt": "Create ONE finished illustration in the exact visual language of an aged Chinese silk painting: continuous warm brown silk texture across the ENTIRE canvas, fine gongbi-inspired ink outlines, refined flat painterly shading, muted ochre and umber with pale celadon highlights, soft mist and faint classical landscape traces. Calm restrained historical-literary digital exhibition illustration. Portrait 3:4 format, important subject centered with generous margins. No white background, no photographic satin, no glossy product photography, no 3D render, no turnaround sheet, no collage, no text, signature, watermark or ornamental border. This is a modern interpretive illustration, not a claim to reproduce an archaeological artifact. Subject: 玉佩, the jade pendant that Cao Zhi offers as a token in the Luoshen Fu. ONE softly translucent pale green-white nephrite pendant, a restrained ancient rounded disc with a central suspension opening and very shallow archaic cloud-scroll engraving, hanging from a simple beige silk cord with ONE understated short silk tassel. Natural hand-worked surface and softened edges, ivory and celadon jade rather than pink jewelry. The jade, cord and tassel are all visible, rendered as an elegant gongbi still-life integrated into the same warm aged silk ground; a very faint suggestion of river ripples behind. No hands, multiple products, modern clasps, beads in bright colors or display stand.",
+    "provider": "OpenAI built-in image_gen",
+    "created": "2026-11-27",
+    "name": "玉佩",
+    "file": "img/char/generated/CH-yupei-generated-v1.webp",
+    "originalGeneratedFile": "exec-15c02c7e-a7ea-43f8-96da-d8437f8b7c44.png",
+    "previousIllustrations": [
+      "img/obj/CH-yupei-1.jpg"
+    ],
+    "note": "依据曹植解佩相邀的文学意象设计，不是馆藏玉器实物照片或器形考定。"
+  },
+  {
+    "id": "CH-yunche",
+    "prompt": "Create ONE finished illustration in the exact visual language of an aged Chinese silk painting: continuous warm brown silk texture across the ENTIRE canvas, fine gongbi-inspired ink outlines, refined flat painterly shading, muted ochre and umber with pale celadon highlights, soft mist and faint classical landscape traces. Calm restrained historical-literary digital exhibition illustration. Portrait 3:4 format, important subject centered with generous margins. No white background, no photographic satin, no glossy product photography, no 3D render, no turnaround sheet, no collage, no text, signature, watermark or ornamental border. This is a modern interpretive illustration, not a claim to reproduce an archaeological artifact. Subject: 云车, the cloud-borne celestial carriage of the Luoshen Fu, main focus on the VEHICLE. An elegant ancient Chinese open wooden ceremonial carriage with a low platform, two large wooden spoked wheels, simple restrained railings and an ivory silk canopy on slender posts, muted aged-bronze fittings. It floats in curling ink-wash clouds above a faint misty river, shown in a readable three-quarter side view. No person inside; fine draught reins lead forward into the mist but no prominent dragons in this image. The platform, wheels, canopy and cloud support are fully visible as one coherent painted vehicle. Modest classical details, no excessive gold, no bright red ribbons, no western coach, no modern wheels. Entire surrounding atmosphere is brown silk and ink mist, not a cutout product on white.",
+    "provider": "OpenAI built-in image_gen",
+    "created": "2026-11-27",
+    "name": "云车",
+    "file": "img/char/generated/CH-yunche-generated-v1.webp",
+    "originalGeneratedFile": "exec-a8f59ef6-9689-4ece-ae88-841d4ffca762.png",
+    "previousIllustrations": [
+      "img/obj/CH-yunche-1.jpg"
+    ],
+    "note": "依据以云为舆的文学意象设计，展示云车主体，六龙形象另见六龙条目。"
+  },
+  {
+    "id": "CH-wenyu",
+    "prompt": "Create ONE finished portrait-format 3:4 Chinese classical silk-painting illustration, fully consistent with a collection of aged brown silk gongbi images. Continuous warm ochre-brown silk ground across every edge, delicate hand-drawn ink outlines, subtle flat pigment shading, muted umber, pale gold, ivory and grey-green, wisps of ink clouds and faint distant river mountains. Elegant restrained literary mythology, painterly and tactile rather than 3D. No white studio backdrop, no photoreal product shot, no character turnaround sheet, no separate panels or repeated views, no anime, no text, labels, signatures, watermark or border. Complete subject visible within generous margins. Modern imaginative motif illustration, not a reconstruction of an original painting. Subject: 文鱼, the mythical flying fish that leaps ahead to clear the celestial carriage's way in the Luoshen Fu. ONE graceful fish with a slender curving carp-like body, fine patterned scales, a clearly fish-like head, delicate whisker-like barbels and long wing-like PECTORAL FINS extending from the sides. It rises diagonally above stylized river ripples, tail curving elegantly behind, all fins and tail visible. The fins remain organically fish fins, not a bird's feathered wings. Calm noble motion, naturalistic fine brushwork, no snarling monster mouth, no dragon antlers, no human features. Main fish centered around the middle so its head and body survive a thumbnail crop; a low band of mist and water beneath.",
+    "provider": "OpenAI built-in image_gen",
+    "created": "2026-11-27",
+    "name": "文鱼",
+    "file": "img/char/generated/CH-wenyu-generated-v1.webp",
+    "originalGeneratedFile": "exec-5ea42697-7750-4abf-be99-b90b2661243a.png",
+    "previousIllustrations": [
+      "img/char/CH-wenyu-1.jpg"
+    ],
+    "note": "依据腾跃警乘的神鱼意象设计，飞鳍形态为文学想象，不对应现实鱼种鉴定。"
+  },
+  {
+    "id": "CH-liulong",
+    "prompt": "Create ONE finished portrait-format 3:4 Chinese classical silk-painting illustration, fully consistent with a collection of aged brown silk gongbi images. Continuous warm ochre-brown silk ground across every edge, delicate hand-drawn ink outlines, subtle flat pigment shading, muted umber, pale gold, ivory and grey-green, wisps of ink clouds and faint distant river mountains. Elegant restrained literary mythology, painterly and tactile rather than 3D. No white studio backdrop, no photoreal product shot, no character turnaround sheet, no separate panels or repeated views, no anime, no text, labels, signatures, watermark or border. Complete subject visible within generous margins. Modern imaginative motif illustration, not a reconstruction of an original painting. Subject: 六龙齐首 — EXACTLY SIX distinct traditional Chinese long serpentine dragons, all moving in the SAME rightward direction as an orderly celestial procession. Composition: TWO flowing STAGGERED ROWS of THREE dragons each, upper row three, lower row three; all SIX separate heads must be clearly visible and countable, with enough spacing to distinguish the sinuous bodies and tails. Each has a slender snake-like scaled body, modest deer-like antlers, flowing whiskers and small clawed limbs, with NO wings, no western dinosaur bulk. Their heads are level within each row and oriented together in dignified unison. Restrained pale ochre, faded bronze and grey-green ink tones, never shiny metallic gold. Curling cloud mist supports the six dragons; the rest is aged brown silk with faint river mountain outlines. No carriage in this image, no riders, no extra dragon heads in the clouds. All six heads and the principal body curves contained in the central two-thirds of the canvas.",
+    "provider": "OpenAI built-in image_gen",
+    "created": "2026-11-27",
+    "name": "六龙",
+    "file": "img/char/generated/CH-liulong-generated-v1.webp",
+    "originalGeneratedFile": "exec-99617a17-e4b7-4133-813f-7081510f2da5.png",
+    "previousIllustrations": [
+      "img/char/CH-liulong-1.jpg"
+    ],
+    "note": "依据“六龙俨其齐首”生成六条并行中国龙的意象设定，非原画局部复刻。"
+  }
+]

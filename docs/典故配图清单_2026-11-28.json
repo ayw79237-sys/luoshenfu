@@ -1,0 +1,286 @@
+[
+  {
+    "id": "C01",
+    "reusedFrom": [
+      "CH-shenyu"
+    ],
+    "source": "项目已有 AI 设定图",
+    "title": "宋玉对楚王神女之事",
+    "images": [
+      {
+        "src": "img/char/generated/CH-shenyu-generated-v1.webp",
+        "caption": "巫山神女文学意象（AI 辅助生成）",
+        "kind": "ai-generated",
+        "characterId": "CH-shenyu"
+      }
+    ],
+    "note": "配图按赋文与文学意象创作，非宋摹本局部或文物实物复原；人物身份与器形仍以正文的审校说明为准。",
+    "integrated": "2026-11-28"
+  },
+  {
+    "id": "C02",
+    "prompt": "Create ONE finished portrait-format 3:4 narrative illustration for a Luoshen Fu allusion library. Match aged Chinese brown-silk gongbi paintings: continuous warm ochre-brown silk texture over the entire image, refined fine ink contours, restrained flat wash pigments in umber, pale ivory, muted celadon and dusty blue-grey, delicate misty mountains and river ripples. Elegant calm literary mood, quiet hand-painted depth, no photorealism, no 3D rendering, no bright modern colors, no text, inscriptions, labels, signature, watermark, border or split panels. A modern imaginative scene, not an original historical painting reproduction. Keep all principal figures and important action visible within generous margins, readable as a small portrait thumbnail. Scene: 洛川初见宓妃, the first encounter on the Luo River. Cao Zhi, a refined young adult Chinese nobleman with a small moustache and muted rust-brown Han/Wei-Jin cross-collar robe, stands on the near left bank beside one modest dark-robed attendant. Across a narrow ribbon of misty water on a low rock at the right is the river goddess, an elegant adult Chinese woman in flowing ivory robes with a muted blue-grey sash, a high classical hair knot, sleeve ribbons trailing softly. Their gazes meet across the water. Minimal reeds and ancient riverbank trees frame the scene; distant carriage a faint silhouette only. Main narrative is a respectful encounter at a distance, no touch, no romantic embrace or giant birds.",
+    "provider": "OpenAI built-in image_gen",
+    "created": "2026-11-27",
+    "originalGeneratedFile": "exec-de9c47b0-aff2-48ad-8ba6-0056437658bb.png",
+    "title": "洛川初见宓妃",
+    "images": [
+      {
+        "src": "img/allusions/C02-scene-v1.webp",
+        "caption": "洛川初遇场景意象（AI 辅助生成）",
+        "kind": "ai-generated"
+      }
+    ],
+    "note": "配图按赋文与文学意象创作，非宋摹本局部或文物实物复原；人物身份与器形仍以正文的审校说明为准。",
+    "integrated": "2026-11-28"
+  },
+  {
+    "id": "C03",
+    "reusedFrom": [
+      "CH-jinghong"
+    ],
+    "source": "项目已有 AI 设定图",
+    "title": "翩若惊鸿，婉若游龙",
+    "images": [
+      {
+        "src": "img/char/generated/CH-jinghong-generated-v1.webp",
+        "caption": "惊鸿喻体意象（AI 辅助生成）",
+        "kind": "ai-generated",
+        "characterId": "CH-jinghong"
+      }
+    ],
+    "note": "配图按赋文与文学意象创作，非宋摹本局部或文物实物复原；人物身份与器形仍以正文的审校说明为准。",
+    "integrated": "2026-11-28"
+  },
+  {
+    "id": "C04",
+    "prompt": "Create ONE finished portrait-format 3:4 narrative illustration for a Luoshen Fu allusion library. Match aged Chinese brown-silk gongbi paintings: continuous warm ochre-brown silk texture over the entire image, refined fine ink contours, restrained flat wash pigments in umber, pale ivory, muted celadon and dusty blue-grey, delicate misty mountains and river ripples. Elegant calm literary mood, quiet hand-painted depth, no photorealism, no 3D rendering, no bright modern colors, no text, inscriptions, labels, signature, watermark, border or split panels. A modern imaginative scene, not an original historical painting reproduction. Keep all principal figures and important action visible within generous margins, readable as a small portrait thumbnail. Scene: 轻云蔽月，流风回雪, a poetic landscape metaphor for the river goddess's beauty. Thin translucent ink-cloud wisps pass in front of a softly luminous pale full moon in the upper third. A delicate spiral of sparse snowflakes drifts like wind across the central mist; near the bottom, a few pale lotus blossoms emerge from a quiet rippling river. A faint warm dawn glow at the far horizon unifies the metaphors, all within one continuous refined composition, not separate panels or four-season symbols. No humans, no literal modern snow globe, no bright blue night sky, no intense neon glow. Gentle ivory highlights on aged brown silk, barely colored lotus petals.",
+    "provider": "OpenAI built-in image_gen",
+    "created": "2026-11-27",
+    "originalGeneratedFile": "exec-94f63d9a-f7ef-49ab-83db-b05f0d4fa6de.png",
+    "title": "轻云蔽月，流风回雪",
+    "images": [
+      {
+        "src": "img/allusions/C04-scene-v1.webp",
+        "caption": "轻云回雪与芙蕖意象（AI 辅助生成）",
+        "kind": "ai-generated"
+      }
+    ],
+    "note": "配图按赋文与文学意象创作，非宋摹本局部或文物实物复原；人物身份与器形仍以正文的审校说明为准。",
+    "integrated": "2026-11-28"
+  },
+  {
+    "id": "C05",
+    "reusedFrom": [
+      "CH-luoshen"
+    ],
+    "source": "项目已有 AI 设定图",
+    "title": "云髻峨峨，明眸善睐",
+    "images": [
+      {
+        "src": "img/char/CH-luoshen-1.jpg",
+        "caption": "洛神高髻与神情设定（AI 辅助生成）",
+        "kind": "ai-generated",
+        "characterId": "CH-luoshen"
+      }
+    ],
+    "note": "配图按赋文与文学意象创作，非宋摹本局部或文物实物复原；人物身份与器形仍以正文的审校说明为准。",
+    "integrated": "2026-11-28"
+  },
+  {
+    "id": "C06",
+    "reusedFrom": [
+      "CH-yupei",
+      "CH-qiongdi"
+    ],
+    "source": "项目已有 AI 设定图",
+    "title": "托微波，解玉佩要之",
+    "images": [
+      {
+        "src": "img/char/generated/CH-yupei-generated-v1.webp",
+        "caption": "曹植解佩的玉佩意象（AI 辅助生成）",
+        "kind": "ai-generated",
+        "characterId": "CH-yupei"
+      },
+      {
+        "src": "img/char/generated/CH-qiongdi-generated-v1.webp",
+        "caption": "洛神回礼的琼珶意象（AI 辅助生成）",
+        "kind": "ai-generated",
+        "characterId": "CH-qiongdi"
+      }
+    ],
+    "note": "配图按赋文与文学意象创作，非宋摹本局部或文物实物复原；人物身份与器形仍以正文的审校说明为准。",
+    "integrated": "2026-11-28"
+  },
+  {
+    "id": "C07",
+    "reusedFrom": [
+      "CH-jiaofu"
+    ],
+    "source": "项目已有 AI 设定图",
+    "title": "郑交甫遇汉滨游女",
+    "images": [
+      {
+        "src": "img/char/generated/CH-jiaofu-generated-v1.webp",
+        "caption": "郑交甫典故人物设定（AI 辅助生成）",
+        "kind": "ai-generated",
+        "characterId": "CH-jiaofu"
+      }
+    ],
+    "note": "配图按赋文与文学意象创作，非宋摹本局部或文物实物复原；人物身份与器形仍以正文的审校说明为准。",
+    "integrated": "2026-11-28"
+  },
+  {
+    "id": "C08",
+    "prompt": "Create ONE finished portrait-format 3:4 narrative illustration for a Luoshen Fu allusion library. Match aged Chinese brown-silk gongbi paintings: continuous warm ochre-brown silk texture over the entire image, refined fine ink contours, restrained flat wash pigments in umber, pale ivory, muted celadon and dusty blue-grey, delicate misty mountains and river ripples. Elegant calm literary mood, quiet hand-painted depth, no photorealism, no 3D rendering, no bright modern colors, no text, inscriptions, labels, signature, watermark, border or split panels. A modern imaginative scene, not an original historical painting reproduction. Keep all principal figures and important action visible within generous margins, readable as a small portrait thumbnail. Scene: 南湘二妃与汉滨游女. A restrained group of FIVE adult Chinese river goddesses on a misty river islet, wearing flowing Han-style pale ivory, muted grey-blue and very subdued celadon robes. Two stand together near slim bamboo at the left, suggesting the two Xiang consorts; three other river maidens are spaced across the center and right, one delicately picking up a feather near the water, one looking at a small pearl in her hand, one standing quietly with trailing sleeve. Distinct natural faces and normal hands; no identical cloned heads. Their garments and water mist create a gentle connected rhythm. No royal thrones, palace ballroom, bright costumes, crowded procession or explanatory words.",
+    "provider": "OpenAI built-in image_gen",
+    "created": "2026-11-27",
+    "originalGeneratedFile": "exec-b7a66ec0-2ef0-461a-8dd2-4bc7870434cb.png",
+    "title": "南湘二妃与汉滨游女",
+    "images": [
+      {
+        "src": "img/allusions/C08-scene-v1.webp",
+        "caption": "湘妃与游女群像意象（AI 辅助生成）",
+        "kind": "ai-generated"
+      }
+    ],
+    "note": "配图按赋文与文学意象创作，非宋摹本局部或文物实物复原；人物身份与器形仍以正文的审校说明为准。",
+    "integrated": "2026-11-28"
+  },
+  {
+    "id": "C09",
+    "prompt": "Create ONE finished portrait-format 3:4 narrative illustration for a Luoshen Fu allusion library. Match aged Chinese brown-silk gongbi paintings: continuous warm ochre-brown silk texture over the entire image, refined fine ink contours, restrained flat wash pigments in umber, pale ivory, muted celadon and dusty blue-grey, delicate misty mountains and river ripples. Elegant calm literary mood, quiet hand-painted depth, no photorealism, no 3D rendering, no bright modern colors, no text, inscriptions, labels, signature, watermark, border or split panels. This is a modern imaginative literary scene, not an original historical painting reproduction. Full principal subjects inside generous margins, readable in a small portrait thumbnail. Scene: 屏翳收风，川后静波 — the wind is gathered and the river becomes still. Two solemn adult male river-and-weather spirits in restrained archaic flowing robes stand separately on the two banks, a wind spirit in muted grey-blue lifting one open sleeve as a last curl of wind settles, a river spirit in pale ochre gently lowering an open hand toward the water. Both appear as understated human-form deities rather than monstrous beasts. Their gestures frame a broad calm central river with delicate parallel ripples, a few relaxed reeds and still hanging willow leaves; wispy cloud bands above. Main emotion is quiet calm after motion, no storm, lightning, battle or royal crowns. Names and identities are interpretive, so no literal identifying symbols or labels.",
+    "provider": "OpenAI built-in image_gen",
+    "created": "2026-11-27",
+    "originalGeneratedFile": "exec-497302c6-2a9b-4c7d-8cfe-34d82226858e.png",
+    "title": "屏翳收风，川后静波",
+    "images": [
+      {
+        "src": "img/allusions/C09-scene-v1.webp",
+        "caption": "收风静波场景意象（AI 辅助生成）",
+        "kind": "ai-generated"
+      }
+    ],
+    "note": "配图按赋文与文学意象创作，非宋摹本局部或文物实物复原；人物身份与器形仍以正文的审校说明为准。",
+    "integrated": "2026-11-28"
+  },
+  {
+    "id": "C10",
+    "prompt": "Create ONE finished portrait-format 3:4 narrative illustration for a Luoshen Fu allusion library. Match aged Chinese brown-silk gongbi paintings: continuous warm ochre-brown silk texture over the entire image, refined fine ink contours, restrained flat wash pigments in umber, pale ivory, muted celadon and dusty blue-grey, delicate misty mountains and river ripples. Elegant calm literary mood, quiet hand-painted depth, no photorealism, no 3D rendering, no bright modern colors, no text, inscriptions, labels, signature, watermark, border or split panels. This is a modern imaginative literary scene, not an original historical painting reproduction. Full principal subjects inside generous margins, readable in a small portrait thumbnail. Scene: 冯夷鸣鼓，女娲清歌 — river-spirit music as part of a celestial procession. At the left, an adult male river spirit with a dignified face in muted brown and grey-green archaic robes strikes a large upright ceremonial drum with two naturally held drumsticks. At the right, an adult female deity with high classical black hair and flowing ivory robes sings serenely, head slightly lifted, one hand gracefully raised near chest height. A faint wooden sheng instrument may rest unobtrusively nearby but the female figure must be visibly singing, not playing a modern flute. Both figures fully visible and clearly separated, on a low misty river islet with clouds and fine reeds. No stage, microphone, modern orchestra, brightly colored costumes or snake body.",
+    "provider": "OpenAI built-in image_gen",
+    "created": "2026-11-27",
+    "originalGeneratedFile": "exec-2d7ac1c7-2033-42c0-8027-d1764a8a60a2.png",
+    "title": "冯夷鸣鼓，女娲清歌",
+    "images": [
+      {
+        "src": "img/allusions/C10-scene-v1.webp",
+        "caption": "鸣鼓清歌场景意象（AI 辅助生成）",
+        "kind": "ai-generated"
+      }
+    ],
+    "note": "配图按赋文与文学意象创作，非宋摹本局部或文物实物复原；人物身份与器形仍以正文的审校说明为准。",
+    "integrated": "2026-11-28"
+  },
+  {
+    "id": "C11",
+    "prompt": "Create ONE finished portrait-format 3:4 narrative illustration for a Luoshen Fu allusion library. Match aged Chinese brown-silk gongbi paintings: continuous warm ochre-brown silk texture over the entire image, refined fine ink contours, restrained flat wash pigments in umber, pale ivory, muted celadon and dusty blue-grey, delicate misty mountains and river ripples. Elegant calm literary mood, quiet hand-painted depth, no photorealism, no 3D rendering, no bright modern colors, no text, inscriptions, labels, signature, watermark, border or split panels. This is a modern imaginative literary scene, not an original historical painting reproduction. Full principal subjects inside generous margins, readable in a small portrait thumbnail. Scene: 凌波微步，罗袜生尘. ONE elegant adult Chinese river goddess in flowing pale ivory Han-style robes with a restrained grey-blue sash, high classical hair knot with a few tiny jade ornaments. She takes a light measured step just above the river surface, feet delicately suggested beneath the translucent hem; small wisps of water mist rise at her pale silk socks like fine dust. One foot leads while the other follows; natural poised anatomy, sleeve ribbons flowing behind in a gentle curve. She looks softly back over her shoulder, suggesting departure and hesitation. Full body visible, no large lotus pedestal, no ballerina costume, no flying superhero pose, no modern footwear. Hazy mountain banks and a few distant water birds, very restrained background.",
+    "provider": "OpenAI built-in image_gen",
+    "created": "2026-11-27",
+    "originalGeneratedFile": "exec-87667dae-139c-497f-ac6e-67aa6a3b376f.png",
+    "title": "凌波微步，罗袜生尘",
+    "images": [
+      {
+        "src": "img/allusions/C11-scene-v1.webp",
+        "caption": "凌波微步场景意象（AI 辅助生成）",
+        "kind": "ai-generated"
+      }
+    ],
+    "note": "配图按赋文与文学意象创作，非宋摹本局部或文物实物复原；人物身份与器形仍以正文的审校说明为准。",
+    "integrated": "2026-11-28"
+  },
+  {
+    "id": "C12",
+    "reusedFrom": [
+      "CH-liulong",
+      "CH-yunche",
+      "CH-wenyu"
+    ],
+    "source": "项目已有 AI 设定图",
+    "title": "六龙骑云车",
+    "images": [
+      {
+        "src": "img/char/generated/CH-liulong-generated-v1.webp",
+        "caption": "六龙齐首意象（AI 辅助生成）",
+        "kind": "ai-generated",
+        "characterId": "CH-liulong"
+      },
+      {
+        "src": "img/char/generated/CH-yunche-generated-v1.webp",
+        "caption": "云车神舆意象（AI 辅助生成）",
+        "kind": "ai-generated",
+        "characterId": "CH-yunche"
+      },
+      {
+        "src": "img/char/generated/CH-wenyu-generated-v1.webp",
+        "caption": "文鱼警乘意象（AI 辅助生成）",
+        "kind": "ai-generated",
+        "characterId": "CH-wenyu"
+      }
+    ],
+    "note": "配图按赋文与文学意象创作，非宋摹本局部或文物实物复原；人物身份与器形仍以正文的审校说明为准。",
+    "integrated": "2026-11-28"
+  },
+  {
+    "id": "C13",
+    "reusedFrom": [
+      "CH-shuiqin"
+    ],
+    "source": "项目已有 AI 设定图",
+    "title": "鲸鲵夹毂，水禽为卫",
+    "images": [
+      {
+        "src": "img/char/generated/CH-shuiqin-generated-v1.webp",
+        "caption": "水禽翔卫意象（AI 辅助生成）",
+        "kind": "ai-generated",
+        "characterId": "CH-shuiqin"
+      }
+    ],
+    "note": "配图按赋文与文学意象创作，非宋摹本局部或文物实物复原；人物身份与器形仍以正文的审校说明为准。",
+    "integrated": "2026-11-28"
+  },
+  {
+    "id": "C14",
+    "reusedFrom": [
+      "CH-mingdang"
+    ],
+    "source": "项目已有 AI 设定图",
+    "title": "人神道殊，良会永绝",
+    "images": [
+      {
+        "src": "img/char/generated/CH-mingdang-generated-v1.webp",
+        "caption": "献珰寄心的明珰意象（AI 辅助生成）",
+        "kind": "ai-generated",
+        "characterId": "CH-mingdang"
+      }
+    ],
+    "note": "配图按赋文与文学意象创作，非宋摹本局部或文物实物复原；人物身份与器形仍以正文的审校说明为准。",
+    "integrated": "2026-11-28"
+  },
+  {
+    "id": "C15",
+    "prompt": "Create ONE finished portrait-format 3:4 narrative illustration for a Luoshen Fu allusion library. Scene: 轻舟上溯，盘桓不去 — Cao Zhi searches upstream after the goddess has disappeared. A refined adult Chinese nobleman with a small moustache wearing a muted rust-brown Han/Wei-Jin cross-collar robe and a modest dark ancient cap sits pensively in the middle of a narrow wooden river skiff; a single plain-robed boatman quietly poles the skiff upstream. Cao Zhi gazes back toward an empty bank fading into dawn mist, sleeves gathered in his lap, conveying longing and reluctance to leave. Whole small skiff visible, no huge ornamental ship or sails. Pale frost on reeds near the foreground bank, dim grey-ivory dawn reflected in quiet water, layered distant hills and willow branches. Match aged Chinese brown-silk gongbi paintings: continuous warm ochre-brown silk texture across the ENTIRE image, refined fine ink contours, restrained flat washes in umber, ivory, muted celadon and dusty blue-grey, delicate river ripples and soft mist. Keep both figures and boat visible within generous margins. Quiet emotional literary mood, not photoreal or 3D. No goddess physically present, no modern boat, modern props, text, inscriptions, signature, watermark, border or split panels. This is a modern interpretive illustration, not an original historical painting reproduction.",
+    "provider": "OpenAI built-in image_gen",
+    "created": "2026-11-27",
+    "originalGeneratedFile": "exec-3fad7537-3074-4694-b178-2ada2dc1fe92.png",
+    "title": "轻舟上溯，盘桓不去",
+    "images": [
+      {
+        "src": "img/allusions/C15-scene-v1.webp",
+        "caption": "泛舟追寻场景意象（AI 辅助生成）",
+        "kind": "ai-generated"
+      }
+    ],
+    "note": "配图按赋文与文学意象创作，非宋摹本局部或文物实物复原；人物身份与器形仍以正文的审校说明为准。",
+    "integrated": "2026-11-28"
+  }
+]

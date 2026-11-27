@@ -4,7 +4,7 @@
 'use strict';
 
 var D = {};                 // 全部数据
-var state = { chapter: 0, charFilter: '全部', graphApi: null };
+var state = { chapterMode: 'painting', chapter: 0, charFilter: '全部', graphApi: null };
 var CN_NUM = ['壹', '贰', '叁', '肆', '伍'];
 var SECTIONS = ['home', 'chapters', 'characters', 'relations', 'fuwen', 'allusions', 'painter', 'versions', 'about'];
 
@@ -23,12 +23,17 @@ function charName(id) { var c = find(D.characters, id); return c ? c.name : id; 
 /* ---------------- 弹层 ---------------- */
 var overlay = document.getElementById('modalOverlay');
 var modalBody = document.getElementById('modalBody');
+function pauseVideos(root) {
+  root.querySelectorAll('video').forEach(function (video) { video.pause(); });
+}
 function openModal(html) {
+  pauseVideos(document);
   modalBody.innerHTML = html;
   overlay.classList.remove('hidden');
   document.body.style.overflow = 'hidden';
 }
 function closeModal() {
+  pauseVideos(modalBody);
   overlay.classList.add('hidden');
   document.body.style.overflow = '';
 }
@@ -47,6 +52,12 @@ document.addEventListener('keydown', function (e) {
   }
 });
 
+document.addEventListener('keydown', function (e) {
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[role="button"][data-act]')) {
+    e.preventDefault(); e.target.click();
+  }
+});
+
 /* ---------------- 弹层内容 ---------------- */
 // 人物形象图：AI 形象设定 + 宋摹本画中原型，均注明来源性质
 function charGallery(c) {
@@ -58,7 +69,7 @@ function charGallery(c) {
         '<figcaption>' + cap + (list.length > 1 ? ' · ' + (i + 1) : '') + '</figcaption></figure>';
     }).join('');
   }
-  var ai = figs(c.imgs, '形象设定示意（AI 辅助生成）');
+  var ai = figs(c.imgs, c.imageCaption || '形象设定示意（AI 辅助生成）');
   var og = figs(c.imgsOrig, '画中原型 · 宋摹本局部');
   if (!ai && !og) return '';
   return '<div class="char-gallery">' + ai + og + '</div>';
@@ -75,6 +86,7 @@ function characterModal(id) {
     '<h3>' + c.name + '</h3>' +
     '<p class="muted">' + c.group + ' ｜ 首现：' + c.firstChapter + ' ｜ ' + badge(c.credibility) + '</p>' +
     charGallery(c) +
+    (c.imageNote ? '<p class="muted">配图说明：' + c.imageNote + '</p>' : '') +
     '<p><b>视觉特征：</b>' + c.visual + '</p>' +
     '<p><b>形象分析</b>（' + c.analysis.length + '字，初稿）</p><div class="quote">' + c.analysis + '</div>' +
     (edges ? '<p><b>人物关系</b>（点击查看赋文依据）</p><div class="chips">' + edges + '</div>' : '') +
@@ -90,11 +102,18 @@ function edgeModal(id) {
   openModal(
     '<h3>' + e.id + ' · ' + e.label + '</h3>' +
     '<p class="muted">' + (layer ? layer.name : e.layer) + ' ｜ ' + charName(e.from) + ' → ' + charName(e.to) +
-    ' ｜ 幕次：' + e.chapter + ' ｜ ' + badge(e.credibility) + '</p>' +
-    '<div class="quote">' + e.fuQuote + '</div>' +
+    ' ｜ 幕次：' + (e.chapter || '待补充') + ' ｜ ' + badge(e.credibility || '待核定') + '</p>' +
+    '<div class="quote">' + (e.fuQuote || '此关系的赋文依据尚待补充。') + '</div>' +
     (e.note ? '<p class="muted">注：' + e.note + '</p>' : '') +
-    '<p class="muted">每条关系边均可回溯至赋文原文；存疑与争议一律两说并列，不给唯一结论。</p>'
+    '<p class="muted">已录入的赋文依据可供对照；待补充的关系不作为定论。存疑与争议两说并列。</p>'
   );
+}
+
+function allusionGallery(a) {
+  if (!a.images || !a.images.length) return '';
+  return '<div class="allusion-gallery">' + a.images.map(function (picture) {
+    return '<figure><img src="' + picture.src + '" alt="' + picture.caption + '" loading="lazy"><figcaption>' + picture.caption + '</figcaption></figure>';
+  }).join('') + '</div>' + (a.imageNote ? '<p class="muted allusion-image-note">' + a.imageNote + '</p>' : '');
 }
 
 function allusionModal(id) {
@@ -104,6 +123,7 @@ function allusionModal(id) {
   openModal(
     '<h3>' + a.id + ' · ' + a.title + '</h3>' +
     '<p class="muted">所属段落：' + a.chapter + ' ｜ ' + badge(a.credibility) + '</p>' +
+    allusionGallery(a) +
     '<p><b>赋文出处</b></p><div class="quote">' + a.fuQuote + '</div>' +
     '<p><b>画面呈现：</b>' + (a.painting || '（无独立画面）') + '</p>' +
     '<p><b>典故释义：</b>' + a.meaning + '</p>' +
@@ -325,18 +345,21 @@ function bindLongscroll() {
     raf = requestAnimationFrame(step);
   }
   vp.addEventListener('pointerdown', function (e) {
+    if (e.button !== 0) return;
     stopAuto();
     dragging = true; moved = false;
     if (frame) frame.classList.add('touched');
     sx = e.clientX; bx = x; lx = e.clientX; lt = performance.now(); vel = 0;
     if (raf) { cancelAnimationFrame(raf); raf = null; }
     vp.classList.add('dragging');
-    if (vp.setPointerCapture) try { vp.setPointerCapture(e.pointerId); } catch (ex) {}
   });
   vp.addEventListener('pointermove', function (e) {
     if (!dragging) return;
     var dx = e.clientX - sx;
-    if (Math.abs(dx) > 6) moved = true;
+    if (!moved && Math.abs(dx) > 6) {
+      moved = true;
+      if (vp.setPointerCapture) try { vp.setPointerCapture(e.pointerId); } catch (ex) {}
+    }
     x = clamp(bx + dx);
     var now = performance.now(), dt = now - lt || 16;
     vel = (e.clientX - lx) / dt; lx = e.clientX; lt = now;
@@ -349,19 +372,12 @@ function bindLongscroll() {
   }
   vp.addEventListener('pointerup', endDrag);
   vp.addEventListener('pointercancel', endDrag);
-  // 拖动后拦截随之而来的 click，避免误触板块跳转；
-  // 但如果明确点的是可交互按钮（.hotspot / [data-act]），放行让它正常触发
-  strip.addEventListener('click', function (e) {
-    if (moved) {
-      var t = e.target;
-      var isHotspot = t && t.closest('.hotspot');
-      var isAct = t && t.closest('[data-act]');
-      if (!isHotspot && !isAct) {
-        e.stopPropagation();
-        e.preventDefault();
-      }
-      moved = false;
-    }
+  // 捕获阶段拦截拖动产生的 click，普通点击仍由原热区处理。
+  vp.addEventListener('click', function (e) {
+    if (!moved) return;
+    e.stopPropagation();
+    e.preventDefault();
+    moved = false;
   }, true);
   dots.forEach(function (d) {
     d.addEventListener('click', function () {
@@ -416,8 +432,8 @@ function bindLongscroll() {
   function startIntro() {
     measure();
     var dist = Math.min(560, Math.max(240, -minX * 0.18));
-    var to = clamp(-dist);
-    if (to > -20) { resetHint(); return; }
+    var to = clamp(x - dist);
+    if (Math.abs(to - x) < 20) { resetHint(); return; }
     if (hint) hint.innerHTML = '<span>◈</span>展卷中 · 可随时拖动';
     var from = x, t0 = null, dur = 5200;
     function step(ts) {
@@ -446,12 +462,23 @@ function bindLongscroll() {
     var home = document.getElementById('home');
     if (home && !home.classList.contains('active')) return;
     if (reduceMotion) return;
+    if (document.getElementById('modalOverlay') && !document.getElementById('modalOverlay').classList.contains('hidden')) return;
     if (panPlayed) return;
     panPlayed = true;
     panOnce(280);
   }
   // 每次切回首页都重新铺开一次
   window.__scrollIntro = function () { panPlayed = false; playIntro(); };
+  // 自然开场结束时，让首页接住开场画心的位置，避免重新跳回引首。
+  window.__prepareScrollHandoff = function () {
+    if (!img || !img.naturalWidth) return;
+    stopAuto(); measure();
+    var art = document.getElementById('scrollPainting');
+    var artWidth = img.offsetWidth, artHeight = img.offsetHeight;
+    var pan = (6.65 - .25) * artHeight * .21;
+    var imageX = innerWidth < 650 ? vp.clientWidth / 2 - artWidth * .84 + pan * .2 : vp.clientWidth - artWidth + pan;
+    x = clamp(imageX - art.offsetLeft); apply();
+  };
 
   if (!reduceMotion && !document.getElementById('siteIntro')) fallbackTimer = setTimeout(playIntro, 600);
 }
@@ -459,36 +486,87 @@ function bindLongscroll() {
 /* 开场影片：打开网站先播放，播完（或点击跳过）淡出进入首页 */
 function bindSiteIntro() {
   var intro = document.getElementById('siteIntro');
-  if (!intro) return;
+  if (!intro) { document.body.classList.remove('intro-playing'); return; }
   var vid = document.getElementById('siteIntroVideo');
   var snd = document.getElementById('siteIntroSound');
-  var finished = false;
-
-  function finish() {
+  var stopPainting = window.bindIntroPainting ? window.bindIntroPainting(vid, document.getElementById('introPainting')) : function () {};
+  var finished = false, handoffStarted = false;
+  function reveal() {
+    document.body.classList.add('scene-entering');
+    document.body.classList.remove('intro-playing');
+    setTimeout(function () { document.body.classList.remove('scene-entering'); }, 2600);
+  }
+  function onKey(e) { if (e.key === 'Escape') finish(false); }
+  function beginHandoff() {
+    if (handoffStarted || finished) return;
+    handoffStarted = true;
+    if (document.getElementById('home').classList.contains('active') && typeof window.__prepareScrollHandoff === 'function') window.__prepareScrollHandoff();
+    intro.classList.add('handoff');
+    document.body.classList.add('intro-handoff');
+    reveal();
+  }
+  function finish(natural) {
     if (finished) return;
     finished = true;
-    if (vid) { try { vid.pause(); } catch (e) {} }
-    intro.classList.add('hide');
+    if (vid) vid.pause();
+    document.removeEventListener('keydown', onKey);
+    var restoreFocus = !natural || intro.contains(document.activeElement);
+    var seamless = natural && handoffStarted;
+    if (seamless && stopPainting.completeHandoff) stopPainting.completeHandoff();
+    intro.inert = true;
+    if (seamless) {
+      // 画卷和背景已在播放中完成交接，移除透明覆盖层即可。
+      intro.classList.add('hide');
+    } else if (natural) {
+      // 留住无字画面，让它先缓缓虚化、对齐山水，再显出界面。
+      intro.classList.add('settling');
+      setTimeout(function () { intro.classList.add('hide'); }, 400);
+      setTimeout(reveal, 850);
+    } else {
+      intro.classList.add('quick-exit', 'hide');
+      stopPainting();
+      document.body.classList.remove('intro-handoff');
+      var sceneScroll = document.querySelector('.scene-scroll');
+      if (sceneScroll) sceneScroll.style.opacity = '';
+      reveal();
+    }
     setTimeout(function () {
-      if (intro.parentNode) intro.parentNode.removeChild(intro);
-      // 入场结束后再铺开手卷
+      stopPainting();
+      intro.remove();
+      document.body.classList.remove('intro-handoff');
       if (typeof window.__scrollIntro === 'function') window.__scrollIntro();
-    }, 900);
+      var current = document.querySelector('.nav-btn.active');
+      if (current && restoreFocus) current.focus({ preventScroll: true });
+    }, seamless ? 320 : natural ? 1900 : 450);
   }
-
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (vid) vid.pause();
+    stopPainting();
+    intro.remove();
+    document.body.classList.remove('intro-playing');
+    return;
+  }
+  document.addEventListener('keydown', onKey);
+  intro.addEventListener('click', function () { finish(false); });
   if (vid) {
-    vid.addEventListener('ended', finish);
-    vid.addEventListener('error', finish);
-    var p = vid.play();
-    if (p && p.catch) p.catch(function () {});   // 自动播放被拦截时停在首帧，点画面可跳过
-  }
-  intro.addEventListener('click', finish);
+    vid.addEventListener('ended', function () { finish(true); });
+    vid.addEventListener('error', function () { finish(false); });
+    var source = vid.querySelector('source');
+    if (source) source.addEventListener('error', function () { finish(false); });
+    vid.addEventListener('timeupdate', function () {
+      if (!finished && vid.currentTime >= 4.6 && intro.classList.contains('intro-composed')) beginHandoff();
+      if (!finished && vid.currentTime >= 7.04) finish(true);
+    });
+    var play = vid.play();
+    if (play && play.catch) play.catch(function () { finish(false); });
+  } else { finish(false); }
   if (snd && vid) {
-    snd.addEventListener('pointerdown', function (e) { e.stopPropagation(); });
     snd.addEventListener('click', function (e) {
       e.stopPropagation();
       vid.muted = !vid.muted;
-      snd.textContent = vid.muted ? '🔇' : '🔊';
+      snd.textContent = vid.muted ? '声音：关' : '声音：开';
+      snd.setAttribute('aria-pressed', String(!vid.muted));
+      snd.setAttribute('aria-label', vid.muted ? '开启开场声音' : '关闭开场声音');
     });
   }
 }
@@ -538,6 +616,7 @@ function chapterVideoHtml(chapterId, title) {
 function chapterJump(i, focusVideo) {
   var gi = Math.max(0, Math.min(D.chapters.length - 1, +i || 0));
   closeModal();
+  if (focusVideo) state.chapterMode = 'video';
   state.chapter = gi; renderChapters();
   if (location.hash === '#chapters') showSection('chapters'); else location.hash = 'chapters';
   // 先滚顶，保证下一次滚动能定位准
@@ -548,7 +627,7 @@ function chapterJump(i, focusVideo) {
       var card = document.querySelector('.chapter-video');
       if (!card) return;
       // 直接滚到视频卡顶，不用 smooth（用户要的是"一跳到位"）
-      card.scrollIntoView({ behavior: 'auto', block: 'start' });
+      card.scrollIntoView({ behavior: 'auto', block: 'nearest' });
       // 滚到位立即点第一个缩略图触发播放
       var firstSeg = card.querySelector('.vseg[data-vidx="0"]');
       if (firstSeg) firstSeg.click();
@@ -593,8 +672,9 @@ function bindChapterVideos() {
       var vplayer = wrap.querySelector('.vplayer');
       var src = seg.querySelector('video source').getAttribute('src');
       // 渲染主 video（首次 / 切换）
-      vplayer.innerHTML = '<video id="v-main" controls playsinline autoplay preload="auto">' +
-        '<source src="' + src + '" type="video/mp4"></video></video>';
+      vplayer.innerHTML = '<video controls playsinline autoplay preload="auto">' +
+        '<source src="' + src + '" type="video/mp4"></video>';
+      vplayer.classList.add('has-video');
       vplayer.querySelector('video').play().catch(function () {});
       // 高亮
       wrap.querySelectorAll('.vseg').forEach(function (x) { x.classList.remove('active'); });
@@ -610,7 +690,7 @@ function bindChapterVideos() {
 }
 
 /* ---------------- 分区渲染 ---------------- */
-function renderHome() {
+function workOverviewHtml() {
   var w = D.work;
   var stats = [
     [D.chapters.length, '叙事幕'], [D.allusions.length, '典故卡'], [D.characters.length, '人物卡'],
@@ -622,9 +702,8 @@ function renderHome() {
   var quick = [['chapters', '五幕章节'], ['characters', '人物形象'], ['relations', '人物关系'], ['fuwen', '赋文'], ['allusions', '典故库'], ['versions', '版本流传']]
     .map(function (q) { return '<button class="chip" data-act="nav" data-target="' + q[0] + '">' + q[1] + '</button>'; }).join('');
 
-  document.getElementById('homeBody').innerHTML =
+  return '<h2 class="atlas-heading">作品总览</h2>' +
     '<div class="hook">' + w.hook + '</div>' +
-    '<div class="scroll-section">' + buildLongscroll() + '</div>' +
     '<div class="stats">' + stats + '</div>' +
     '<div class="card"><h3>作品底账</h3><table class="kv">' +
     '<tr><th>作品编号</th><td>' + w.id + ' · ' + w.code + '</td></tr>' +
@@ -643,8 +722,26 @@ function renderHome() {
     notices +
     '<div class="card"><h3>快捷入口</h3><div class="chips" style="margin:0">' + quick + '</div></div>' +
     '<p class="muted">数据来源：' + w.sources + '</p>';
+}
+
+function renderHome() {
+  var portals = [
+    ['chapters', '循卷', '五幕长卷', '洛水初遇，至乘龙归去'],
+    ['characters', '识人', '人物形象', '隔水相望，照见众生'],
+    ['relations', '观系', '人物关系', '一线牵引，图赋互证'],
+    ['fuwen', '听赋', '赋文赏析', '循曹植笔意，读洛水之思'],
+    ['allusions', '寻典', '典故拾遗', '十五则旧事，藏于画间'],
+    ['versions', '溯源', '版本流传', '一画多本，千年递藏']
+  ];
+  document.getElementById('homeBody').innerHTML =
+    '<div class="scene-inscription"><span>洛水烟波</span><span>丹青入梦</span><i>一卷之间 · 与古人相逢</i></div>' +
+    '<div class="scene-scroll">' + buildLongscroll() + '</div>' +
+    '<div class="scene-portals">' + portals.map(function (item, i) {
+      return '<button class="scene-portal portal-' + i + '" data-act="nav" data-target="' + item[0] + '">' +
+        '<span class="portal-seal">' + item[1] + '</span><span class="portal-copy"><b>' + item[2] + '</b><small>' + item[3] + '</small></span></button>';
+    }).join('') + '</div>' +
+    '<div class="scene-colophon"><button data-act="workInfo">作品小识</button><span>传东晋 · 顾恺之　／　宋摹本</span></div>';
   bindLongscroll();
-  bindChapterVideos();
 }
 
 function fuSpan(u, litTags) {
@@ -656,56 +753,43 @@ function fuSpan(u, litTags) {
 }
 
 function renderChapters() {
-  var box = document.getElementById('chaptersBody');
-  var i = state.chapter;
-  var ch = D.chapters[i];
-  var dots = D.chapters.map(function (c, j) {
-    var cls = 'dot' + (j === i ? ' active' : (j < i ? ' done' : ''));
-    return '<button class="' + cls + '" data-act="chapter" data-i="' + j + '" title="幕' + c.no + ' · ' + c.name + '"></button>' +
-      (j < D.chapters.length - 1 ? '<span class="dot-line"></span>' : '');
+  var ch = D.chapters[state.chapter];
+  var mode = state.chapterMode;
+  var rail = D.chapters.map(function (c, i) {
+    return '<button class="chapter-stop' + (state.chapter === i ? ' active' : '') + '" data-act="chapter" data-i="' + i + '"><span>' + CN_NUM[i] + '</span><b>' + c.name + '</b></button>';
   }).join('');
-
-  var chTag = '幕' + ch.no; // 与 fuwen.json 的 chapterTag（"幕N"／"幕3→幕5"）对齐
-  var units = D.fuwen.units.map(function (u) { return fuSpan(u, chTag); }).join('');
-  var alluChips = ch.allusionIds.map(function (id) {
+  var modes = [['painting', '观画'], ['fuwen', '赋文'], ['video', '分镜'], ['allusions', '典故'], ['characters', '人物']];
+  var tabs = modes.map(function (m) {
+    return '<button role="tab" aria-selected="' + (mode === m[0]) + '" class="' + (mode === m[0] ? 'active' : '') + '" data-act="chapterMode" data-id="' + m[0] + '">' + m[1] + '</button>';
+  }).join('');
+  var panos = (ch.panos || []).map(function (p) {
+    return '<figure class="pano-item" data-act="zoom" data-src="' + p.src + '" data-cap="' + p.cap + '"><img src="' + p.src + '" alt="' + p.cap + '" loading="lazy"><figcaption>' + p.cap + '</figcaption></figure>';
+  }).join('');
+  var allusions = ch.allusionIds.map(function (id) {
     var a = find(D.allusions, id);
-    return '<button class="chip gold" data-act="allu" data-id="' + id + '">' + id + ' ' + (a ? a.title : '') + '</button>';
+    return '<button class="scene-text-entry" data-act="allu" data-id="' + id + '"><b>' + (a ? a.title : id) + '</b><span>' + (a ? a.fuQuote : '') + '</span></button>';
   }).join('');
-  var charChips = (ch.characters || []).map(function (id) {
-    return '<button class="chip" data-act="char" data-id="' + id + '">' + charName(id) + '</button>';
+  var characters = (ch.characters || []).map(function (id) {
+    var c = find(D.characters, id);
+    return '<button class="scene-person-entry" data-act="char" data-id="' + id + '">' + (c && c.imgs ? '<img src="' + c.imgs[0] + '" alt="' + c.name + '形象设定">' : '<span class="person-mark">' + charName(id).slice(0, 1) + '</span>') + '<b>' + charName(id) + '</b></button>';
   }).join('');
-  var panoHtml = (ch.panos || []).map(function (p) {
-    return '<figure class="pano-item" data-act="zoom" data-src="' + p.src + '" data-cap="' + p.cap + '">' +
-      '<img src="' + p.src + '" alt="' + p.cap + '" loading="lazy">' +
-      '<figcaption>' + p.cap + '</figcaption></figure>';
-  }).join('');
-
-  box.innerHTML =
-    '<div class="dots">' + dots + '</div>' +
-    '<div class="chapter-head"><h3>幕' + CN_NUM[i] + ' · ' + ch.name + '</h3>' +
-    '<span class="mood">情绪基调：' + ch.mood + '</span><span class="dur">默认停留 ' + ch.duration + ' 秒</span></div>' +
-    '<div class="stage">' +
-    (ch.img ? '<img class="actimg" src="' + ch.img + '" alt="幕' + ch.no + ' 画心节选（分段位置示意）" onerror="this.remove()"><div class="wash"></div>' : '') +
-    '<div class="big">' + CN_NUM[i] + '</div><div class="motif">“' + ch.fuMotif + '”</div>' +
-    '<div class="note">' + (ch.img ? '画心节选 · 分段位置示意' : '分段图占位 · 待高清影像授权后替换') + '</div></div>' +
-    '<div class="fu-block">' + units + '</div>' +
-    '<p class="muted" style="margin:-6px 0 14px">↑ 点击点亮句查看典故与关系依据（' + chTag + ' 点亮映射见 README 附录 F）</p>' +
-    '<div class="card"><h3>白话导赏（初稿 · ' + ch.guideText.length + '字）</h3><p style="margin:0 0 10px">' + ch.guideText + '</p>' +
-    '<p class="muted" style="margin:0 0 4px"><b>画面描述：</b>' + ch.sceneDesc + '</p>' +
-    '<p class="interact-hint" style="margin:0">交互提示：' + ch.interactHint + '</p></div>' +
-    '<div class="card"><h3>场景设定 · 全景节选</h3><div class="pano-grid">' + panoHtml + '</div>' +
-    '<p class="muted" style="margin:0">AI 场景设定示意（非文物原貌），按画卷情节顺序排列；点图可放大对照。真实画心请见上方宋摹本节选。</p></div>' +
-    chapterVideoHtml(ch.id, '分镜视频 · 幕' + ch.no + ' 画面片段') +
-    '<div class="card"><h3>挂载典故卡</h3><div class="chips" style="margin:0">' + alluChips + '</div></div>' +
-    '<div class="card"><h3>关联人物</h3><div class="chips" style="margin:0">' + charChips + '</div></div>' +
-    '<div class="chapter-nav">' +
-    '<button class="btn ghost" data-act="chapter" data-i="' + (i - 1) + '" ' + (i === 0 ? 'disabled' : '') + '>← 上一幕</button>' +
-    '<button class="btn" data-act="chapter" data-i="' + (i + 1) + '" ' + (i === D.chapters.length - 1 ? 'disabled' : '') + '>下一幕 →</button>' +
-    '</div>';
+  function pane(id, html) { return '<div class="chapter-pane' + (mode === id ? ' active' : '') + '" data-pane="' + id + '">' + html + '</div>'; }
+  document.getElementById('chaptersBody').innerHTML =
+    '<div class="chapter-rail" aria-label="选择章节">' + rail + '</div>' +
+    '<div class="chapter-composition"><div class="chapter-heading"><span class="chapter-eyebrow">第' + CN_NUM[state.chapter] + '幕 · ' + ch.mood + '</span><h3 class="chapter-title">' + ch.name + '</h3><p>“' + ch.fuMotif + '”</p></div>' +
+    '<div class="chapter-modes" role="tablist" aria-label="本幕内容">' + tabs + '</div>' +
+    '<div class="chapter-panes">' +
+    pane('painting', '<figure class="chapter-painting"><img src="' + ch.img + '" alt="宋摹本画心节选"><figcaption>宋摹本 · 画心节选</figcaption></figure><div class="pano-grid">' + panos + '</div><p class="muted">下方场景设定为 AI 辅助生成，非文物原貌；点击可放大。</p>') +
+    pane('fuwen', '<div class="fu-block">' + D.fuwen.units.map(function (u) { return fuSpan(u, '幕' + ch.no); }).join('') + '</div><p class="muted">金色点亮句属于当前幕，点击查看典故与关系。</p>') +
+    pane('video', chapterVideoHtml(ch.id, '分镜 · ' + ch.name)) +
+    pane('allusions', '<div class="scene-text-list">' + allusions + '</div>') +
+    pane('characters', '<div class="scene-person-list">' + characters + '</div>') +
+    '</div></div><aside class="chapter-guide"><span class="scene-kicker">画中意</span><p>' + ch.guideText + '</p><details><summary>画面与叙事</summary><p>' + ch.sceneDesc + '</p></details><small>导赏初稿 · 待专业审校</small></aside>';
   bindChapterVideos();
 }
 
 function renderCharacters() {
+  document.querySelector('#characters .sec-sub').textContent = D.characters.length + ' 条人物、灵兽与器物图鉴 · ' + D.characters.filter(function (c) { return c.imgs && c.imgs.length; }).length + ' 条配图 · 选择画像查看分析与来源说明';
   var box = document.getElementById('charactersBody');
   var groups = ['全部'].concat(D.characters.map(function (c) { return c.group; })
     .filter(function (g, i, arr) { return arr.indexOf(g) === i; }));
@@ -719,20 +803,22 @@ function renderCharacters() {
 
   var list = D.characters.filter(function (c) { return state.charFilter === '全部' || c.group === state.charFilter; })
     .map(function (c) {
-      return '<div class="char-card' + (c.imgs ? ' has-img' : '') + '" data-act="char" data-id="' + c.id + '">' +
-        (c.imgs ? '<div class="cimg"><img src="' + c.imgs[0] + '" alt="' + c.name + ' 形象设定示意" loading="lazy"></div>' : '') +
+      return '<div class="char-card' + (c.imgs ? ' has-img' : '') + (c.imageCredit ? ' generated-image' : '') + '" role="button" tabindex="0" data-type="' + c.type + '" data-act="char" data-id="' + c.id + '">' +
+        (c.imgs ? '<div class="cimg"><img src="' + c.imgs[0] + '" alt="' + c.name + ' 形象设定示意" style="object-position:' + (c.imagePosition || '50% 18%') + ';object-fit:' + (c.imageFit || (c.type === 'prop' ? 'contain' : 'cover')) + '" loading="lazy"></div>' : '') +
         '<div class="cname">' + c.name + ' ' + badge(c.credibility) + '</div>' +
-        '<div class="cgroup">' + c.group + ' · ' + c.type + ' · 首现 ' + c.firstChapter + '</div>' +
+        '<div class="cgroup">' + c.group + ' · 首现 ' + c.firstChapter + '</div>' +
         '<div class="cvisual">' + c.visual + '</div></div>';
     }).join('');
 
   box.innerHTML = '<div class="filters">' + btns + '</div>' +
     '<div class="grid grid-3">' + list + '</div>' +
-    '<p class="muted">八字段：名称、身份出处、首次出现幕、视觉特征、形象分析、关系、玩法挂载、史料依据。卡片缩略图为 AI 形象设定示意；点击卡片可查看设定图与宋摹本画中原型。</p>';
+    '<p class="muted">选择人物，查看形象分析与相关典故。画像为 AI 辅助形象设定，原型局部见人物详情。</p>';
 }
 
 function renderRelations() {
   var box = document.getElementById('relationsBody');
+  document.querySelector('#relations .sec-sub').textContent = D.relations.edges.length +
+    ' 条关系边 · 四图层切换 · 悬停聚焦关系网络 · 点击节点看人物卡、点线看赋文依据';
   var counts = {};
   D.relations.edges.forEach(function (e) { counts[e.layer] = (counts[e.layer] || 0) + 1; });
   var btn = function (id, label, n) {
@@ -793,15 +879,47 @@ function renderFuwen() {
 
 function renderAllusions() {
   var box = document.getElementById('allusionsBody');
+  document.querySelector('#allusions .sec-sub').textContent = D.allusions.length + ' 则典故 · 图文对读 · 选择一则查看原句、释义与配图';
   var list = D.allusions.map(function (a) {
-    return '<div class="allu-card" data-act="allu" data-id="' + a.id + '">' +
-      '<div class="aid">' + a.id + ' · ' + a.chapter + '</div>' +
+    var cover = (a.images || [])[0];
+    return '<div class="allu-card" role="button" tabindex="0" data-act="allu" data-id="' + a.id + '">' +
+      (cover ? '<figure class="allusion-cover"><img src="' + cover.src + '" alt="' + cover.caption + '" loading="lazy"><figcaption>AI 意象配图</figcaption></figure>' : '') +
+      '<div class="allusion-copy"><div class="aid">' + a.id + ' · ' + a.chapter + '</div>' +
       '<div class="atitle">' + a.title + '</div>' +
-      '<div class="aquote">' + a.fuQuote.slice(0, 42) + '…</div>' +
-      '<div style="margin-top:8px">' + badge(a.credibility) + '</div></div>';
+      '<div class="aquote">' + a.fuQuote.slice(0, 42) + (a.fuQuote.length > 42 ? '…' : '') + '</div>' +
+      '<div class="allusion-confidence">' + badge(a.credibility) + '</div></div></div>';
   }).join('');
-  box.innerHTML = '<div class="grid grid-3">' + list + '</div>' +
-    '<p class="muted">口径说明称“共 14 张”，本站以卡表为准收录 15 张；C01 为“序”卡。点击卡片查看完整字段。</p>';
+  box.innerHTML = '<div class="allusions-grid">' + list + '</div>' +
+    '<p class="muted">以卡表为准收录 15 则，C01 为序段用典。配图为 AI 文学意象，与宋摹本原图分别标示。</p>';
+}
+
+function painterWorkModal(id) {
+  var w = find(D.painter.works, id);
+  if (!w) return;
+  openModal('<div class="painter-work-detail"><span class="painter-eyebrow">传世画卷 · 细读</span><h3>《' + w.title + '》</h3>' +
+    '<p class="muted">' + w.version + '　｜　' + w.collection + '</p>' +
+    '<p class="painter-scroll-tip">从右侧卷首向左展卷 · 按住画面拖动，或使用下方横轴 · 聚焦画面后可用方向键</p>' +
+    '<div class="painter-work-scroll" tabindex="0" role="region" aria-label="' + w.title + '横向画卷"><img src="' + w.src + '" alt="' + w.title + ' · ' + w.version + '完整图像" draggable="false"></div>' +
+    '<p>' + w.description + '</p><div class="anec"><h4>看画提示</h4><p>' + w.lookFor + '</p></div>' +
+    '<p class="painter-attribution">' + w.attribution + '</p>' +
+    '<div class="painter-source-links"><a class="painter-museum-link" href="' + w.museumUrl + '" target="_blank" rel="noopener noreferrer">馆藏资料 ↗</a>' +
+    (w.imageSourceUrl ? '<a href="' + w.imageSourceUrl + '" target="_blank" rel="noopener noreferrer">图片出处 ↗</a>' : '') + '</div>' +
+    '<p class="painter-image-credit">图像：' + w.imageSource + '</p></div>');
+  var frame = modalBody.querySelector('.painter-work-scroll');
+  var img = frame.querySelector('img');
+  function toStart() { frame.scrollLeft = frame.scrollWidth - frame.clientWidth; }
+  if (img.complete) toStart(); else img.addEventListener('load', toStart, { once: true });
+  var origin;
+  frame.addEventListener('pointerdown', function (e) {
+    if (e.pointerType !== 'mouse' || e.button !== 0) return;
+    origin = { x: e.clientX, scroll: frame.scrollLeft };
+    frame.setPointerCapture(e.pointerId); frame.classList.add('dragging'); frame.focus();
+  });
+  frame.addEventListener('pointermove', function (e) { if (origin) frame.scrollLeft = origin.scroll + origin.x - e.clientX; });
+  function release() { origin = null; frame.classList.remove('dragging'); }
+  frame.addEventListener('pointerup', release);
+  frame.addEventListener('pointercancel', release);
+  frame.addEventListener('lostpointercapture', release);
 }
 
 function renderPainter() {
@@ -816,10 +934,28 @@ function renderPainter() {
   }).join('');
   var th = p.theories.map(function (t) { return '<div class="anec"><h4>' + t.term + '</h4><p>' + t.def + '</p></div>'; }).join('');
   var tech = p.techniques.map(function (t) { return '<div class="anec" style="border-left-color:var(--green)"><h4>' + t.name + '</h4><p>' + t.desc + '</p></div>'; }).join('');
+  var works = p.works.map(function (w, i) {
+    return '<button type="button" class="painter-work-card" data-act="painterWork" data-id="' + w.id + '" aria-label="展开' + w.title + '画卷">' +
+      '<span class="painter-work-art"><img src="' + w.src + '" alt="' + w.title + ' · 局部预览" loading="lazy" style="object-position:' + w.position + ' center"><span>展开画卷 ↗</span></span>' +
+      '<span class="painter-work-title"><small>0' + (i + 1) + '</small>《' + w.title + '》</span>' +
+      '<span class="painter-work-theme">' + w.theme + '</span><span class="painter-work-meta">' + w.version + '<br>' + w.collection + '</span></button>';
+  }).join('');
+  var examples = p.techniqueExamples.map(function (t, i) {
+    return '<article class="painter-technique"><button type="button" class="painter-tech-art" data-act="painterWork" data-id="' + t.workId + '" aria-label="在完整画卷中观察' + t.term + '">' +
+      '<img src="' + t.src + '" alt="' + t.caption + '" loading="lazy" style="object-position:' + t.position + '"></button>' +
+      '<span class="painter-eyebrow">0' + (i + 1) + ' / ' + t.term + '</span><h4>' + t.title + '</h4><p>' + t.description + '</p><small>' + t.caption + '</small></article>';
+  }).join('');
 
   box.innerHTML =
-    '<div class="card"><h3>' + p.name + ' <span class="muted" style="font-size:14px">' + p.courtesy + ' · ' + p.dates + ' · ' + p.hometown + '</span></h3>' +
-    '<p style="margin:0">' + p.identity + ' ｜ ' + p.sanjue.map(function (s) { return '<span class="badge mid">' + s + '</span>'; }).join(' ') + '</p></div>' +
+    '<svg class="painter-filter-defs" width="0" height="0" aria-hidden="true"><defs><filter id="painter-ink" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 .19 0 0 0 0 .13 0 0 0 0 .08 -.2126 -.7152 -.0722 0 1"/><feComposite in2="SourceGraphic" operator="in"/></filter></defs></svg>' +
+    '<div class="painter-profile"><figure class="painter-portrait"><img src="' + p.portrait.src + '" alt="' + p.portrait.caption + '"><figcaption>' + p.portrait.caption + '<a href="' + p.portrait.sourceUrl + '" target="_blank" rel="noopener noreferrer">画像出处 ↗</a></figcaption></figure>' +
+    '<div class="painter-profile-copy"><span class="painter-eyebrow">东晋 · 人物画</span><h3>' + p.name + '</h3><p class="painter-dates">' + p.courtesy + '　／　' + p.dates + '</p>' +
+    '<p class="painter-intro">' + p.intro + '</p><p class="painter-birthplace">' + p.hometown + '　·　' + p.identity + '</p>' +
+    '<div class="painter-seals">' + p.sanjue.map(function (s) { return '<span>' + s + '</span>'; }).join('') + '</div>' +
+    '<p class="painter-portrait-note">' + p.portrait.note + '</p></div></div>' +
+    '<div class="painter-gallery-heading"><h3>传世画卷</h3><p>三卷对读，循迹识人 · 点击局部展开长卷</p></div><div class="painter-works">' + works + '</div>' +
+    '<p class="painter-attribution">以下通过传世摹本理解顾恺之的绘画传统；作品归属与年代见各卷馆藏资料。</p>' +
+    '<div class="painter-gallery-heading"><h3>从画中看技法</h3><p>衣纹、目光与山水，都可以细读</p></div><div class="painter-techniques">' + examples + '</div>' +
     '<div class="card"><h3>小传</h3>' + bio + '</div>' +
     '<div class="grid grid-2"><div class="card"><h3>三绝轶事</h3>' + anec + '</div>' +
     '<div><div class="card"><h3>画论主张</h3>' + th + '</div>' +
@@ -875,11 +1011,15 @@ function renderAbout() {
 /* ---------------- 路由 ---------------- */
 function showSection(id) {
   if (SECTIONS.indexOf(id) < 0) id = 'home';
+  document.body.classList.toggle('is-home', id === 'home');
+  document.body.dataset.section = id;
   document.querySelectorAll('.section').forEach(function (s) {
+    if (s.id !== id) pauseVideos(s);
     s.classList.toggle('active', s.id === id);
   });
   document.querySelectorAll('.nav-btn').forEach(function (b) {
     b.classList.toggle('active', b.getAttribute('data-target') === id);
+    b.setAttribute('aria-current', b.getAttribute('data-target') === id ? 'page' : 'false');
   });
   window.scrollTo(0, 0);
   if (id === 'home' && typeof window.__scrollIntro === 'function') {
@@ -895,6 +1035,7 @@ document.body.addEventListener('click', function (e) {
   var id = t.getAttribute('data-id');
   if (act === 'char') characterModal(id);
   else if (act === 'allu') allusionModal(id);
+  else if (act === 'painterWork') painterWorkModal(id);
   else if (act === 'edge') edgeModal(id);
   else if (act === 'term') termModal(+t.getAttribute('data-i'));
   else if (act === 'story') storyModal(id);
@@ -904,12 +1045,21 @@ document.body.addEventListener('click', function (e) {
     openModal('<h3>' + cap + '</h3><img class="zoom-img" src="' + t.getAttribute('data-src') + '" alt="' + cap + '">' +
       '<p class="muted">AI 场景设定示意（非文物原貌），用于情节对照，不作为文物复原依据。</p>');
   }
-  else if (act === 'nav') { location.hash = id; }
+  else if (act === 'workInfo') { openModal(workOverviewHtml()); }
+  else if (act === 'chapterMode') { pauseVideos(document.getElementById('chaptersBody')); state.chapterMode = id; renderChapters(); }
+  else if (act === 'enterAtlas') {
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.getElementById('homeBody').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+  }
+  else if (act === 'nav') { location.hash = t.getAttribute('data-target'); }
   else if (act === 'playChapterVideo') { playChapterVideoAndJump(t.getAttribute('data-i')); }
   else if (act === 'gotoChapter') { chapterJump(t.getAttribute('data-i')); }
   else if (act === 'paintInfo') { paintInfoModal(); }
   else if (act === 'filter') { state.charFilter = id; renderCharacters(); }
-  else if (act === 'layer') { if (state.graphApi) state.graphApi.setLayers(id); }
+  else if (act === 'layer') {
+    if (state.graphApi) state.graphApi.setLayers(id);
+    t.parentNode.querySelectorAll('[data-act="layer"]').forEach(function (button) { button.classList.toggle('active', button === t); });
+  }
   else if (act === 'chapter') {
     var i = +t.getAttribute('data-i');
     if (i >= 0 && i < D.chapters.length) { state.chapter = i; renderChapters(); window.scrollTo(0, 0); }
@@ -928,7 +1078,7 @@ window.addEventListener('hashchange', function () {
   bindSiteIntro();
   var files = ['work', 'chapters', 'characters', 'relations', 'allusions', 'fuwen', 'versions', 'painter'];
   Promise.all(files.map(function (f) {
-    return fetch('../data/' + f + '.json?v=2').then(function (r) {
+    return fetch('../data/' + f + '.json?v=6').then(function (r) {
       if (!r.ok) throw new Error(f + ' HTTP ' + r.status);
       return r.json();
     });

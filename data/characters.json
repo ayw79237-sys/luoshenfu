@@ -238,9 +238,16 @@
     "source": "赋文 F1-3、F1-4；设计说明书角色卡",
     "credibility": "高",
     "imgs": [
-      "img/obj/CH-yuzhe-1.jpg",
-      "img/obj/CH-yuzhe-2.jpg"
-    ]
+      "img/char/generated/CH-yuzhe-generated-v1.webp"
+    ],
+    "imagePosition": "50% 0%",
+    "imageCaption": "人物形象设定（AI 辅助生成）",
+    "imageNote": "根据赋文中随侍、答问的职责创作的人物设定，不是马匹图。",
+    "imageCredit": {
+      "kind": "ai-generated",
+      "date": "2026-11-27",
+      "source": "OpenAI image_gen"
+    }
   },
   {
     "id": "CH-pufu",
@@ -257,7 +264,18 @@
       "叙事支点"
     ],
     "source": "赋文 F6-3、F6-4；典故卡 C15",
-    "credibility": "高"
+    "credibility": "高",
+    "imgs": [
+      "img/char/generated/CH-pufu-generated-v1.webp"
+    ],
+    "imagePosition": "50% 0%",
+    "imageCaption": "人物形象设定（AI 辅助生成）",
+    "imageNote": "根据备驾东归的文学描述创作的人物设定。",
+    "imageCredit": {
+      "kind": "ai-generated",
+      "date": "2026-11-27",
+      "source": "OpenAI image_gen"
+    }
   },
   {
     "id": "CH-chuangguan",
@@ -274,8 +292,16 @@
     "source": "设计说明书角色卡【待馆方核定】",
     "credibility": "低—中",
     "imgs": [
-      "img/obj/CH-chuangguan-1.jpg"
-    ]
+      "img/char/generated/CH-chuangguan-generated-v1.webp"
+    ],
+    "imagePosition": "50% 0%",
+    "imageCaption": "人物形象设定（AI 辅助生成）",
+    "imageNote": "以随侍执扇者作意象设定，船官／侍从的具体身份仍待核定。",
+    "imageCredit": {
+      "kind": "ai-generated",
+      "date": "2026-11-27",
+      "source": "OpenAI image_gen"
+    }
   },
   {
     "id": "CH-jinghong",
@@ -292,7 +318,18 @@
       "沙盒素材"
     ],
     "source": "典故卡 C03；《文选》卷十九",
-    "credibility": "高"
+    "credibility": "高",
+    "imgs": [
+      "img/char/generated/CH-jinghong-generated-v1.webp"
+    ],
+    "imagePosition": "50% 45%",
+    "imageCaption": "灵兽母题设定（AI 辅助生成）",
+    "imageNote": "依据“翩若惊鸿”的鸿雁喻体生成，不作为画中独立鸟种的考证。",
+    "imageCredit": {
+      "kind": "ai-generated",
+      "date": "2026-11-27",
+      "source": "OpenAI image_gen"
+    }
   },
   {
     "id": "CH-youlong",
@@ -332,8 +369,17 @@
     "source": "典故卡 C12；《文选》卷十九",
     "credibility": "高",
     "imgs": [
-      "img/char/CH-wenyu-1.jpg"
-    ]
+      "img/char/generated/CH-wenyu-generated-v1.webp"
+    ],
+    "imageCaption": "灵兽母题设定（AI 辅助生成）",
+    "imagePosition": "50% 50%",
+    "imageFit": "contain",
+    "imageNote": "依据腾跃警乘的神鱼意象设计，飞鳍形态为文学想象，不对应现实鱼种鉴定。",
+    "imageCredit": {
+      "kind": "ai-generated",
+      "date": "2026-11-27",
+      "source": "OpenAI image_gen"
+    }
   },
   {
     "id": "CH-liulong",
@@ -354,8 +400,17 @@
     "source": "典故卡 C12；《文选》卷十九",
     "credibility": "高",
     "imgs": [
-      "img/char/CH-liulong-1.jpg"
-    ]
+      "img/char/generated/CH-liulong-generated-v1.webp"
+    ],
+    "imageCaption": "灵兽母题设定（AI 辅助生成）",
+    "imagePosition": "50% 50%",
+    "imageFit": "contain",
+    "imageNote": "依据“六龙俨其齐首”生成六条并行中国龙的意象设定，非原画局部复刻。",
+    "imageCredit": {
+      "kind": "ai-generated",
+      "date": "2026-11-27",
+      "source": "OpenAI image_gen"
+    }
   },
   {
     "id": "CH-jingni",
@@ -394,7 +449,18 @@
       "纹样"
     ],
     "source": "典故卡 C13；《文选》卷十九",
-    "credibility": "中"
+    "credibility": "中",
+    "imgs": [
+      "img/char/generated/CH-shuiqin-generated-v1.webp"
+    ],
+    "imagePosition": "50% 45%",
+    "imageCaption": "灵兽母题设定（AI 辅助生成）",
+    "imageNote": "依据“水禽翔而为卫”生成的群鸟意象，不作为画中鸟种鉴定。",
+    "imageCredit": {
+      "kind": "ai-generated",
+      "date": "2026-11-27",
+      "source": "OpenAI image_gen"
+    }
   },
   {
     "id": "CH-yupei",
@@ -414,8 +480,17 @@
     "source": "典故卡 C06；故事 S11",
     "credibility": "高",
     "imgs": [
-      "img/obj/CH-yupei-1.jpg"
-    ]
+      "img/char/generated/CH-yupei-generated-v1.webp"
+    ],
+    "imageCaption": "器物意象设定（AI 辅助生成）",
+    "imagePosition": "50% 50%",
+    "imageFit": "contain",
+    "imageNote": "依据曹植解佩相邀的文学意象设计，不是馆藏玉器实物照片或器形考定。",
+    "imageCredit": {
+      "kind": "ai-generated",
+      "date": "2026-11-27",
+      "source": "OpenAI image_gen"
+    }
   },
   {
     "id": "CH-qiongdi",
@@ -433,7 +508,18 @@
       "信物支线"
     ],
     "source": "典故卡 C06",
-    "credibility": "高"
+    "credibility": "高",
+    "imgs": [
+      "img/char/generated/CH-qiongdi-generated-v1.webp"
+    ],
+    "imagePosition": "50% 45%",
+    "imageCaption": "器物意象设定（AI 辅助生成）",
+    "imageNote": "根据“美玉”意象设计，琼珶的具体器形未作考定，不是实物复原。",
+    "imageCredit": {
+      "kind": "ai-generated",
+      "date": "2026-11-27",
+      "source": "OpenAI image_gen"
+    }
   },
   {
     "id": "CH-mingdang",
@@ -450,7 +536,18 @@
       "文创三维建模素材"
     ],
     "source": "典故卡 C14",
-    "credibility": "高"
+    "credibility": "高",
+    "imgs": [
+      "img/char/generated/CH-mingdang-generated-v1.webp"
+    ],
+    "imagePosition": "50% 45%",
+    "imageCaption": "器物意象设定（AI 辅助生成）",
+    "imageNote": "根据珠玉耳饰意象设计，不是馆藏饰物的复原或实物照片。",
+    "imageCredit": {
+      "kind": "ai-generated",
+      "date": "2026-11-27",
+      "source": "OpenAI image_gen"
+    }
   },
   {
     "id": "CH-yunche",
@@ -473,8 +570,17 @@
     "source": "典故卡 C12、C13；六表 V007",
     "credibility": "高",
     "imgs": [
-      "img/obj/CH-yunche-1.jpg"
-    ]
+      "img/char/generated/CH-yunche-generated-v1.webp"
+    ],
+    "imageCaption": "器物意象设定（AI 辅助生成）",
+    "imagePosition": "50% 50%",
+    "imageFit": "contain",
+    "imageNote": "依据以云为舆的文学意象设计，展示云车主体，六龙形象另见六龙条目。",
+    "imageCredit": {
+      "kind": "ai-generated",
+      "date": "2026-11-27",
+      "source": "OpenAI image_gen"
+    }
   },
   {
     "id": "CH-shenyu",
@@ -491,7 +597,18 @@
       "星图节点"
     ],
     "source": "典故卡 C01；《高唐赋》《神女赋》",
-    "credibility": "高"
+    "credibility": "高",
+    "imgs": [
+      "img/char/generated/CH-shenyu-generated-v1.webp"
+    ],
+    "imagePosition": "50% 0%",
+    "imageCaption": "人物形象设定（AI 辅助生成）",
+    "imageNote": "根据巫山神女的文学意象创作，不是洛神或女娲的画中原型。",
+    "imageCredit": {
+      "kind": "ai-generated",
+      "date": "2026-11-27",
+      "source": "OpenAI image_gen"
+    }
   },
   {
     "id": "CH-jiaofu",
@@ -508,7 +625,18 @@
       "星图节点"
     ],
     "source": "典故卡 C07；《韩诗外传》《列仙传》",
-    "credibility": "中"
+    "credibility": "中",
+    "imgs": [
+      "img/char/generated/CH-jiaofu-generated-v1.webp"
+    ],
+    "imagePosition": "50% 0%",
+    "imageCaption": "人物形象设定（AI 辅助生成）",
+    "imageNote": "根据汉皋解佩、佩失人灭的典故创作，空掌表达信物消失。",
+    "imageCredit": {
+      "kind": "ai-generated",
+      "date": "2026-11-27",
+      "source": "OpenAI image_gen"
+    }
   },
   {
     "id": "CH-paoniu",
@@ -525,6 +653,17 @@
       "星图节点"
     ],
     "source": "典故卡 C08",
-    "credibility": "中"
+    "credibility": "中",
+    "imgs": [
+      "img/char/generated/CH-paoniu-generated-v1.webp"
+    ],
+    "imagePosition": "50% 45%",
+    "imageCaption": "星宿意象设定（AI 辅助生成）",
+    "imageNote": "匏瓜、牵牛的离别星宿意象，非精确天文星图。",
+    "imageCredit": {
+      "kind": "ai-generated",
+      "date": "2026-11-27",
+      "source": "OpenAI image_gen"
+    }
   }
 ]

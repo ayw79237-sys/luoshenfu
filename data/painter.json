@@ -6,6 +6,88 @@
   "hometown": "晋陵无锡（今江苏无锡）",
   "identity": "散骑常侍、画家",
   "sanjue": ["画绝", "才绝", "痴绝"],
+  "portrait": {
+    "src": "img/painter/portrait.webp",
+    "caption": "顾恺之后世画像",
+    "note": "《晚笑堂竹庄画传》1921年刊本中的画像，并非同时代写生。",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gu_Kaizhi.jpg"
+  },
+  "intro": "以线写形，以形传神。循着后世传摹的画卷，走近顾恺之的人物世界：目光、衣带与山水，共同讲述一个故事。",
+  "works": [
+    {
+      "id": "luoshen",
+      "title": "洛神赋图",
+      "src": "img/luoshen-gugong.jpg",
+      "version": "传顾恺之 · 宋摹本",
+      "collection": "故宫博物院藏",
+      "theme": "一赋入画 · 人神相望",
+      "description": "画卷取材于曹植《洛神赋》，将相遇、眷恋与离别铺展为连续的场景。人物在不同段落反复出现，山石、树木与水面串起情节。",
+      "lookFor": "从卷首向左观看，寻找反复出现的曹植与洛神，再沿衣带和人物的视线读懂他们的关系。",
+      "attribution": "现存画卷为宋人摹本，原本相传为顾恺之作；本幅无作者款印。",
+      "museumUrl": "https://www.dpm.org.cn/collection/paint/234597.html",
+      "imageSource": "项目原有资料包 · 宋摹本画心",
+      "position": "90%"
+    },
+    {
+      "id": "nushi",
+      "title": "女史箴图",
+      "src": "img/painter/nushi-british.webp",
+      "version": "传顾恺之 · 约5—7世纪",
+      "collection": "大英博物馆藏",
+      "theme": "箴文入画 · 人物顾盼",
+      "description": "以张华《女史箴》为题材，将文字与宫廷人物场景相间安排。细长的线条与人物间的呼应，让礼仪、情感和劝诫在画中展开。",
+      "lookFor": "留意人物的眼神、手势与衣纹，再对照画面之间的箴文，体会文字与图像如何共同叙事。",
+      "attribution": "传统归于顾恺之，通常作为传世摹本讨论；此处年代采用大英博物馆中文馆页的约5—7世纪口径。",
+      "museumUrl": "https://britishmuseum.org.cn/exhibition.aspx?id=135",
+      "imageSource": "Wikimedia Commons · Gu Kaizhi 001.jpg",
+      "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:Gu_Kaizhi_001.jpg",
+      "position": "91%"
+    },
+    {
+      "id": "lienv",
+      "title": "列女仁智图",
+      "src": "img/painter/lienv-song.webp",
+      "version": "旧传顾恺之 · 南宋摹本",
+      "collection": "故宫博物院藏",
+      "theme": "历史人物 · 服饰与群像",
+      "description": "题材来自刘向《列女传》的仁智篇。画中人物分组展开，衣冠、姿态与榜题共同提示身份，也保留了早期人物故事画的图式。",
+      "lookFor": "比较不同人物的衣冠、站姿和相互朝向，观察画家如何在没有完整山水背景的情况下交代故事。",
+      "attribution": "此卷为南宋摹本，旧传顾恺之；原本与顾恺之的关系仍有研究分歧。",
+      "museumUrl": "https://www.dpm.org.cn/collection/paint/228747.html",
+      "imageSource": "Wikimedia Commons · Wise and Benevolent Women",
+      "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:Gu_Kaizhi._Wise_and_Benevolent_Women._Scroll._Song_copy_of_4_century_work._Palace_museum,_Beizing.jpg",
+      "position": "84%"
+    }
+  ],
+  "techniqueExamples": [
+    {
+      "title": "循衣纹，看线的呼吸",
+      "term": "高古游丝描",
+      "src": "img/orig/CH-luoshen.jpg",
+      "caption": "《洛神赋图》宋摹本 · 洛神局部",
+      "description": "看衣袖到飘带的细线如何连绵转折：线条既勾出形体，也带出轻盈的动势。",
+      "workId": "luoshen",
+      "position": "center"
+    },
+    {
+      "title": "循目光，看人物的心事",
+      "term": "传神写照",
+      "src": "img/orig/CH-caozhi.jpg",
+      "caption": "《洛神赋图》宋摹本 · 曹植局部",
+      "description": "留意人物微转的脸、凝望的眼睛和收拢的手势。把细小表情放回故事中，读出欲言又止的情绪。",
+      "workId": "luoshen",
+      "position": "center 18%"
+    },
+    {
+      "title": "循山水，看故事的转场",
+      "term": "人物与山水",
+      "src": "img/luoshen-gugong.jpg",
+      "caption": "《洛神赋图》宋摹本 · 人物与山石局部",
+      "description": "人物是画面的叙事中心，山石与树木分隔又连接场景。比较人与山的比例，体会早期山水的古拙意味。",
+      "workId": "luoshen",
+      "position": "16% center"
+    }
+  ],
   "bio": [
     "顾恺之，字长康，小字虎头，晋陵无锡人，大约生于公元345年。他出身江南世族，父亲顾悦之官至尚书左丞。二十多岁，他便入了大司马桓温的幕府，桓温对他极为亲昵，常请他论书画，“竟夕忘倦”。后来他又做过殷仲堪的参军，义熙初年官至散骑常侍，最终卒于任上，年六十二。他一生做的都是闲散官职，没有权倾朝野，没有富甲一方，但他留下的那些画论与故事，比许多显赫的名字活得都久。",
     "他画人物，有时数年不点眼睛。人问为什么，他说：“四体妍蚩，本无阙少于妙处，传神写照，正在阿堵中。”四肢画得美丑，其实无关紧要，真正让一个人活起来的，是这双眼睛。这句话后来成了中国人物画最核心的信条。他画裴楷，在脸颊上添了三根毫毛，说这正是裴楷“识具”所在；他画谢鲲，把人画在岩石丘壑之中——“此子宜置丘壑中”。他画的不是一张脸，是一个人该在的位置。",
