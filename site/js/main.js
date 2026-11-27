@@ -277,12 +277,6 @@ function buildLongscroll() {
     '</div>' +
     '<div class="scroll-shade left"></div><div class="scroll-shade right"></div>' +
     '<div class="scroll-hint"><span>←</span>拖动展卷<span>→</span></div>' +
-    '<div class="scroll-intro" id="scrollIntro">' +
-    '<video id="scrollIntroVideo" muted playsinline preload="auto" poster="img/luoshen-gugong.jpg">' +
-    '<source src="video/home-scroll.mp4" type="video/mp4"></video>' +
-    '<span class="intro-tip">卷轴展卷中 · 点击跳过</span>' +
-    '<button type="button" class="intro-sound" id="introSound" title="开启/关闭声音">🔇</button>' +
-    '</div>' +
     '</div>' +
     '<div class="roller right"><span class="knob top"></span><span class="knob bottom"></span></div></div>' +
     '<div class="scroll-progress"><div class="scroll-dots">' + dots + '</div>' +
@@ -331,7 +325,6 @@ function bindLongscroll() {
     raf = requestAnimationFrame(step);
   }
   vp.addEventListener('pointerdown', function (e) {
-    if (!introDone) { finishIntro(false); return; }
     stopAuto();
     dragging = true; moved = false;
     if (frame) frame.classList.add('touched');
@@ -380,7 +373,6 @@ function bindLongscroll() {
   });
   window.addEventListener('resize', function () {
     stopAuto();
-    if (!introDone) finishIntro(false);
     measure(); x = clamp(x); apply();
   });
 
@@ -406,20 +398,16 @@ function bindLongscroll() {
   x = 0;
   apply();
 
-  /* 进入首页：先播「卷轴展卷」影像，结束后淡出、露出真实手卷，再自动铺开一段，随后交给手动拖动 */
-  var autoRaf = null, autoTimer = null, fallbackTimer = null, introCutTimer = null, autoPending = true;
+  /* 进入首页：手卷自动铺开一段，随后交给手动拖动 */
+  var autoRaf = null, autoTimer = null, fallbackTimer = null;
   var hint = document.querySelector('.scroll-hint');
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var intro = document.getElementById('scrollIntro');
-  var introVid = document.getElementById('scrollIntroVideo');
-  var introSound = document.getElementById('introSound');
-  var introDone = false, introStarted = false;
+  var panPlayed = false;
 
   function resetHint() {
     if (hint) hint.innerHTML = '<span>←</span>拖动展卷<span>→</span>';
   }
   function stopAuto() {
-    autoPending = false;
     if (autoTimer) { clearTimeout(autoTimer); autoTimer = null; }
     if (fallbackTimer) { clearTimeout(fallbackTimer); fallbackTimer = null; }
     if (autoRaf) { cancelAnimationFrame(autoRaf); autoRaf = null; }
@@ -443,76 +431,27 @@ function bindLongscroll() {
     autoRaf = requestAnimationFrame(step);
   }
 
-  /* 结束入场影像：淡出叠层，露出下方真实手卷 */
-  function finishIntro(panAfter) {
-    if (introDone) return;
-    introDone = true;
-    if (introCutTimer) { clearTimeout(introCutTimer); introCutTimer = null; }
-    if (introVid) { try { introVid.pause(); } catch (e) {} }
-    if (intro) {
-      intro.classList.add('hide');
-      setTimeout(function () { intro.classList.add('gone'); }, 800);
-    }
-    if (panAfter) startIntro();
-  }
-
-  function startIntroVideo() {
-    if (!introVid) { finishIntro(true); return; }
-    introVid.addEventListener('ended', function () { finishIntro(true); });
-    introVid.addEventListener('error', function () { finishIntro(true); });
-    // 元数据就绪后按片长设兜底，避免卡帧时永不交接
-    introVid.addEventListener('loadedmetadata', function () {
-      var d = isFinite(introVid.duration) ? introVid.duration : 0;
-      if (d > 0) {
-        if (introCutTimer) clearTimeout(introCutTimer);
-        introCutTimer = setTimeout(function () { finishIntro(true); }, d * 1000 + 2500);
-      }
-    });
-    if (intro) {
-      intro.addEventListener('click', function () { finishIntro(false); });
-      if (introSound) {
-        // 阻止冒泡，避免点声音按钮被当成"点击画面跳过动画"
-        introSound.addEventListener('pointerdown', function (e) { e.stopPropagation(); });
-        introSound.addEventListener('click', function (e) {
-          e.stopPropagation();
-          introVid.muted = !introVid.muted;
-          introSound.textContent = introVid.muted ? '🔇' : '🔊';
-        });
-      }
-    }
-    var p = introVid.play();
-    if (p && p.catch) p.catch(function () { finishIntro(true); });
-  }
-
   function panOnce(delay) {
     if (autoTimer) clearTimeout(autoTimer);
     autoTimer = setTimeout(function () {
       autoTimer = null;
-      if (reduceMotion) { autoPending = false; return; }
-      autoPending = false;
+      if (reduceMotion) return;
       startIntro();
     }, delay);
   }
 
   function playIntro() {
-    if (!autoPending && introStarted) return;
     var home = document.getElementById('home');
     if (home && !home.classList.contains('active')) return;
-    if (reduceMotion) { autoPending = false; finishIntro(false); return; }
-    if (!introStarted && intro && introVid) {
-      introStarted = true;
-      autoPending = false;
-      startIntroVideo();
-      return;
-    }
-    autoPending = false;
+    if (reduceMotion) return;
+    if (panPlayed) return;
+    panPlayed = true;
     panOnce(280);
   }
-  window.__scrollIntro = playIntro;
+  // 每次切回首页都重新铺开一次
+  window.__scrollIntro = function () { panPlayed = false; playIntro(); };
 
-  // 减少动态效果：直接跳过影像，露出静态手卷
-  if (reduceMotion) finishIntro(false);
-  else fallbackTimer = setTimeout(playIntro, 900);
+  if (!reduceMotion) fallbackTimer = setTimeout(playIntro, 600);
 }
 
 // ============ 视频播放器辅助 ============

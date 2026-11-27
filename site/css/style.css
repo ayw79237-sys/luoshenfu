@@ -548,33 +548,6 @@ footer {
 
 /* ============ 视频播放器 ============ */
 
-/* 首页：卷轴展开入场叠层 */
-.scroll-intro {
-  position: absolute; inset: 0; z-index: 6; overflow: hidden;
-  display: flex; align-items: center; justify-content: center;
-  background: radial-gradient(120% 100% at 50% 45%, #171208 0%, #0b0906 70%, #060504 100%);
-  cursor: pointer; transition: opacity .8s ease;
-  pointer-events: none; /* 点击穿透到下方手卷热区，动画播放中也能点板块 */
-}
-.scroll-intro video { width: 100%; height: 100%; object-fit: contain; display: block; pointer-events: none; }
-.scroll-intro.hide { opacity: 0; pointer-events: none; }
-.scroll-intro.gone { display: none; }
-.scroll-intro .intro-tip {
-  position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%);
-  font-family: "KaiTi","STKaiti",serif; letter-spacing: 3px; font-size: 12.5px;
-  color: rgba(240,225,190,.9); background: rgba(10,8,4,.5);
-  padding: 4px 16px; border-radius: 20px; border: 1px solid rgba(212,175,110,.38);
-  pointer-events: none;
-}
-.scroll-intro .intro-sound {
-  position: absolute; right: 12px; bottom: 12px; width: 30px; height: 30px;
-  border-radius: 50%; border: 1px solid rgba(212,175,110,.6);
-  background: rgba(20,16,10,.7); color: #E8C87A; cursor: pointer; font-size: 14px;
-  backdrop-filter: blur(3px); transition: transform .2s, background .2s;
-  pointer-events: auto; /* 声音按钮仍可点击 */
-}
-.scroll-intro .intro-sound:hover { transform: scale(1.1); background: rgba(20,16,10,.95); }
-
 /* 章节分镜多段播放器 */
 .vcount {
   font-family: "KaiTi","STKaiti",serif; font-size: 12px; font-weight: normal;
