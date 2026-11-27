@@ -441,6 +441,8 @@ function bindLongscroll() {
   }
 
   function playIntro() {
+    // 开场影片还没结束时先不铺开，等它播完再触发
+    if (document.getElementById('siteIntro')) return;
     var home = document.getElementById('home');
     if (home && !home.classList.contains('active')) return;
     if (reduceMotion) return;
@@ -451,7 +453,44 @@ function bindLongscroll() {
   // 每次切回首页都重新铺开一次
   window.__scrollIntro = function () { panPlayed = false; playIntro(); };
 
-  if (!reduceMotion) fallbackTimer = setTimeout(playIntro, 600);
+  if (!reduceMotion && !document.getElementById('siteIntro')) fallbackTimer = setTimeout(playIntro, 600);
+}
+
+/* 开场影片：打开网站先播放，播完（或点击跳过）淡出进入首页 */
+function bindSiteIntro() {
+  var intro = document.getElementById('siteIntro');
+  if (!intro) return;
+  var vid = document.getElementById('siteIntroVideo');
+  var snd = document.getElementById('siteIntroSound');
+  var finished = false;
+
+  function finish() {
+    if (finished) return;
+    finished = true;
+    if (vid) { try { vid.pause(); } catch (e) {} }
+    intro.classList.add('hide');
+    setTimeout(function () {
+      if (intro.parentNode) intro.parentNode.removeChild(intro);
+      // 入场结束后再铺开手卷
+      if (typeof window.__scrollIntro === 'function') window.__scrollIntro();
+    }, 900);
+  }
+
+  if (vid) {
+    vid.addEventListener('ended', finish);
+    vid.addEventListener('error', finish);
+    var p = vid.play();
+    if (p && p.catch) p.catch(function () {});   // 自动播放被拦截时停在首帧，点画面可跳过
+  }
+  intro.addEventListener('click', finish);
+  if (snd && vid) {
+    snd.addEventListener('pointerdown', function (e) { e.stopPropagation(); });
+    snd.addEventListener('click', function (e) {
+      e.stopPropagation();
+      vid.muted = !vid.muted;
+      snd.textContent = vid.muted ? '🔇' : '🔊';
+    });
+  }
 }
 
 // ============ 视频播放器辅助 ============
@@ -886,6 +925,7 @@ window.addEventListener('hashchange', function () {
 
 /* ---------------- 启动 ---------------- */
 (function boot() {
+  bindSiteIntro();
   var files = ['work', 'chapters', 'characters', 'relations', 'allusions', 'fuwen', 'versions', 'painter'];
   Promise.all(files.map(function (f) {
     return fetch('../data/' + f + '.json?v=2').then(function (r) {

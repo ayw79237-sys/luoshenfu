@@ -5,9 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>洛神赋图 · 数字图鉴 | 丹青活起来</title>
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/style.css?v=3.6">
+<link rel="stylesheet" href="css/style.css?v=3.7">
 </head>
 <body>
+
+<!-- 开场影片：打开网站先播此片，播完淡出进入首页 -->
+<div class="site-intro" id="siteIntro">
+  <video id="siteIntroVideo" muted playsinline preload="auto" autoplay>
+    <source src="video/intro.mp4" type="video/mp4">
+  </video>
+  <span class="si-tip">点击画面跳过</span>
+  <button type="button" class="si-sound" id="siteIntroSound" title="开启/关闭声音">🔇</button>
+</div>
 
 <header class="site-header">
   <div class="brand">
@@ -124,6 +133,6 @@
 </div>
 
 <script src="js/graph.js?v=3.5"></script></script></script>
-<script src="js/main.js?v=3.6"></script>
+<script src="js/main.js?v=3.7"></script>
 </body>
 </html>

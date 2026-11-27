@@ -548,6 +548,34 @@ footer {
 
 /* ============ 视频播放器 ============ */
 
+/* 开场影片层：整站最前，播完淡出进入首页 */
+.site-intro {
+  position: fixed; inset: 0; z-index: 9999;
+  background: #0B0906;
+  display: flex; align-items: center; justify-content: center;
+  transition: opacity .9s ease;
+}
+.site-intro video { width: 100%; height: 100%; object-fit: contain; display: block; }
+.site-intro.hide { opacity: 0; pointer-events: none; }
+.site-intro .si-tip {
+  position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%);
+  font-family: "KaiTi","STKaiti",serif; letter-spacing: 3px; font-size: 12.5px;
+  color: rgba(240,225,190,.86); background: rgba(10,8,4,.45);
+  padding: 4px 16px; border-radius: 20px; border: 1px solid rgba(212,175,110,.32);
+  animation: siTip 3.2s ease-in-out infinite;
+}
+.site-intro .si-sound {
+  position: absolute; right: 16px; bottom: 16px; width: 32px; height: 32px;
+  border-radius: 50%; border: 1px solid rgba(212,175,110,.55);
+  background: rgba(20,16,10,.72); color: #E8C87A; cursor: pointer; font-size: 14px;
+  backdrop-filter: blur(3px); transition: transform .2s, background .2s;
+}
+.site-intro .si-sound:hover { transform: scale(1.1); background: rgba(20,16,10,.95); }
+@keyframes siTip { 0%,100% { opacity: .5; } 50% { opacity: .95; } }
+@media (prefers-reduced-motion: reduce) {
+  .site-intro { display: none; }
+}
+
 /* 章节分镜多段播放器 */
 .vcount {
   font-family: "KaiTi","STKaiti",serif; font-size: 12px; font-weight: normal;
