@@ -54,3 +54,9 @@ h1,h2,h3,h4,.portal-copy b,.portal-seal,.scene-inscription,.cname,.atitle,.paint
  .card p,.anec p { font-size:13px; }.allusions-grid .aquote { font-size:12px; }.char-card .cgroup,.char-card .cvisual { font-size:11px; }
  .painter-work-meta,.painter-attribution,.painter-portrait-note { font-size:11px; }.painter-intro { font-size:13px; }
 }
+
+.scroll-strip > .lead { order:2; }.scroll-strip > .scroll-painting { order:1; }.scroll-strip > .tail { order:0; }
+.chapter-painting svg { display:block; width:100%; max-height:320px; overflow:hidden; }
+.vseg-label { white-space:normal; line-height:1.6; }
+
+.scroll-dots { flex-direction:row-reverse; }.scroll-bar { transform:scaleX(-1); }

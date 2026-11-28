@@ -1,0 +1,152 @@
+[
+  {
+    "chapter": "洛水初遇",
+    "paintingRange": [
+      0.79,
+      1
+    ],
+    "note": "卷首右侧：曹植一行与洛神隔水初遇",
+    "videos": [
+      {
+        "src": "video/m3/m3-1.mp4",
+        "caption": "车马行经洛川"
+      },
+      {
+        "src": "video/m3/m3-2.mp4",
+        "caption": "驻驾临水"
+      },
+      {
+        "src": "video/m1/m1-2.mp4",
+        "caption": "洛川暮色"
+      },
+      {
+        "src": "video/m1/m1-1.mp4",
+        "caption": "曹植惊见"
+      },
+      {
+        "src": "video/m1/m1-3.mp4",
+        "caption": "洛神现身"
+      },
+      {
+        "src": "video/m1/m1-4.mp4",
+        "caption": "隔水初逢"
+      },
+      {
+        "src": "video/m4/m4-5.mp4",
+        "caption": "凌波身姿与画中原型"
+      }
+    ]
+  },
+  {
+    "chapter": "陈情解佩",
+    "paintingRange": [
+      0.22,
+      0.36
+    ],
+    "note": "临水人物对望；此故宫摹本无明确解佩段，以赋文和分镜补充对读",
+    "videos": [
+      {
+        "src": "video/m3/m3-3.mp4",
+        "caption": "采芝神浒"
+      },
+      {
+        "src": "video/m3/m3-4.mp4",
+        "caption": "众女游嬉"
+      },
+      {
+        "src": "video/m2/m2-1.mp4",
+        "caption": "琼玉相答"
+      },
+      {
+        "src": "video/m3/m3-5.mp4",
+        "caption": "赠玉与眷恋"
+      },
+      {
+        "src": "video/m2/m2-2.mp4",
+        "caption": "顾盼与对望"
+      },
+      {
+        "src": "video/m3/m3-6.mp4",
+        "caption": "洛神临水抒怀"
+      }
+    ]
+  },
+  {
+    "chapter": "众神列阵",
+    "paintingRange": [
+      0.51,
+      0.62
+    ],
+    "note": "水中灵兽与龙车仪仗局部",
+    "videos": [
+      {
+        "src": "video/m5/m5-2.mp4",
+        "caption": "风云渐起（过场意象）"
+      },
+      {
+        "src": "video/m2/m2-3.mp4",
+        "caption": "神女击鼓"
+      },
+      {
+        "src": "video/m4/m4-6.mp4",
+        "caption": "仪仗与鼓乐"
+      }
+    ]
+  },
+  {
+    "chapter": "怅望盘桓",
+    "paintingRange": [
+      0.36,
+      0.51
+    ],
+    "note": "舟行与追慕局部；左端另见返驾车马",
+    "videos": [
+      {
+        "src": "video/m5/m5-6.mp4",
+        "caption": "执手告别"
+      },
+      {
+        "src": "video/m4/m4-1.mp4",
+        "caption": "怅然凝望"
+      },
+      {
+        "src": "video/m4/m4-4.mp4",
+        "caption": "低回伤怀"
+      },
+      {
+        "src": "video/m5/m5-1.mp4",
+        "caption": "轻舟追慕"
+      },
+      {
+        "src": "video/m4/m4-2.mp4",
+        "caption": "泛舟入夜"
+      },
+      {
+        "src": "video/m4/m4-3.mp4",
+        "caption": "长夜至返驾"
+      }
+    ]
+  },
+  {
+    "chapter": "乘龙归去",
+    "paintingRange": [
+      0.62,
+      0.79
+    ],
+    "note": "乘龙云车与随行仪仗",
+    "videos": [
+      {
+        "src": "video/m5/m5-3.mp4",
+        "caption": "鲸鲵出水"
+      },
+      {
+        "src": "video/m5/m5-4.mp4",
+        "caption": "龙腾水面"
+      },
+      {
+        "src": "video/m5/m5-5.mp4",
+        "caption": "龙车远去"
+      }
+    ]
+  }
+]

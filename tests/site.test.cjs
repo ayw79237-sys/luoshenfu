@@ -32,6 +32,33 @@ test('homepage shortcut opens the chosen section', async () => {
     assert.equal(await page.locator('.section.active').getAttribute('id'), 'characters');
   } finally { await page.close(); }
 });
+
+test('right-hand opening, bookmarks and video scenes follow the corrected story mapping', async () => {
+  const page = await browser.newPage({ reducedMotion: 'reduce' });
+  try {
+    await page.goto(base + '/site/#home');
+    await page.waitForFunction(() => document.querySelectorAll('.char-card').length === 24);
+    await page.waitForFunction(() => document.querySelector('#scrollImg').naturalWidth > 0);
+    const opening = await page.evaluate(() => {
+      const vp = document.getElementById('scrollViewport').getBoundingClientRect();
+      const lead = document.querySelector('.seg.lead').getBoundingClientRect();
+      const tail = document.querySelector('.seg.tail').getBoundingClientRect();
+      return { leadVisible: lead.left < vp.right && lead.right > vp.left, tailLeft: tail.right < lead.left,
+        rightmostChapter: [...document.querySelectorAll('.hotspot')].sort((a,b)=>parseFloat(b.style.left)-parseFloat(a.style.left))[0].dataset.i };
+    });
+    assert.ok(opening.leadVisible && opening.tailLeft);
+    assert.equal(opening.rightmostChapter, '0');
+    assert.equal(await page.evaluate(() => listChapterVideos('m1')[0]), 'video/m3/m3-1.mp4');
+    assert.ok(await page.evaluate(() => listChapterVideos('m3').includes('video/m2/m2-3.mp4')));
+    assert.ok(await page.evaluate(() => listChapterVideos('m4').includes('video/m5/m5-6.mp4')));
+    await page.locator('.sdot').last().click();
+    await page.waitForTimeout(500);
+    assert.equal(await page.locator('#scrollPos').innerText(), '卷尾');
+    await page.locator('.sdot').first().click();
+    await page.waitForTimeout(500);
+    assert.equal(await page.locator('#scrollPos').innerText(), '卷首');
+  } finally { await page.close(); }
+});
 test('graph relationship labels remain visible after entry and replay', async () => {
   const page = await pageFor('relations');
   try {

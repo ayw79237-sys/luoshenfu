@@ -258,15 +258,16 @@ function buildStripFallback() {
 function buildScrollHotspots() {
   var n = D.chapters.length;
   var hs = D.chapters.map(function (c, i) {
-    var left = (i / n * 100).toFixed(4);
-    var w = (100 / n).toFixed(4);
+    var range = c.paintingRange;
+    var left = (range[0] * 100).toFixed(4);
+    var w = ((range[1] - range[0]) * 100).toFixed(4);
     return '<button type="button" class="hotspot" data-act="playChapterVideo" data-i="' + i + '" ' +
       'style="left:' + left + '%;width:' + w + '%" title="幕' + c.no + ' · ' + c.name + ' · 点击播放此幕视频">' +
       '<span class="hs-tag">幕' + CN_NUM[i] + '</span>' +
       '<span class="hs-pop"><b>' + c.name + '</b><em>' + (c.fuMotif || '') + '</em><i>▶ 点击播放此幕视频</i></span>' +
       '</button>';
   }).join('');
-  return '<div class="scroll-hotspots">' + hs + '</div>';
+  return '<div class="scroll-hotspots">' + hs + '<button type="button" class="hotspot" data-act="playChapterVideo" data-i="3" style="left:0;width:22%" title="返驾归途 · 怅望盘桓"><span class="hs-tag">返驾归途</span><span class="hs-pop"><b>怅望盘桓 · 返驾归途</b><i>▶ 查看离别与追慕分镜</i></span></button></div>';
 }
 
 function buildLongscroll() {
@@ -296,13 +297,13 @@ function buildLongscroll() {
     '<span class="lead-go">查看版本与流传 →</span></div></div>' +
     '</div>' +
     '<div class="scroll-shade left"></div><div class="scroll-shade right"></div>' +
-    '<div class="scroll-hint"><span>←</span>拖动展卷<span>→</span></div>' +
+    '<div class="scroll-hint"><span>←</span>向右拖动展卷<span>→</span></div>' +
     '</div>' +
     '<div class="roller right"><span class="knob top"></span><span class="knob bottom"></span></div></div>' +
     '<div class="scroll-progress"><div class="scroll-dots">' + dots + '</div>' +
     '<div class="scroll-bar"><i id="scrollBarFill"></i></div>' +
     '<span class="scroll-pos" id="scrollPos">卷首</span></div>' +
-    '<p class="scroll-note">画心：宋摹本《洛神赋图》（北京故宫博物院藏 · 学习演示用途）。原卷为传统手卷，自右向左展开；本数字长卷已将卷首置于左端，向右拖动即按故事顺序阅读。五幕逐句解读见「分区章节」。</p>';
+    '<p class="scroll-note">画心：宋摹本《洛神赋图》（北京故宫博物院藏 · 学习演示用途）。原卷为传统手卷，自右向左展开；卷首位于最右端，向右拖动画面查看左侧后续内容。热区按画面情节定位；解佩情节结合赋文与分镜对读。五幕逐句解读见「分区章节」。</p>';
 }
 
 function bindLongscroll() {
@@ -322,12 +323,12 @@ function bindLongscroll() {
   function clamp(v) { return Math.max(minX, Math.min(0, v)); }
   function targets() { // 5 个位置书签：卷首 0 → 卷尾满行程
     var r = -minX, t = [];
-    for (var i = 0; i < dots.length; i++) t.push(r * i / (dots.length - 1));
+    for (var i = 0; i < dots.length; i++) t.push(r * (1 - i / (dots.length - 1)));
     return t;
   }
   function apply() {
     strip.style.transform = 'translateX(' + x.toFixed(1) + 'px)';
-    if (bar) bar.style.width = (minX < 0 ? (x / minX) * 100 : 0) + '%';
+    if (bar) bar.style.width = (minX < 0 ? (1 - x / minX) * 100 : 0) + '%';
     var t = targets(), best = 0, bd = Infinity;
     t.forEach(function (o, i) { var dd = Math.abs(-x - o); if (dd < bd) { bd = dd; best = i; } });
     dots.forEach(function (d, i) { d.classList.toggle('active', i === best); });
@@ -396,7 +397,7 @@ function bindLongscroll() {
   var img = document.getElementById('scrollImg');
   if (img) {
     var onImg = function () {
-      measure(); x = clamp(x); apply();
+      measure(); x = minX; apply();
       img.classList.add('loaded');
     };
     if (img.complete && img.naturalWidth) onImg();
@@ -411,7 +412,7 @@ function bindLongscroll() {
   }
 
   measure();
-  x = 0;
+  x = minX;
   apply();
 
   /* 进入首页：手卷自动铺开一段，随后交给手动拖动 */
@@ -421,7 +422,7 @@ function bindLongscroll() {
   var panPlayed = false;
 
   function resetHint() {
-    if (hint) hint.innerHTML = '<span>←</span>拖动展卷<span>→</span>';
+    if (hint) hint.innerHTML = '<span>←</span>向右拖动展卷<span>→</span>';
   }
   function stopAuto() {
     if (autoTimer) { clearTimeout(autoTimer); autoTimer = null; }
@@ -432,7 +433,7 @@ function bindLongscroll() {
   function startIntro() {
     measure();
     var dist = Math.min(560, Math.max(240, -minX * 0.18));
-    var to = clamp(x - dist);
+    var to = clamp(x + dist);
     if (Math.abs(to - x) < 20) { resetHint(); return; }
     if (hint) hint.innerHTML = '<span>◈</span>展卷中 · 可随时拖动';
     var from = x, t0 = null, dur = 5200;
@@ -473,11 +474,7 @@ function bindLongscroll() {
   window.__prepareScrollHandoff = function () {
     if (!img || !img.naturalWidth) return;
     stopAuto(); measure();
-    var art = document.getElementById('scrollPainting');
-    var artWidth = img.offsetWidth, artHeight = img.offsetHeight;
-    var pan = (6.65 - .25) * artHeight * .21;
-    var imageX = innerWidth < 650 ? vp.clientWidth / 2 - artWidth * .84 + pan * .2 : vp.clientWidth - artWidth + pan;
-    x = clamp(imageX - art.offsetLeft); apply();
+    x = minX; apply();
   };
 
   if (!reduceMotion && !document.getElementById('siteIntro')) fallbackTimer = setTimeout(playIntro, 600);
@@ -574,16 +571,10 @@ function bindSiteIntro() {
 // ============ 视频播放器辅助 ============
 
 function listChapterVideos(chapterId) {
-  // 同步枚举 video/{id}/ 目录下所有 mp4（用静态清单，避免 fetch 404）
-  var MANIFEST = {
-    m1: ['m1-1.mp4','m1-2.mp4','m1-3.mp4','m1-4.mp4'],
-    m2: ['m2-1.mp4','m2-2.mp4','m2-3.mp4'],
-    m3: ['m3-1.mp4','m3-2.mp4','m3-3.mp4','m3-4.mp4','m3-5.mp4','m3-6.mp4'],
-    m4: ['m4-1.mp4','m4-2.mp4','m4-3.mp4','m4-4.mp4','m4-5.mp4','m4-6.mp4'],
-    m5: ['m5-1.mp4','m5-2.mp4','m5-3.mp4','m5-4.mp4','m5-5.mp4','m5-6.mp4'],
-  };
-  var files = MANIFEST[chapterId] || [];
-  return files.map(function (f) { return 'video/' + chapterId + '/' + f; });
+  var chapter = find(D.chapters, chapterId);
+  if (chapter && chapter.videos) return chapter.videos.map(function (v) { return v.src; });
+  return [];
+
 }
 
 function videoPlayerBlock(chapterId, mainId) {
@@ -593,7 +584,7 @@ function videoPlayerBlock(chapterId, mainId) {
     return '<div class="vseg" data-vidx="' + idx + '">' +
       '<video preload="metadata" playsinline muted>' +
       '<source src="' + u + '" type="video/mp4"></video>' +
-      '<span class="vseg-label">' + (idx + 1) + '/' + urls.length + '</span>' +
+      '<span class="vseg-label">' + (idx + 1) + '/' + urls.length + ' · ' + find(D.chapters, chapterId).videos[idx].caption + '</span>' +
       '</div>';
   }).join('');
   return '<div class="vplayer-wrap">' +
@@ -779,7 +770,7 @@ function renderChapters() {
     '<div class="chapter-composition"><div class="chapter-heading"><span class="chapter-eyebrow">第' + CN_NUM[state.chapter] + '幕 · ' + ch.mood + '</span><h3 class="chapter-title">' + ch.name + '</h3><p>“' + ch.fuMotif + '”</p></div>' +
     '<div class="chapter-modes" role="tablist" aria-label="本幕内容">' + tabs + '</div>' +
     '<div class="chapter-panes">' +
-    pane('painting', '<figure class="chapter-painting"><img src="' + ch.img + '" alt="宋摹本画心节选"><figcaption>宋摹本 · 画心节选</figcaption></figure><div class="pano-grid">' + panos + '</div><p class="muted">下方场景设定为 AI 辅助生成，非文物原貌；点击可放大。</p>') +
+    pane('painting', '<figure class="chapter-painting"><svg role="img" aria-label="' + ch.paintingCaption + '" viewBox="' + (5658 * ch.paintingRange[0]) + ' 0 ' + (5658 * (ch.paintingRange[1] - ch.paintingRange[0])) + ' 540"><image href="img/luoshen-gugong.jpg" width="5658" height="540"/></svg><figcaption>宋摹本 · ' + ch.paintingCaption + '</figcaption></figure><div class="pano-grid">' + panos + '</div><p class="muted">下方场景设定为 AI 辅助生成，非文物原貌；点击可放大。</p>') +
     pane('fuwen', '<div class="fu-block">' + D.fuwen.units.map(function (u) { return fuSpan(u, '幕' + ch.no); }).join('') + '</div><p class="muted">金色点亮句属于当前幕，点击查看典故与关系。</p>') +
     pane('video', chapterVideoHtml(ch.id, '分镜 · ' + ch.name)) +
     pane('allusions', '<div class="scene-text-list">' + allusions + '</div>') +
@@ -1078,7 +1069,7 @@ window.addEventListener('hashchange', function () {
   bindSiteIntro();
   var files = ['work', 'chapters', 'characters', 'relations', 'allusions', 'fuwen', 'versions', 'painter'];
   Promise.all(files.map(function (f) {
-    return fetch('../data/' + f + '.json?v=6').then(function (r) {
+    return fetch('../data/' + f + '.json?v=7').then(function (r) {
       if (!r.ok) throw new Error(f + ' HTTP ' + r.status);
       return r.json();
     });

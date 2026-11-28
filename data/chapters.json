@@ -2,7 +2,7 @@
   {
     "id": "m1",
     "no": 1,
-    "img": "img/act-m1.jpg",
+    "img": "img/luoshen-gugong.jpg",
     "name": "洛水初遇",
     "mood": "惊艳、迟疑",
     "fuMotif": "翩若惊鸿，婉若游龙",
@@ -47,12 +47,47 @@
         "src": "img/pano/p06.jpg",
         "cap": "云气氤氲 · 洛神出场"
       }
-    ]
+    ],
+    "videos": [
+      {
+        "src": "video/m3/m3-1.mp4",
+        "caption": "车马行经洛川"
+      },
+      {
+        "src": "video/m3/m3-2.mp4",
+        "caption": "驻驾临水"
+      },
+      {
+        "src": "video/m1/m1-2.mp4",
+        "caption": "洛川暮色"
+      },
+      {
+        "src": "video/m1/m1-1.mp4",
+        "caption": "曹植惊见"
+      },
+      {
+        "src": "video/m1/m1-3.mp4",
+        "caption": "洛神现身"
+      },
+      {
+        "src": "video/m1/m1-4.mp4",
+        "caption": "隔水初逢"
+      },
+      {
+        "src": "video/m4/m4-5.mp4",
+        "caption": "凌波身姿与画中原型"
+      }
+    ],
+    "paintingRange": [
+      0.79,
+      1
+    ],
+    "paintingCaption": "卷首右侧：曹植一行与洛神隔水初遇"
   },
   {
     "id": "m2",
     "no": 2,
-    "img": "img/act-m2.jpg",
+    "img": "img/luoshen-gugong.jpg",
     "name": "陈情解佩",
     "mood": "倾慕、犹疑",
     "fuMotif": "解玉佩以要之，指潜渊而为期",
@@ -86,12 +121,43 @@
         "src": "img/pano/p11.jpg",
         "cap": "洛神与岸上众人相望"
       }
-    ]
+    ],
+    "videos": [
+      {
+        "src": "video/m3/m3-3.mp4",
+        "caption": "采芝神浒"
+      },
+      {
+        "src": "video/m3/m3-4.mp4",
+        "caption": "众女游嬉"
+      },
+      {
+        "src": "video/m2/m2-1.mp4",
+        "caption": "琼玉相答"
+      },
+      {
+        "src": "video/m3/m3-5.mp4",
+        "caption": "赠玉与眷恋"
+      },
+      {
+        "src": "video/m2/m2-2.mp4",
+        "caption": "顾盼与对望"
+      },
+      {
+        "src": "video/m3/m3-6.mp4",
+        "caption": "洛神临水抒怀"
+      }
+    ],
+    "paintingRange": [
+      0.22,
+      0.36
+    ],
+    "paintingCaption": "临水人物对望；此故宫摹本无明确解佩段，以赋文和分镜补充对读"
   },
   {
     "id": "m3",
     "no": 3,
-    "img": "img/act-m3.jpg",
+    "img": "img/luoshen-gugong.jpg",
     "name": "众神列阵",
     "mood": "盛大、威仪",
     "fuMotif": "屏翳收风，川后静波。冯夷鸣鼓，女娲清歌",
@@ -128,12 +194,31 @@
         "src": "img/pano/p12.jpg",
         "cap": "水上仪仗 · 神鸟翔集"
       }
-    ]
+    ],
+    "videos": [
+      {
+        "src": "video/m5/m5-2.mp4",
+        "caption": "风云渐起（过场意象）"
+      },
+      {
+        "src": "video/m2/m2-3.mp4",
+        "caption": "神女击鼓"
+      },
+      {
+        "src": "video/m4/m4-6.mp4",
+        "caption": "仪仗与鼓乐"
+      }
+    ],
+    "paintingRange": [
+      0.51,
+      0.62
+    ],
+    "paintingCaption": "水中灵兽与龙车仪仗局部"
   },
   {
     "id": "m4",
     "no": 4,
-    "img": "img/act-m4.jpg",
+    "img": "img/luoshen-gugong.jpg",
     "name": "怅望盘桓",
     "mood": "怅惘、留连",
     "fuMotif": "怅盘桓而不能去",
@@ -161,12 +246,43 @@
         "src": "img/pano/p15.jpg",
         "cap": "岸侧怅望 · 盘桓不去"
       }
-    ]
+    ],
+    "videos": [
+      {
+        "src": "video/m5/m5-6.mp4",
+        "caption": "执手告别"
+      },
+      {
+        "src": "video/m4/m4-1.mp4",
+        "caption": "怅然凝望"
+      },
+      {
+        "src": "video/m4/m4-4.mp4",
+        "caption": "低回伤怀"
+      },
+      {
+        "src": "video/m5/m5-1.mp4",
+        "caption": "轻舟追慕"
+      },
+      {
+        "src": "video/m4/m4-2.mp4",
+        "caption": "泛舟入夜"
+      },
+      {
+        "src": "video/m4/m4-3.mp4",
+        "caption": "长夜至返驾"
+      }
+    ],
+    "paintingRange": [
+      0.36,
+      0.51
+    ],
+    "paintingCaption": "舟行与追慕局部；左端另见返驾车马"
   },
   {
     "id": "m5",
     "no": 5,
-    "img": "img/act-m5.jpg",
+    "img": "img/luoshen-gugong.jpg",
     "name": "乘龙归去",
     "mood": "缥缈、终章",
     "fuMotif": "六龙俨其齐首，载云车之容裔",
@@ -196,6 +312,25 @@
         "src": "img/pano/p16.jpg",
         "cap": "车马东归 · 卷尾余韵"
       }
-    ]
+    ],
+    "videos": [
+      {
+        "src": "video/m5/m5-3.mp4",
+        "caption": "鲸鲵出水"
+      },
+      {
+        "src": "video/m5/m5-4.mp4",
+        "caption": "龙腾水面"
+      },
+      {
+        "src": "video/m5/m5-5.mp4",
+        "caption": "龙车远去"
+      }
+    ],
+    "paintingRange": [
+      0.62,
+      0.79
+    ],
+    "paintingCaption": "乘龙云车与随行仪仗"
   }
 ]
