@@ -186,7 +186,7 @@ function paintInfoModal() {
     '<p class="muted">画心：宋摹本《洛神赋图》（北京故宫博物院藏，学习演示用途）。原卷为传统手卷，<b>自右向左展开</b>；' +
     '本数字长卷已将卷首置于左端，向右拖动即按故事顺序浏览。</p>' +
     '<p class="muted">图中依次可见：车队行进（开卷）→ 曹植坐憩初见洛神 → 楼船 → 六龙云车 → 乘辇远去 → 岸边目送。' +
-    '此图约为原卷主要情节段，非全卷；五幕逐句解读见「分区章节」。</p>' +
+    '本导览按五幕重排宋摹本局部，原画全卷另存原序；五幕逐句解读见「分区章节」。</p>' +
     '<div class="chips">' + chips + '</div>' +
     '<p class="muted">选择任一幕，直达「分区章节」逐句点亮页面。</p>'
   );
@@ -258,7 +258,7 @@ function buildStripFallback() {
 function buildScrollHotspots() {
   var n = D.chapters.length;
   var hs = D.chapters.map(function (c, i) {
-    var range = c.paintingRange;
+    var range = c.guideRange;
     var left = (range[0] * 100).toFixed(4);
     var w = ((range[1] - range[0]) * 100).toFixed(4);
     return '<button type="button" class="hotspot" data-act="playChapterVideo" data-i="' + i + '" ' +
@@ -267,7 +267,7 @@ function buildScrollHotspots() {
       '<span class="hs-pop"><b>' + c.name + '</b><em>' + (c.fuMotif || '') + '</em><i>▶ 点击播放此幕视频</i></span>' +
       '</button>';
   }).join('');
-  return '<div class="scroll-hotspots">' + hs + '<button type="button" class="hotspot" data-act="playChapterVideo" data-i="3" style="left:0;width:22%" title="返驾归途 · 怅望盘桓"><span class="hs-tag">返驾归途</span><span class="hs-pop"><b>怅望盘桓 · 返驾归途</b><i>▶ 查看离别与追慕分镜</i></span></button></div>';
+  return '<div class="scroll-hotspots">' + hs + '</div>';
 }
 
 function buildLongscroll() {
@@ -286,8 +286,8 @@ function buildLongscroll() {
     '<span class="seal-mini">丹青</span>' +
     '<span class="lead-go">进入五幕章节 →</span></div></div>' +
     '<div class="scroll-painting" id="scrollPainting">' +
-    '<img id="scrollImg" class="scroll-img" src="img/luoshen-gugong.jpg" draggable="false" decode="async" ' +
-    'alt="《洛神赋图》宋摹本全卷（北京故宫博物院藏）">' +
+    '<img id="scrollImg" class="scroll-img" src="img/luoshen-story-guide.svg" draggable="false" decode="async" ' +
+    'alt="宋摹本局部按五幕重排的叙事导览卷，右起洛水初遇">' +
     buildScrollHotspots() +
     '</div>' +
     '<div class="seg tail" data-act="nav" data-target="versions">' +
@@ -303,7 +303,7 @@ function buildLongscroll() {
     '<div class="scroll-progress"><div class="scroll-dots">' + dots + '</div>' +
     '<div class="scroll-bar"><i id="scrollBarFill"></i></div>' +
     '<span class="scroll-pos" id="scrollPos">卷首</span></div>' +
-    '<p class="scroll-note">画心：宋摹本《洛神赋图》（北京故宫博物院藏 · 学习演示用途）。原卷为传统手卷，自右向左展开；卷首位于最右端，向右拖动画面查看左侧后续内容。热区按画面情节定位；解佩情节结合赋文与分镜对读。五幕逐句解读见「分区章节」。</p>';
+    '<p class="scroll-note">画心：宋摹本《洛神赋图》局部叙事重排（原卷另见“原画全卷”）。本导览按五幕重排宋摹本局部，并非原卷原序；卷首位于最右端，向右拖动画面查看左侧后续内容。热区依五幕顺序排列；解佩情节结合赋文与分镜对读。五幕逐句解读见「分区章节」。</p>';
 }
 
 function bindLongscroll() {
@@ -312,7 +312,7 @@ function bindLongscroll() {
   if (!vp || !strip) return;
   var frame = document.getElementById('scrollFrame');
   var posLabel = document.getElementById('scrollPos');
-  var x = 0, minX = 0, dragging = false, moved = false;
+  var x = 0, minX = 0, dragging = false, moved = false, interactionStarted = false;
   var sx = 0, bx = 0, lx = 0, lt = 0, vel = 0, raf = null;
   var bar = document.getElementById('scrollBarFill');
   var dots = [].slice.call(document.querySelectorAll('.scroll-dots .sdot'));
@@ -347,6 +347,7 @@ function bindLongscroll() {
   }
   vp.addEventListener('pointerdown', function (e) {
     if (e.button !== 0) return;
+    interactionStarted = true;
     stopAuto();
     dragging = true; moved = false;
     if (frame) frame.classList.add('touched');
@@ -382,6 +383,7 @@ function bindLongscroll() {
   }, true);
   dots.forEach(function (d) {
     d.addEventListener('click', function () {
+      interactionStarted = true;
       stopAuto();
       if (frame) frame.classList.add('touched');
       measure();
@@ -397,7 +399,7 @@ function bindLongscroll() {
   var img = document.getElementById('scrollImg');
   if (img) {
     var onImg = function () {
-      measure(); x = minX; apply();
+      measure(); x = interactionStarted ? clamp(x) : minX; apply();
       img.classList.add('loaded');
     };
     if (img.complete && img.naturalWidth) onImg();
@@ -731,7 +733,7 @@ function renderHome() {
       return '<button class="scene-portal portal-' + i + '" data-act="nav" data-target="' + item[0] + '">' +
         '<span class="portal-seal">' + item[1] + '</span><span class="portal-copy"><b>' + item[2] + '</b><small>' + item[3] + '</small></span></button>';
     }).join('') + '</div>' +
-    '<div class="scene-colophon"><button data-act="workInfo">作品小识</button><span>传东晋 · 顾恺之　／　宋摹本</span></div>';
+    '<div class="scene-colophon"><div><button data-act="workInfo">作品小识</button>　<button data-act="painterWork" data-id="luoshen">原画全卷</button></div><span>宋摹本局部 · 五幕叙事导览</span></div>';
   bindLongscroll();
 }
 
@@ -988,7 +990,7 @@ function renderAbout() {
     ['作品表述', '本站所示《洛神赋图》均为传世宋摹本（传东晋顾恺之作），非原作真迹；顾恺之真迹无存。'],
     ['学术分歧', '凡断代、作者归属、“感甄说”等存在分歧处，一律两说并列并附出处，不给唯一结论。'],
     ['尺寸与年代', '底账尺寸（纵 27.1 厘米、横 572.8 厘米等）为【待馆方核定】项，采用多值并列。'],
-    ['图片', '首页手卷画心为《洛神赋图》宋摹本全卷图（北京故宫博物院藏；来源：项目资料包，仅学习演示用途）。人物卡的「形象设定示意」与各幕「场景设定」图集为 AI 辅助生成的设定图，非文物原貌；「画中原型」小图为宋摹本局部。正式上线前按馆藏授权矩阵逐张核对并标注来源。'],
+    ['图片', '首页为《洛神赋图》宋摹本局部按五幕重排的叙事导览，并非原卷原序；可通过“原画全卷”查看未经重排的全貌（北京故宫博物院藏；来源：项目资料包）。人物卡的「形象设定示意」与各幕「场景设定」图集为 AI 辅助生成的设定图，非文物原貌；「画中原型」小图为宋摹本局部。正式上线前按馆藏授权矩阵逐张核对并标注来源。'],
     ['AI 板块', '为占位入口，未实装；后续实装时所有生成内容将带显著标识与“非文物原貌”提示。'],
     ['内容版本', '文案标注“初稿”者待专业审校后定稿；数据底稿与工作流见项目 README（附录 A–J）。']
   ];
@@ -1069,7 +1071,7 @@ window.addEventListener('hashchange', function () {
   bindSiteIntro();
   var files = ['work', 'chapters', 'characters', 'relations', 'allusions', 'fuwen', 'versions', 'painter'];
   Promise.all(files.map(function (f) {
-    return fetch('../data/' + f + '.json?v=7').then(function (r) {
+    return fetch('../data/' + f + '.json?v=8').then(function (r) {
       if (!r.ok) throw new Error(f + ' HTTP ' + r.status);
       return r.json();
     });

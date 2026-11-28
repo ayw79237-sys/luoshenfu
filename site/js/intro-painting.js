@@ -162,7 +162,7 @@ window.bindIntroPainting = function (video, canvas) {
     inkContext.drawImage(painting, 0, 0);
     if (active) paintCurrentFrame();
   };
-  painting.src = 'img/luoshen-gugong.jpg';
+  painting.src = 'img/luoshen-story-guide.svg';
   video.addEventListener('loadeddata', paintCurrentFrame);
   video.addEventListener('seeked', paintCurrentFrame);
   resize(); window.addEventListener('resize', resize); raf = requestAnimationFrame(tick);

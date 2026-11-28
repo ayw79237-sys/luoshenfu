@@ -48,14 +48,16 @@ test('right-hand opening, bookmarks and video scenes follow the corrected story 
     });
     assert.ok(opening.leadVisible && opening.tailLeft);
     assert.equal(opening.rightmostChapter, '0');
+    assert.deepEqual(await page.locator('.hotspot').evaluateAll(nodes => nodes.sort((a,b) => parseFloat(b.style.left)-parseFloat(a.style.left)).map(n => +n.dataset.i)), [0,1,2,3,4]);
+    assert.ok((await page.locator('#scrollImg').getAttribute('src')).endsWith('luoshen-story-guide.svg'));
     assert.equal(await page.evaluate(() => listChapterVideos('m1')[0]), 'video/m3/m3-1.mp4');
     assert.ok(await page.evaluate(() => listChapterVideos('m3').includes('video/m2/m2-3.mp4')));
     assert.ok(await page.evaluate(() => listChapterVideos('m4').includes('video/m5/m5-6.mp4')));
     await page.locator('.sdot').last().click();
-    await page.waitForTimeout(500);
+    await page.waitForFunction(() => document.getElementById('scrollPos').textContent === '卷尾');
     assert.equal(await page.locator('#scrollPos').innerText(), '卷尾');
     await page.locator('.sdot').first().click();
-    await page.waitForTimeout(500);
+    await page.waitForFunction(() => document.getElementById('scrollPos').textContent === '卷首');
     assert.equal(await page.locator('#scrollPos').innerText(), '卷首');
   } finally { await page.close(); }
 });
