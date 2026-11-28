@@ -33,6 +33,26 @@ test('homepage shortcut opens the chosen section', async () => {
   } finally { await page.close(); }
 });
 
+test('entering the storyboard and changing chapters starts the matching video automatically', async () => {
+  const page = await pageFor('chapters');
+  try {
+    await page.locator('[data-act="chapterMode"][data-id="video"]').click();
+    await page.waitForFunction(() => { const v=document.querySelector('#chaptersBody .vplayer video'); return v && !v.paused && v.currentTime>0; }, null, {timeout:6000});
+    await page.locator('[data-act="chapter"][data-i="1"]').click();
+    await page.waitForFunction(() => { const v=document.querySelector('#chaptersBody .vplayer video'); return v && !v.paused && v.currentTime>0; }, null, {timeout:6000});
+    assert.equal(await page.locator('#chaptersBody .vplayer source').getAttribute('src'), 'video/m3/m3-3.mp4');
+    await page.locator('#chaptersBody .vplayer video').evaluate(v=>v.dispatchEvent(new Event('ended')));
+    assert.equal(await page.locator('#chaptersBody .vplayer source').getAttribute('src'), 'video/m3/m3-4.mp4');
+    await page.locator('#nav [data-target="home"]').click();
+    await page.waitForFunction(() => document.querySelector('.section.active').id === 'home');
+    assert.ok(await page.locator('#chaptersBody .vplayer video').evaluate(v=>v.paused));
+    await page.locator('#nav [data-target="chapters"]').click();
+    await page.waitForFunction(()=>{const v=document.querySelector('#chaptersBody .vplayer video');return v&&!v.paused;});
+    await page.locator('[data-act="chapterMode"][data-id="painting"]').click();
+    assert.equal(await page.locator('#chaptersBody .vplayer video').count(),0);
+  } finally { await page.close(); }
+});
+
 test('right-hand opening, bookmarks and video scenes follow the corrected story mapping', async () => {
   const page = await browser.newPage({ reducedMotion: 'reduce' });
   try {

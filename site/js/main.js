@@ -4,7 +4,7 @@
 'use strict';
 
 var D = {};                 // 全部数据
-var state = { chapterMode: 'painting', chapter: 0, charFilter: '全部', graphApi: null };
+var state = { chapterMode: 'video', chapter: 0, charFilter: '全部', graphApi: null };
 var CN_NUM = ['壹', '贰', '叁', '肆', '伍'];
 var SECTIONS = ['home', 'chapters', 'characters', 'relations', 'fuwen', 'allusions', 'painter', 'versions', 'about'];
 
@@ -533,6 +533,7 @@ function bindSiteIntro() {
       stopPainting();
       intro.remove();
       document.body.classList.remove('intro-handoff');
+      startVisibleChapterVideo();
       if (typeof window.__scrollIntro === 'function') window.__scrollIntro();
       var current = document.querySelector('.nav-btn.active');
       if (current && restoreFocus) current.focus({ preventScroll: true });
@@ -601,7 +602,7 @@ function chapterVideoHtml(chapterId, title) {
   return '<div class="card chapter-video">' +
     '<h3>' + (title || '分镜视频') + ' <span class="vcount">' + urls.length + ' 段</span></h3>' +
     videoPlayerBlock(chapterId) +
-    '<p class="muted">素材源自《洛神赋》AI动画分镜，点击缩略图切换；支持 autoplay / 手动播放。浏览器限制 autoplay 时默认静音，可随时点小喇叭开启声音。</p>' +
+    '<p class="muted">进入本幕即播放，播完自动接续。默认静音，可在播放器中开启声音；点击缩略图切换片段。素材为 AI 动画分镜。</p>' +
     '</div>';
 }
 
@@ -664,8 +665,9 @@ function bindChapterVideos() {
       var wrap = seg.closest('.vplayer-wrap');
       var vplayer = wrap.querySelector('.vplayer');
       var src = seg.querySelector('video source').getAttribute('src');
+      pauseVideos(vplayer);
       // 渲染主 video（首次 / 切换）
-      vplayer.innerHTML = '<video controls playsinline autoplay preload="auto">' +
+      vplayer.innerHTML = '<video controls playsinline autoplay muted preload="auto">' +
         '<source src="' + src + '" type="video/mp4"></video>';
       vplayer.classList.add('has-video');
       vplayer.querySelector('video').play().catch(function () {});
@@ -680,6 +682,18 @@ function bindChapterVideos() {
       });
     });
   });
+}
+
+function startVisibleChapterVideo() {
+  var section = document.getElementById('chapters');
+  if (!section.classList.contains('active') || state.chapterMode !== 'video' || document.getElementById('siteIntro') || !overlay.classList.contains('hidden')) return;
+  var player = section.querySelector('.vplayer video');
+  if (player) {
+    player.play().catch(function () {});
+  } else {
+    var first = section.querySelector('.vthumbs .vseg');
+    if (first) first.click();
+  }
 }
 
 /* ---------------- 分区渲染 ---------------- */
@@ -746,6 +760,7 @@ function fuSpan(u, litTags) {
 }
 
 function renderChapters() {
+  pauseVideos(document.getElementById('chaptersBody'));
   var ch = D.chapters[state.chapter];
   var mode = state.chapterMode;
   var rail = D.chapters.map(function (c, i) {
@@ -779,6 +794,7 @@ function renderChapters() {
     pane('characters', '<div class="scene-person-list">' + characters + '</div>') +
     '</div></div><aside class="chapter-guide"><span class="scene-kicker">画中意</span><p>' + ch.guideText + '</p><details><summary>画面与叙事</summary><p>' + ch.sceneDesc + '</p></details><small>导赏初稿 · 待专业审校</small></aside>';
   bindChapterVideos();
+  startVisibleChapterVideo();
 }
 
 function renderCharacters() {
@@ -1015,6 +1031,7 @@ function showSection(id) {
     b.setAttribute('aria-current', b.getAttribute('data-target') === id ? 'page' : 'false');
   });
   window.scrollTo(0, 0);
+  if (id === 'chapters') startVisibleChapterVideo();
   if (id === 'home' && typeof window.__scrollIntro === 'function') {
     setTimeout(window.__scrollIntro, 260);
   }
