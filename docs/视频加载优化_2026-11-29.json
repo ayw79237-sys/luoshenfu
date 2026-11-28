@@ -1,0 +1,206 @@
+{
+  "before": 198743104,
+  "after": 26313798,
+  "files": [
+    {
+      "file": "site/video/m1/m1-1.mp4",
+      "before": 1625052,
+      "after": 337196,
+      "duration": 4.041666666666667,
+      "poster": "img/video-posters/m1-1.jpg",
+      "faststart": true
+    },
+    {
+      "file": "site/video/m1/m1-2.mp4",
+      "before": 5208944,
+      "after": 677848,
+      "duration": 5.166666666666667,
+      "poster": "img/video-posters/m1-2.jpg",
+      "faststart": true
+    },
+    {
+      "file": "site/video/m1/m1-3.mp4",
+      "before": 16398401,
+      "after": 3616128,
+      "duration": 20.041666666666668,
+      "poster": "img/video-posters/m1-3.jpg",
+      "faststart": true
+    },
+    {
+      "file": "site/video/m1/m1-4.mp4",
+      "before": 4099324,
+      "after": 887519,
+      "duration": 7.291666666666667,
+      "poster": "img/video-posters/m1-4.jpg",
+      "faststart": true
+    },
+    {
+      "file": "site/video/m2/m2-1.mp4",
+      "before": 10089255,
+      "after": 1046158,
+      "duration": 10.041666666666666,
+      "poster": "img/video-posters/m2-1.jpg",
+      "faststart": true
+    },
+    {
+      "file": "site/video/m2/m2-2.mp4",
+      "before": 6551610,
+      "after": 460073,
+      "duration": 8.016666666666666,
+      "poster": "img/video-posters/m2-2.jpg",
+      "faststart": true
+    },
+    {
+      "file": "site/video/m2/m2-3.mp4",
+      "before": 3743899,
+      "after": 289821,
+      "duration": 5.016666666666667,
+      "poster": "img/video-posters/m2-3.jpg",
+      "faststart": true
+    },
+    {
+      "file": "site/video/m3/m3-1.mp4",
+      "before": 13982082,
+      "after": 1810651,
+      "duration": 7.041666666666667,
+      "poster": "img/video-posters/m3-1.jpg",
+      "faststart": true
+    },
+    {
+      "file": "site/video/m3/m3-2.mp4",
+      "before": 12511931,
+      "after": 1810541,
+      "duration": 10.041666666666666,
+      "poster": "img/video-posters/m3-2.jpg",
+      "faststart": true
+    },
+    {
+      "file": "site/video/m3/m3-3.mp4",
+      "before": 6206925,
+      "after": 2061087,
+      "duration": 10.041666666666666,
+      "poster": "img/video-posters/m3-3.jpg",
+      "faststart": true
+    },
+    {
+      "file": "site/video/m3/m3-4.mp4",
+      "before": 9796523,
+      "after": 1797767,
+      "duration": 10.125,
+      "poster": "img/video-posters/m3-4.jpg",
+      "faststart": true
+    },
+    {
+      "file": "site/video/m3/m3-5.mp4",
+      "before": 17500127,
+      "after": 3064437,
+      "duration": 15.083333333333334,
+      "poster": "img/video-posters/m3-5.jpg",
+      "faststart": true
+    },
+    {
+      "file": "site/video/m3/m3-6.mp4",
+      "before": 5579907,
+      "after": 1029959,
+      "duration": 10.125,
+      "poster": "img/video-posters/m3-6.jpg",
+      "faststart": true
+    },
+    {
+      "file": "site/video/m4/m4-1.mp4",
+      "before": 5524111,
+      "after": 272969,
+      "duration": 5.016666666666667,
+      "poster": "img/video-posters/m4-1.jpg",
+      "faststart": true
+    },
+    {
+      "file": "site/video/m4/m4-2.mp4",
+      "before": 17608638,
+      "after": 1324419,
+      "duration": 15.016666666666666,
+      "poster": "img/video-posters/m4-2.jpg",
+      "faststart": true
+    },
+    {
+      "file": "site/video/m4/m4-3.mp4",
+      "before": 8403172,
+      "after": 513918,
+      "duration": 8.016666666666666,
+      "poster": "img/video-posters/m4-3.jpg",
+      "faststart": true
+    },
+    {
+      "file": "site/video/m4/m4-4.mp4",
+      "before": 4278616,
+      "after": 235980,
+      "duration": 5.016666666666667,
+      "poster": "img/video-posters/m4-4.jpg",
+      "faststart": true
+    },
+    {
+      "file": "site/video/m4/m4-5.mp4",
+      "before": 3446744,
+      "after": 532996,
+      "duration": 5.041666666666667,
+      "poster": "img/video-posters/m4-5.jpg",
+      "faststart": true
+    },
+    {
+      "file": "site/video/m4/m4-6.mp4",
+      "before": 2925595,
+      "after": 336904,
+      "duration": 5.041666666666667,
+      "poster": "img/video-posters/m4-6.jpg",
+      "faststart": true
+    },
+    {
+      "file": "site/video/m5/m5-1.mp4",
+      "before": 7495121,
+      "after": 593692,
+      "duration": 5.016666666666667,
+      "poster": "img/video-posters/m5-1.jpg",
+      "faststart": true
+    },
+    {
+      "file": "site/video/m5/m5-2.mp4",
+      "before": 6693142,
+      "after": 409905,
+      "duration": 8.016666666666666,
+      "poster": "img/video-posters/m5-2.jpg",
+      "faststart": true
+    },
+    {
+      "file": "site/video/m5/m5-3.mp4",
+      "before": 8065883,
+      "after": 1037095,
+      "duration": 9.066666666666666,
+      "poster": "img/video-posters/m5-3.jpg",
+      "faststart": true
+    },
+    {
+      "file": "site/video/m5/m5-4.mp4",
+      "before": 4457652,
+      "after": 485568,
+      "duration": 5.016666666666667,
+      "poster": "img/video-posters/m5-4.jpg",
+      "faststart": true
+    },
+    {
+      "file": "site/video/m5/m5-5.mp4",
+      "before": 7885304,
+      "after": 1097828,
+      "duration": 10.066666666666666,
+      "poster": "img/video-posters/m5-5.jpg",
+      "faststart": true
+    },
+    {
+      "file": "site/video/m5/m5-6.mp4",
+      "before": 8665146,
+      "after": 583339,
+      "duration": 10.016666666666667,
+      "poster": "img/video-posters/m5-6.jpg",
+      "faststart": true
+    }
+  ]
+}

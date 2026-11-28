@@ -51,31 +51,38 @@
     "videos": [
       {
         "src": "video/m3/m3-1.mp4",
-        "caption": "车马行经洛川"
+        "caption": "车马行经洛川",
+        "poster": "img/video-posters/m3-1.jpg"
       },
       {
         "src": "video/m3/m3-2.mp4",
-        "caption": "驻驾临水"
+        "caption": "驻驾临水",
+        "poster": "img/video-posters/m3-2.jpg"
       },
       {
         "src": "video/m1/m1-2.mp4",
-        "caption": "洛川暮色"
+        "caption": "洛川暮色",
+        "poster": "img/video-posters/m1-2.jpg"
       },
       {
         "src": "video/m1/m1-1.mp4",
-        "caption": "曹植惊见"
+        "caption": "曹植惊见",
+        "poster": "img/video-posters/m1-1.jpg"
       },
       {
         "src": "video/m1/m1-3.mp4",
-        "caption": "洛神现身"
+        "caption": "洛神现身",
+        "poster": "img/video-posters/m1-3.jpg"
       },
       {
         "src": "video/m1/m1-4.mp4",
-        "caption": "隔水初逢"
+        "caption": "隔水初逢",
+        "poster": "img/video-posters/m1-4.jpg"
       },
       {
         "src": "video/m4/m4-5.mp4",
-        "caption": "凌波身姿与画中原型"
+        "caption": "凌波身姿与画中原型",
+        "poster": "img/video-posters/m4-5.jpg"
       }
     ],
     "paintingRange": [
@@ -129,27 +136,33 @@
     "videos": [
       {
         "src": "video/m3/m3-3.mp4",
-        "caption": "采芝神浒"
+        "caption": "采芝神浒",
+        "poster": "img/video-posters/m3-3.jpg"
       },
       {
         "src": "video/m3/m3-4.mp4",
-        "caption": "众女游嬉"
+        "caption": "众女游嬉",
+        "poster": "img/video-posters/m3-4.jpg"
       },
       {
         "src": "video/m2/m2-1.mp4",
-        "caption": "琼玉相答"
+        "caption": "琼玉相答",
+        "poster": "img/video-posters/m2-1.jpg"
       },
       {
         "src": "video/m3/m3-5.mp4",
-        "caption": "赠玉与眷恋"
+        "caption": "赠玉与眷恋",
+        "poster": "img/video-posters/m3-5.jpg"
       },
       {
         "src": "video/m2/m2-2.mp4",
-        "caption": "顾盼与对望"
+        "caption": "顾盼与对望",
+        "poster": "img/video-posters/m2-2.jpg"
       },
       {
         "src": "video/m3/m3-6.mp4",
-        "caption": "洛神临水抒怀"
+        "caption": "洛神临水抒怀",
+        "poster": "img/video-posters/m3-6.jpg"
       }
     ],
     "paintingRange": [
@@ -206,15 +219,18 @@
     "videos": [
       {
         "src": "video/m5/m5-2.mp4",
-        "caption": "风云渐起（过场意象）"
+        "caption": "风云渐起（过场意象）",
+        "poster": "img/video-posters/m5-2.jpg"
       },
       {
         "src": "video/m2/m2-3.mp4",
-        "caption": "神女击鼓"
+        "caption": "神女击鼓",
+        "poster": "img/video-posters/m2-3.jpg"
       },
       {
         "src": "video/m4/m4-6.mp4",
-        "caption": "仪仗与鼓乐"
+        "caption": "仪仗与鼓乐",
+        "poster": "img/video-posters/m4-6.jpg"
       }
     ],
     "paintingRange": [
@@ -262,27 +278,33 @@
     "videos": [
       {
         "src": "video/m5/m5-6.mp4",
-        "caption": "执手告别"
+        "caption": "执手告别",
+        "poster": "img/video-posters/m5-6.jpg"
       },
       {
         "src": "video/m4/m4-1.mp4",
-        "caption": "怅然凝望"
+        "caption": "怅然凝望",
+        "poster": "img/video-posters/m4-1.jpg"
       },
       {
         "src": "video/m4/m4-4.mp4",
-        "caption": "低回伤怀"
+        "caption": "低回伤怀",
+        "poster": "img/video-posters/m4-4.jpg"
       },
       {
         "src": "video/m5/m5-1.mp4",
-        "caption": "轻舟追慕"
+        "caption": "轻舟追慕",
+        "poster": "img/video-posters/m5-1.jpg"
       },
       {
         "src": "video/m4/m4-2.mp4",
-        "caption": "泛舟入夜"
+        "caption": "泛舟入夜",
+        "poster": "img/video-posters/m4-2.jpg"
       },
       {
         "src": "video/m4/m4-3.mp4",
-        "caption": "长夜至返驾"
+        "caption": "长夜至返驾",
+        "poster": "img/video-posters/m4-3.jpg"
       }
     ],
     "paintingRange": [
@@ -332,15 +354,18 @@
     "videos": [
       {
         "src": "video/m5/m5-3.mp4",
-        "caption": "鲸鲵出水"
+        "caption": "鲸鲵出水",
+        "poster": "img/video-posters/m5-3.jpg"
       },
       {
         "src": "video/m5/m5-4.mp4",
-        "caption": "龙腾水面"
+        "caption": "龙腾水面",
+        "poster": "img/video-posters/m5-4.jpg"
       },
       {
         "src": "video/m5/m5-5.mp4",
-        "caption": "龙车远去"
+        "caption": "龙车远去",
+        "poster": "img/video-posters/m5-5.jpg"
       }
     ],
     "paintingRange": [

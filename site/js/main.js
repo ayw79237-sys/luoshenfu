@@ -584,9 +584,9 @@ function videoPlayerBlock(chapterId, mainId) {
   var urls = listChapterVideos(chapterId);
   if (!urls.length) return '';
   var items = urls.map(function (u, idx) {
-    return '<div class="vseg" data-vidx="' + idx + '">' +
-      '<video preload="metadata" playsinline muted>' +
-      '<source src="' + u + '" type="video/mp4"></video>' +
+    var clip = find(D.chapters, chapterId).videos[idx];
+    return '<div class="vseg" data-vidx="' + idx + '" data-src="' + u + '" data-poster="' + clip.poster + '">' +
+      '<img src="' + clip.poster + '" alt="' + clip.caption + '" loading="lazy" decoding="async">' +
       '<span class="vseg-label">' + (idx + 1) + '/' + urls.length + ' · ' + find(D.chapters, chapterId).videos[idx].caption + '</span>' +
       '</div>';
   }).join('');
@@ -664,10 +664,10 @@ function bindChapterVideos() {
     seg.addEventListener('click', function () {
       var wrap = seg.closest('.vplayer-wrap');
       var vplayer = wrap.querySelector('.vplayer');
-      var src = seg.querySelector('video source').getAttribute('src');
+      var src = seg.getAttribute('data-src');
       pauseVideos(vplayer);
       // 渲染主 video（首次 / 切换）
-      vplayer.innerHTML = '<video controls playsinline autoplay muted preload="auto">' +
+      vplayer.innerHTML = '<video controls playsinline autoplay muted preload="auto" poster="' + seg.getAttribute('data-poster') + '">' +
         '<source src="' + src + '" type="video/mp4"></video>';
       vplayer.classList.add('has-video');
       vplayer.querySelector('video').play().catch(function () {});
@@ -1088,7 +1088,7 @@ window.addEventListener('hashchange', function () {
   bindSiteIntro();
   var files = ['work', 'chapters', 'characters', 'relations', 'allusions', 'fuwen', 'versions', 'painter'];
   Promise.all(files.map(function (f) {
-    return fetch('../data/' + f + '.json?v=8').then(function (r) {
+    return fetch('../data/' + f + '.json?v=9').then(function (r) {
       if (!r.ok) throw new Error(f + ' HTTP ' + r.status);
       return r.json();
     });

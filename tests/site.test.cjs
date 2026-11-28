@@ -33,6 +33,22 @@ test('homepage shortcut opens the chosen section', async () => {
   } finally { await page.close(); }
 });
 
+test('storyboard loads only the playing clip and uses image covers for the remaining clips', async () => {
+  const page = await browser.newPage({ reducedMotion: 'reduce' });
+  const media = new Set();
+  page.on('request', r => { if (/\/video\/m\d\//.test(r.url())) media.add(r.url()); });
+  try {
+    await page.goto(base + '/site/#chapters');
+    await page.waitForFunction(() => { const v=document.querySelector('#chaptersBody .vplayer video');return v&&!v.paused&&v.currentTime>.1; });
+    assert.equal(await page.locator('.vthumbs video').count(), 0);
+    assert.equal(await page.locator('#chaptersBody .vthumbs img').count(), 7);
+    assert.equal(media.size, 1, 'inactive thumbnail clips must not consume bandwidth');
+    assert.ok((await page.locator('#chaptersBody .vplayer video').getAttribute('poster')).includes('m3-1.jpg'));
+    await page.locator('#chaptersBody .vseg').nth(1).click();
+    assert.equal(await page.locator('#chaptersBody .vplayer source').getAttribute('src'), 'video/m3/m3-2.mp4');
+  } finally { await page.close(); }
+});
+
 test('entering the storyboard and changing chapters starts the matching video automatically', async () => {
   const page = await pageFor('chapters');
   try {
