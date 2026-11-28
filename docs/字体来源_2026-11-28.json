@@ -1,0 +1,28 @@
+{
+  "sources": [
+    "https://github.com/google/fonts/tree/main/ofl/notosanssc",
+    "https://github.com/google/fonts/tree/main/ofl/notoserifsc"
+  ],
+  "license": "SIL Open Font License 1.1",
+  "subset": "Project HTML, JavaScript, CSS and all content JSON plus standard punctuation; family names changed for modified subsets",
+  "fonts": [
+    {
+      "file": "reading-sans-400.woff2",
+      "weight": 400,
+      "bytes": 250624,
+      "missingChinese": []
+    },
+    {
+      "file": "reading-sans-600.woff2",
+      "weight": 600,
+      "bytes": 254812,
+      "missingChinese": []
+    },
+    {
+      "file": "display-serif-600.woff2",
+      "weight": 600,
+      "bytes": 332232,
+      "missingChinese": []
+    }
+  ]
+}

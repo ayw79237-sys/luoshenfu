@@ -1,0 +1,56 @@
+/* 展签用宋体，阅读用黑体；字体与许可均随站点本地分发。 */
+@font-face { font-family:"Luoshen Reading Sans"; src:url('../fonts/reading-sans-400.woff2') format('woff2'); font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:"Luoshen Reading Sans"; src:url('../fonts/reading-sans-600.woff2') format('woff2'); font-weight:600 900; font-style:normal; font-display:swap; }
+@font-face { font-family:"Luoshen Display Serif"; src:url('../fonts/display-serif-600.woff2') format('woff2'); font-weight:400 900; font-style:normal; font-display:swap; }
+:root { --font-reading:"Luoshen Reading Sans","Microsoft YaHei","PingFang SC",sans-serif; --font-display:"Luoshen Display Serif","Source Han Serif SC","STSong",serif; --ink:#292c25; --muted:#504b40; --green-d:#263b30; }
+body { font-family:var(--font-reading); font-size:15px; line-height:1.95; color:var(--ink); }
+button,input,select,textarea { font-family:var(--font-reading); }
+h1,h2,h3,h4,.portal-copy b,.portal-seal,.scene-inscription,.cname,.atitle,.painter-work-title,.lead-tag,.tail-tag,.chapter-title { font-family:var(--font-display); font-weight:600; }
+.brand-text,.portal-copy b,.portal-copy small,.scene-colophon,.char-card .cgroup,.char-card .cvisual { text-shadow:none; }
+.brand { position:relative; isolation:isolate; gap:15px; }
+.brand::before { content:""; position:absolute; inset:-8px -20px -10px -16px; z-index:-1; pointer-events:none; background:#f7eddbde; border-radius:45%; filter:blur(14px); }
+.logo-mark { width:56px; height:63px; }
+.brand-text h1 { font-family:var(--font-display); font-size:26px; font-weight:600; letter-spacing:4px; color:#203b30; line-height:1.45; }
+.brand-text p { font-size:11px; letter-spacing:1.5px; color:#474c40; margin-top:5px; }
+.site-landscape::after { background:radial-gradient(ellipse at 50% 46%,#f5ecdae0 0%,#efe2c9c4 55%,#dcc09a70 100%); }
+.is-home .site-landscape::after { opacity:1; background:linear-gradient(180deg,#f4e7d498,#efe0c65c 36%,#efe0c670 72%,#f0e1c9aa); }
+.section:not(#home) { background:linear-gradient(90deg,transparent,#f5ead845 5%,#f5ead86b 50%,#f5ead845 95%,transparent); }
+.sec-title { font-weight:600; color:#26382e; letter-spacing:4px; }
+.sec-sub { font-size:13px; color:#4b4b3e; line-height:1.9; }
+.card h3 { font-weight:600; letter-spacing:1.5px; }
+.card p,.anec p { font-size:14px; line-height:2; }
+.scene-portal::after { background:none; }
+.portal-copy b { color:#24392e; font-weight:600; font-size:24px; letter-spacing:3px; line-height:1.6; }
+.portal-copy small { color:#303b2f; font-size:12px; letter-spacing:.7px; line-height:1.8; }
+.portal-seal { color:#364232; border-color:#58604a99; font-size:15px; }
+.scene-inscription { color:#344331; }
+.scene-colophon { font-size:11px; color:#303b2f; letter-spacing:1px; }
+#nav { background:#f5ead7e8; border:1px solid #fff7e866; border-radius:4px; box-shadow:0 6px 28px #3e2e1a14; backdrop-filter:blur(10px); padding:8px 20px; gap:12px; }
+#nav::before { background:none; }
+.nav-btn { font-size:14px; letter-spacing:1.5px; font-weight:600; color:#354033; }
+.nav-btn:hover,.nav-btn.active { color:#8b3529; }
+.char-card .cname { font-weight:600; color:#293e31; }
+.char-card .cgroup,.char-card .cvisual { font-size:12px; color:#474c3f; }
+.allusions-grid .atitle { font-weight:600; color:#293e31; }
+.allusions-grid .aquote { font-size:13px; color:#45483b; line-height:1.95; }
+.painter-dates,.painter-birthplace,.painter-work-theme,.painter-work-meta,.painter-attribution,.painter-portrait-note { color:#4d4c40; }
+.painter-work-meta,.painter-attribution,.painter-portrait-note { font-size:12px; }
+.painter-technique p { font-size:13px; }
+.painter-technique > small,.allusion-cover figcaption,.painter-image-credit { font-size:11px; color:#514c40; letter-spacing:0; }
+#graphBox svg,#graphBox svg .elabel-light { font-family:var(--font-reading); }
+.lead-tag,.tail-tag,.hs-pop b { font-family:var(--font-display); }
+.modal { color:#292e26; }
+.modal p { line-height:2; }
+@media (max-width:1100px) and (min-width:651px) {
+ .portal-copy b { font-size:20px; letter-spacing:2px; }.portal-copy small { font-size:11px; }
+}
+@media (max-width:650px) {
+ .brand { gap:11px; }.brand::before { inset:-6px -16px -8px -12px; }.logo-mark { width:42px; height:48px; }
+ .brand-text h1 { font-size:21px; letter-spacing:3px; }.brand-text p { font-size:10px; letter-spacing:.7px; margin-top:3px; }
+ .sec-title { font-size:24px; letter-spacing:2px; }.sec-sub { font-size:12px; margin-bottom:16px; }
+ .portal-copy b { font-size:17px; letter-spacing:1px; }.portal-copy small { font-size:10.5px; letter-spacing:0; line-height:1.65; }.portal-copy { gap:4px; }.portal-seal { font-size:12px; }
+ .scene-portal::after { inset:-8px -12px; }.scene-colophon { font-size:10px; }
+ #nav { padding:6px; gap:6px; background:#f5ead7f2; }#nav::before { background:none; }.nav-btn { font-size:12px; letter-spacing:.7px; }
+ .card p,.anec p { font-size:13px; }.allusions-grid .aquote { font-size:12px; }.char-card .cgroup,.char-card .cvisual { font-size:11px; }
+ .painter-work-meta,.painter-attribution,.painter-portrait-note { font-size:11px; }.painter-intro { font-size:13px; }
+}
